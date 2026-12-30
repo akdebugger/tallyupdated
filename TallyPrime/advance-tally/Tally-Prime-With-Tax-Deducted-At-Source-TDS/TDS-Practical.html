@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDS Practical</title>
+
+    <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="parent-container">
+        <aside id="sidebar"></aside>
+        <main>
+            <h1 id="topicTitle"></h1>
+            <div id="prev-next"></div>
+
+            <section class="notes-content">
+                <div data-lang="en">
+                    <h2>1. Step-by-Step TDS Setup in TallyPrime</h2>
+                    <p>Before recording entries, read <a href="/TallyPrime/advance-tally/Tally-Prime-With-Tax-Deducted-At-Source-TDS/TDS-Explained.html">TDS Explained</a> for section rates and PAN/TAN rules. Now configure TDS inside your company in <strong>4 quick steps</strong>:</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. TallyPrime Mein Step-by-Step TDS Setup</h2>
+                    <p>Entries daalne se pehle <a href="/TallyPrime/advance-tally/Tally-Prime-With-Tax-Deducted-At-Source-TDS/TDS-Explained.html">TDS Explained</a> zaroor padh lo. Ab apni company mein TDS ko <strong>4 easy steps</strong> mein setup karo:</p>
+                </div>
+
+                <h3>Step 1: Enable TDS (<span class="badge badge-key">F11</span>)</h3>
+                <ol>
+                    <li>Press <span class="badge badge-key">F11</span> (Features) &rarr; Under <strong>Taxation</strong>, set <strong>Enable Tax Deducted at Source (TDS)</strong> to <strong>Yes</strong>.</li>
+                    <li>Enter <strong>TAN Registration Number</strong> (e.g., <code>MUMT12345A</code>) &amp; <strong>TAN</strong> (10 characters).</li>
+                    <li>Choose <strong>Deductor Type</strong>: <code>Company</code> (or <em>Individual/HUF</em>).</li>
+                    <li>Press <span class="badge badge-key">Ctrl + A</span> to save.</li>
+                </ol>
+
+                <h3>Step 2: Create TDS Nature of Payment (Statutory Master)</h3>
+                <ol>
+                    <li><strong>Gateway of Tally</strong> &rarr; <strong>Create</strong> &rarr; <strong>TDS Nature of Payment</strong>.</li>
+                    <li>Press <span class="badge badge-key">Alt + H</span> (Helper) or type manually:
+                        <ul>
+                            <li><code>Fees for Professional Services</code> — Section <strong>194J</strong>, Rate <strong>10%</strong>, Threshold <strong>₹30,000</strong>.</li>
+                            <li><code>Payments to Contractors</code> — Section <strong>194C</strong>, Rate <strong>1%</strong> (Ind/HUF) / <strong>2%</strong> (Others), Threshold <strong>₹30,000</strong> single / <strong>₹1,00,000</strong> annual.</li>
+                            <li><code>Rent of Land or Building</code> — Section <strong>194I</strong>, Rate <strong>10%</strong>, Threshold <strong>₹2,40,000</strong>.</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3>Step 3: Configure 3 Ledger Types</h3>
+                <div class="table-responsive">
+                    <table>
+                        <caption>TDS Ledger Configuration Blueprint</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Ledger Type</th>
+                                <th scope="col">Example Name</th>
+                                <th scope="col">Under Group</th>
+                                <th scope="col">Key TDS Settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Expense Ledger</strong></td>
+                                <td>Audit &amp; CA Fees</td>
+                                <td>Indirect Expenses</td>
+                                <td>Is TDS Applicable: <strong>Applicable</strong> &rarr; Nature: <em>Fees for Professional Services</em></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Party Ledger</strong></td>
+                                <td>Mehta &amp; Associates (CA)</td>
+                                <td>Sundry Creditors</td>
+                                <td>Is TDS Deductible: <strong>Yes</strong> &rarr; Deductee Type: <em>Partnership Firm</em> &rarr; Enter <strong>PAN</strong> (10 chars)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TDS Duty Ledger</strong></td>
+                                <td>TDS on Professional Fees</td>
+                                <td>Duties &amp; Taxes</td>
+                                <td>Type of Duty: <strong>TDS</strong> &rarr; Nature: <em>Fees for Professional Services</em></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Step 4: Record Bill &amp; Auto-Deduct TDS (<span class="badge badge-key">F7</span> or <span class="badge badge-key">F9</span>)</h3>
+                <ol>
+                    <li>Open <strong>Vouchers</strong> &rarr; Press <span class="badge badge-key">F7</span> (Journal) or <span class="badge badge-key">F9</span> (Purchase — Accounting Invoice mode).</li>
+                    <li><strong>Dr</strong> <code>Audit &amp; CA Fees</code> — <code>₹50,000</code>.</li>
+                    <li><strong>Cr</strong> <code>Mehta &amp; Associates (CA)</code> — TallyPrime automatically deducts ₹5,000 and shows <strong>₹45,000</strong>! (Reference type: <em>New Ref</em>).</li>
+                    <li><strong>Cr</strong> <code>TDS on Professional Fees</code> — <strong>₹5,000</strong> auto-fills!</li>
+                    <li>Press <span class="badge badge-key">Ctrl + A</span> to save.</li>
+                </ol>
+
+                <hr>
+
+                <h2>2. Complete Practical Set (6 Entries — Verify Every Rupee!)</h2>
+            </section>
+
+            <div class="table-responsive">
+                <table>
+                    <caption>TDS Practice Transactions (Including Missing-PAN &amp; Below-Threshold Cases!)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Party &amp; PAN Status</th>
+                            <th scope="col">Section / Nature</th>
+                            <th scope="col">Gross Bill (₹)</th>
+                            <th scope="col">TDS Rate</th>
+                            <th scope="col">TDS Deducted (₹)</th>
+                            <th scope="col">Net Payable (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Apr 10</td>
+                            <td>Mehta &amp; Associates (Firm, PAN ✅)</td>
+                            <td>194J — Prof. Fees</td>
+                            <td>50,000</td>
+                            <td>10%</td>
+                            <td><strong>5,000</strong></td>
+                            <td>45,000</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Apr 15</td>
+                            <td>Ramesh Logistics (Ind., PAN ✅)</td>
+                            <td>194C — Contractor</td>
+                            <td>40,000</td>
+                            <td>1%</td>
+                            <td><strong>400</strong></td>
+                            <td>39,600</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Apr 18</td>
+                            <td>Apex Builders Pvt Ltd (Co., PAN ✅)</td>
+                            <td>194C — Contractor</td>
+                            <td>1,20,000</td>
+                            <td>2%</td>
+                            <td><strong>2,400</strong></td>
+                            <td>1,17,600</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Apr 20</td>
+                            <td>Verma Consultants (Ind., <strong>PAN ❌ Missing</strong>)</td>
+                            <td>194J — Prof. Fees (206AA)</td>
+                            <td>35,000</td>
+                            <td><strong>20%</strong></td>
+                            <td><strong>7,000</strong></td>
+                            <td>28,000</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Apr 22</td>
+                            <td>City Legal Advisor (Ind., PAN ✅)</td>
+                            <td>194J — Below ₹30k Limit</td>
+                            <td>20,000</td>
+                            <td>0% (Exempt)</td>
+                            <td><strong>0</strong></td>
+                            <td>20,000</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Apr 30</td>
+                            <td>Skyline Plaza (Co., PAN ✅)</td>
+                            <td>194I — Office Rent (Annual)</td>
+                            <td>3,00,000</td>
+                            <td>10%</td>
+                            <td><strong>30,000</strong></td>
+                            <td>2,70,000</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">April Total (Deposit to Government by May 7!)</td>
+                            <td>₹5,65,000</td>
+                            <td>—</td>
+                            <td>₹44,800</td>
+                            <td>₹5,20,200</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <section class="notes-content">
+                <hr>
+
+                <div data-lang="en">
+                    <h2>3. Paying TDS to Government (<span class="badge badge-key">F5</span> &rarr; <span class="badge badge-key">Ctrl + F</span> Autofill)</h2>
+                    <ol>
+                        <li>Open <strong>Vouchers</strong> &rarr; Press <span class="badge badge-key">F5</span> (Payment) &rarr; Date: <strong>May 7</strong>.</li>
+                        <li>Press <span class="badge badge-key">Ctrl + F</span> (<strong>Autofill</strong>) &rarr; Select <strong>Stat Payment</strong> &rarr; Tax Type: <code>TDS</code>.</li>
+                        <li>Enter Period: <code>01-Apr</code> to <code>30-Apr</code>, select Section (or <em>All Items</em>), Deductee Status: <code>Non-Company</code> / <code>Company</code> as applicable.</li>
+                        <li>Select your Bank Account (<code>Balance In State Bank</code>), verify total TDS = <strong>₹44,800</strong>, save &amp; print <strong>Challan 281</strong>.</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>3. Government Ko TDS Payment Kaise Karein (<span class="badge badge-key">F5</span> &rarr; <span class="badge badge-key">Ctrl + F</span>)</h2>
+                    <ol>
+                        <li><strong>Vouchers</strong> &rarr; <span class="badge badge-key">F5</span> (Payment) &rarr; Date: <strong>May 7</strong>.</li>
+                        <li><span class="badge badge-key">Ctrl + F</span> (<strong>Autofill</strong>) dabao &rarr; <strong>Stat Payment</strong> &rarr; Tax Type: <code>TDS</code> choose karo.</li>
+                        <li>Period: <code>01-Apr</code> se <code>30-Apr</code> daalo, Section aur Deductee Status (<em>Company / Non-Company</em>) choose karo.</li>
+                        <li>Bank Account select karo, total TDS = <strong>₹44,800</strong> verify karo, save karke <strong>Challan 281</strong> print karo.</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <h2>4. TDS Reports &amp; Exception Check in TallyPrime</h2>
+                <ul>
+                    <li><strong>Navigation Path:</strong> <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Statutory Reports</strong> &rarr; <strong>TDS Reports</strong> (Shortcut: <span class="badge badge-key">Alt + G</span> &rarr; <em>Form 26Q</em> / <em>TDS Outstandings</em>).</li>
+                    <li><strong>TDS Outstandings:</strong> Confirms all deducted TDS drops to <strong>₹0</strong> after the May 7 payment.</li>
+                    <li><strong>Uncertain Transactions / Exceptions:</strong> Always resolve entries flagged here (e.g., missing PAN, invalid Nature of Payment, or wrong Deductee Type) before exporting <strong>Form 26Q</strong>!</li>
+                    <li><strong>Challan Reconciliation:</strong> Enter <strong>BSR Code</strong> (7 digits), <strong>Challan No.</strong>, and <strong>Deposit Date</strong> after paying online on the Income Tax e-Filing portal.</li>
+                </ul>
+            </section>
+
+            <nav id="breadcrumbs"></nav>
+            <div id="topicProgress"></div>
+            <div id="moduleProgress"></div>
+        </main>
+    </div>
+    <div id="footer"></div>
+    <script src="/TallyPrime/scripts/acourse-data.js"></script>
+    <script src="/TallyPrime/scripts/ashared.js"></script>
+</body>
+</html>

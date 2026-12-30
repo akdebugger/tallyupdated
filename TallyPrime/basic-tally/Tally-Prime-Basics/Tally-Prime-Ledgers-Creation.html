@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
+    <title>Tally Prime Ledgers Creation</title>
 
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
@@ -21,57 +20,105 @@
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/tally-masters-flow.jpg" width="1200" height="675" loading="eager" alt="Organized ledger folders flowing into TallyPrime software and warehouse inventory boxes">
+                <figcaption>
+                    <span data-lang="en">Business Masters Flow: Create Ledgers &amp; Groups first, then Inventory items, so every voucher posts cleanly to the right account.</span>
+                    <span data-lang="hi">Business Masters Flow: Pehle Ledgers aur Groups banao, phir Inventory items — tabhi har voucher sahi account mein accurately post hoga.</span>
+                </figcaption>
+            </figure>
+
             <section class="notes-content">
-                <h2>Concept</h2>
-                <p>A <strong>Ledger</strong> is an individual account in Tally Prime where all transactions related to that account are recorded. Think of ledgers as different “pigeon holes” or folders for your money, assets, liabilities, income, and expenses.</p>
-                <p>Examples: Cash in Hand, Sales Account, Rent Account, Customer Name, Supplier Name, etc.</p>
-                <p>Ledgers follow the <strong>Golden Rules of Accounting</strong>.</p>
+                <div data-lang="en">
+                    <h2>Concept</h2>
+                    <p>A <strong>Ledger</strong> is an individual account in TallyPrime where all transactions related to that account are recorded. Think of ledgers as neatly labelled folders for your cash, bank, assets, liabilities, customers, suppliers, income, and expenses.</p>
+                    <p>Every ledger must sit under the correct <strong>Accounting Group</strong> so that TallyPrime places it in the right part of your <strong>Trial Balance</strong>, <strong>Profit &amp; Loss A/c</strong>, and <strong>Balance Sheet</strong>.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>Concept (Samajh)</h2>
+                    <p><strong>Ledger</strong> TallyPrime mein ek individual account hota hai jisme us account se jude saare transactions record hote hain. Sochiye ki har ledger ek alag labelled folder hai — Cash, Bank, Assets, Liabilities, Customers, Suppliers, Income aur Expenses ke liye.</p>
+                    <p>Har ledger ko sahi <strong>Accounting Group</strong> ke under rakhna zaroori hai taaki TallyPrime use automatically sahi jagah dikhaye — <strong>Trial Balance</strong>, <strong>Profit &amp; Loss A/c</strong>, ya <strong>Balance Sheet</strong> mein.</p>
+                </div>
+
+                <div class="diagram-card">
+                    <svg role="img" viewBox="0 0 760 220" aria-label="TallyPrime ledger group hierarchy connecting Company to Balance Sheet and Profit and Loss groups">
+                        <title>TallyPrime Ledger Group Hierarchy</title>
+                        <rect x="290" y="12" width="180" height="40" rx="8" fill="#0f172a"/>
+                        <text x="380" y="37" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Company Ledgers</text>
+
+                        <line x1="380" y1="52" x2="380" y2="76" stroke="#0284c7" stroke-width="2"/>
+                        <line x1="185" y1="76" x2="575" y2="76" stroke="#0284c7" stroke-width="2"/>
+                        <line x1="185" y1="76" x2="185" y2="96" stroke="#0284c7" stroke-width="2"/>
+                        <line x1="575" y1="76" x2="575" y2="96" stroke="#0284c7" stroke-width="2"/>
+
+                        <rect x="75" y="96" width="220" height="36" rx="8" fill="#0284c7"/>
+                        <text x="185" y="119" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">Balance Sheet (Assets / Liab.)</text>
+
+                        <rect x="465" y="96" width="220" height="36" rx="8" fill="#0d9488"/>
+                        <text x="575" y="119" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">Profit &amp; Loss (Income / Exp.)</text>
+
+                        <rect x="20" y="152" width="150" height="54" rx="8" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
+                        <text x="95" y="174" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">Assets (Dr)</text>
+                        <text x="95" y="192" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">Cash, Bank, Debtors, Stock</text>
+
+                        <rect x="190" y="152" width="160" height="54" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+                        <text x="270" y="174" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">Liabilities (Cr)</text>
+                        <text x="270" y="192" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">Capital, Loans, Creditors</text>
+
+                        <rect x="405" y="152" width="160" height="54" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+                        <text x="485" y="174" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">Expenses (Dr)</text>
+                        <text x="485" y="192" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">Purchase, Rent, Salary</text>
+
+                        <rect x="580" y="152" width="160" height="54" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+                        <text x="660" y="174" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">Income (Cr)</text>
+                        <text x="660" y="192" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">Sales, Discount Received</text>
+
+                        <line x1="140" y1="132" x2="95" y2="152" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="230" y1="132" x2="270" y2="152" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="530" y1="132" x2="485" y2="152" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="620" y1="132" x2="660" y2="152" stroke="#94a3b8" stroke-width="1.5"/>
+                    </svg>
+                    <p class="diagram-caption">All TallyPrime ledgers roll up into either Balance Sheet groups (Assets/Liabilities) or Profit &amp; Loss groups (Expenses/Income).</p>
+                </div>
 
                 <hr>
 
-                <h2>Use Case & Real Life Practice</h2>
-                <ul>
-                    <li><strong>Use Case</strong>: To classify every transaction properly so that accurate Profit &amp; Loss Account and Balance Sheet can be generated.</li>
-                    <li>
-                        <strong>Real Life Examples</strong>:
-                        <ul>
-                            <li>A grocery shop needs ledgers for “Cash”, “Customers”, “Purchase of Rice”, “Electricity Bill”.</li>
-                            <li>A coaching class needs ledgers for “Fees Received”, “Salary Paid”, “Rent”.</li>
-                        </ul>
-                    </li>
-                </ul>
-
-                <p><strong>Golden Rules of Accounting</strong> (Must Remember):</p>
+                <div data-lang="en">
+                    <h2>Golden Rules of Accounting (Quick Reference)</h2>
+                </div>
+                <div data-lang="hi">
+                    <h2>Golden Rules of Accounting (Quick Yaad Rakhne Ke Liye)</h2>
+                </div>
             </section>
-             
+
             <div class="table-responsive">
                 <table>
+                    <caption>Golden Rules — Debit vs Credit</caption>
                     <thead>
                         <tr>
-                            <th>Type of Account</th>
-                            <th>Rule</th>
-                            <th>Debit (Dr)</th>
-                            <th>Credit (Cr)</th>
+                            <th scope="col">Type of Account</th>
+                            <th scope="col">Used For</th>
+                            <th scope="col">Debit (Dr)</th>
+                            <th scope="col">Credit (Cr)</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td>Personal Account</td>
-                            <td>Related to persons/organisations</td>
+                            <td>Persons, Customers, Suppliers, Banks</td>
                             <td>Receiver</td>
                             <td>Giver</td>
                         </tr>
                         <tr>
                             <td>Real Account</td>
-                            <td>Assets &amp; Property</td>
+                            <td>Cash, Furniture, Machinery, Stock</td>
                             <td>What comes in</td>
                             <td>What goes out</td>
                         </tr>
                         <tr>
                             <td>Nominal Account</td>
-                            <td>Income, Expenses, Gains, Losses</td>
+                            <td>Expenses, Losses, Incomes, Gains</td>
                             <td>All Expenses &amp; Losses</td>
                             <td>All Incomes &amp; Gains</td>
                         </tr>
@@ -82,164 +129,186 @@
             <section class="notes-content">
                 <hr>
 
-                <h2>Step-by-Step Guidance (Verbal Instructions)</h2>
-                <ol>
-                    <li>Open your company in Tally Prime.</li>
-                    <li>At <strong>Gateway of Tally</strong>, go to <strong>Create</strong> &rarr; Select <strong>Ledger</strong><br>(OR) Press <strong>Alt + G</strong> &rarr; Create &rarr; Ledger.</li>
-                    <li>
-                        Fill in the ledger details:
-                        <ul>
-                            <li><strong>Name</strong>: Enter name of the account (e.g., “Cash in Hand”)</li>
-                            <li>
-                                <strong>Under</strong>: Select the correct Group (very important)
-                                <ul>
-                                    <li>Cash &rarr; Current Assets</li>
-                                    <li>Sales &rarr; Sales Accounts</li>
-                                    <li>Capital &rarr; Capital Account</li>
-                                    <li>Rent Paid &rarr; Indirect Expenses</li>
-                                </ul>
-                            </li>
-                            <li><strong>Opening Balance</strong>: Enter amount if any (Dr or Cr side)</li>
-                        </ul>
-                    </li>
-                    <li>Press <strong>Accept</strong> or press <strong>Y</strong> to save.</li>
-                </ol>
-
-                <p><strong>Important Groups to Remember</strong>:</p>
-                <ul>
-                    <li>Capital Account</li>
-                    <li>Current Assets (Cash-in-Hand, Bank Accounts, Sundry Debtors)</li>
-                    <li>Current Liabilities (Sundry Creditors)</li>
-                    <li>Sales Accounts</li>
-                    <li>Purchase Accounts</li>
-                    <li>Direct/Indirect Expenses &amp; Incomes</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>Step-by-Step Ledger Creation in TallyPrime</h2>
+                    <ol>
+                        <li>Open your practice company in TallyPrime.</li>
+                        <li>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Create</strong> &rarr; <strong>Ledger</strong> (Shortcut: <span class="badge badge-key">Alt + G</span> &rarr; Create Master &rarr; Ledger).</li>
+                        <li>Enter the exact <strong>Name</strong> from the master table below so every later voucher matches cleanly.</li>
+                        <li>Select the right <strong>Under</strong> group (e.g., <em>Sundry Debtors</em> for customers, <em>Sundry Creditors</em> for suppliers).</li>
+                        <li>For Debtors &amp; Creditors, set <strong>Maintain balances bill-by-bill</strong> to <strong>Yes</strong> (needed for <code>Agst Ref</code> in Receipt &amp; Payment vouchers).</li>
+                        <li>Enter <strong>Opening Balance</strong> with the correct <strong>Dr</strong> or <strong>Cr</strong> indicator.</li>
+                        <li>Press <span class="badge badge-key">Ctrl + A</span> to save.</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>Step-by-Step Ledger Creation in TallyPrime</h2>
+                    <ol>
+                        <li>TallyPrime mein apni practice company open karo.</li>
+                        <li><strong>Gateway of Tally</strong> &rarr; <strong>Create</strong> &rarr; <strong>Ledger</strong> pe jao (Shortcut: <span class="badge badge-key">Alt + G</span> &rarr; Create Master &rarr; Ledger).</li>
+                        <li>Neeche di gayi master table se bilkul exact <strong>Name</strong> type karo taaki aage har voucher mein spelling match kare.</li>
+                        <li>Sahi <strong>Under</strong> group select karo (jaise customer ke liye <em>Sundry Debtors</em>, supplier ke liye <em>Sundry Creditors</em>).</li>
+                        <li>Debtors aur Creditors ke liye <strong>Maintain balances bill-by-bill</strong> ko <strong>Yes</strong> rakho (ye Receipt aur Payment mein <code>Agst Ref</code> ke liye zaroori hai).</li>
+                        <li><strong>Opening Balance</strong> ke saath sahi <strong>Dr</strong> ya <strong>Cr</strong> zaroor choose karo.</li>
+                        <li>Save karne ke liye <span class="badge badge-key">Ctrl + A</span> dabao.</li>
+                    </ol>
+                </div>
 
                 <hr>
 
-                <h2>Example</h2>
-                <ol>
-                    <li>
-                        Create Ledger: <strong>Cash in Hand</strong>
-                        <ul>
-                            <li>Under: Current Assets</li>
-                            <li>Opening Balance: ₹50,000 (Dr)</li>
-                        </ul>
-                    </li>
-                    <li>
-                        Create Ledger: <strong>Sales Account</strong>
-                        <ul>
-                            <li>Under: Sales Accounts</li>
-                            <li>Opening Balance: 0</li>
-                        </ul>
-                    </li>
-                    <li>
-                        Create Ledger: <strong>Ramesh (Customer)</strong>
-                        <ul>
-                            <li>Under: Sundry Debtors</li>
-                        </ul>
-                    </li>
-                </ol>
+                <h2>Practice Set — Master Ledgers (Balanced &amp; Corrected)</h2>
 
-                <hr>
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Conflict Fixed — Opening Balances Now Balance to ₹0 Difference!</strong><br>
+                        Earlier, Assets (₹76,00,000 + Opening Stock) did not match Liabilities (₹20,00,000), Dr/Cr labels were missing, and <code>15" Color Monitor</code> went negative (<code>-3 Nos</code>) after Debit Notes. Opening Stock for <code>15" Color Monitor</code> is now <strong>5 Nos</strong> (total Opening Stock <strong>₹6,64,800</strong>), and <strong>Capital</strong> is set to <strong>₹77,64,800 (Cr)</strong> so <code>Total Dr (₹82,64,800) = Total Cr (₹82,64,800)</code>! All customer/supplier spellings are also standardized across every chapter.
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Conflict Fixed — Opening Balances Ab Bilkul Balanced Hain (₹0 Difference)!</strong><br>
+                        Pehle Assets aur Liabilities (₹20,00,000) match nahi ho rahe the, Dr/Cr missing tha, aur Debit Notes ke baad <code>15" Color Monitor</code> negative (<code>-3 Nos</code>) ho jata tha. Ab <code>15" Color Monitor</code> ka Opening Stock <strong>5 Nos</strong> (total Opening Stock <strong>₹6,64,800</strong>) aur <strong>Capital</strong> <strong>₹77,64,800 (Cr)</strong> rakha hai taaki <code>Total Dr (₹82,64,800) = Total Cr (₹82,64,800)</code> bilkul barabar rahe! Saare customer/supplier naam bhi standardize kar diye gaye hain.
+                    </div>
+                </div>
+            </section>
 
-                <h2>Practice Set for Students</h2>
-                <p><strong>Create the following Ledgers</strong> in your practice company:</p>
-                <!-- <ol>
-                    <li><strong>Cash in Hand</strong> &rarr; Current Assets &rarr; Opening ₹1,00,000 (Dr)</li>
-                    <li><strong>Bank of Baroda</strong> &rarr; Bank Accounts &rarr; Opening ₹50,000 (Dr)</li>
-                    <li><strong>Capital Account</strong> &rarr; Capital Account &rarr; Opening ₹2,00,000 (Cr)</li>
-                    <li><strong>Purchase Account</strong> &rarr; Purchase Accounts</li>
-                    <li><strong>Sales Account</strong> &rarr; Sales Accounts</li>
-                    <li><strong>Rent Expense</strong> &rarr; Indirect Expenses</li>
-                    <li><strong>Rahul Traders</strong> (Supplier) &rarr; Sundry Creditors</li>
-                    <li><strong>Amit Enterprises</strong> (Customer) &rarr; Sundry Debtors</li>
-                </ol> -->
             <div class="table-responsive">
                 <table>
-                    <caption>Ledgers Under Group - Opening Balance</caption>
+                    <caption>Master Ledger List (Use Exact Names Across All Vouchers)</caption>
                     <thead>
                         <tr>
-                            <th>Ledger Name</th>
-                            <th>Group</th>
-                            <th>Opening Balance</th>
+                            <th scope="col">Ledger Name</th>
+                            <th scope="col">Under Group</th>
+                            <th scope="col">Opening Balance (₹)</th>
+                            <th scope="col">Dr / Cr</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Sales</td>
-                            <td>Sales A/C</td>
-                            <td>-</td>
+                            <td><strong>Sales</strong></td>
+                            <td>Sales Accounts</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                         <tr>
-                            <td>Purchase</td>
-                            <td>Purchase A/C</td>
-                            <td>-</td>
+                            <td><strong>Sales Return</strong></td>
+                            <td>Sales Accounts</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                         <tr>
-                            <td>Capital</td>
-                            <td>Capital A/C</td>
-                            <td>15,00,000</td>
+                            <td><strong>Purchase</strong></td>
+                            <td>Purchase Accounts</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                         <tr>
-                            <td>Loan From IDBI</td>
-                            <td>Loans Liability</td>
+                            <td><strong>Purchase Return</strong></td>
+                            <td>Purchase Accounts</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capital</strong></td>
+                            <td>Capital Account</td>
+                            <td>77,64,800</td>
+                            <td><span class="badge badge-cr">Cr</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Loan From IDBI</strong></td>
+                            <td>Loans (Liability)</td>
                             <td>5,00,000</td>
+                            <td><span class="badge badge-cr">Cr</span></td>
                         </tr>
                         <tr>
-                            <td>Balance In State Bank</td>
-                            <td>Bank A/C</td>
+                            <td><strong>Balance In State Bank</strong></td>
+                            <td>Bank Accounts</td>
                             <td>7,00,000</td>
+                            <td><span class="badge badge-dr">Dr</span></td>
                         </tr>
                         <tr>
-                            <td>Machinery</td>
+                            <td><strong>Machinery</strong></td>
                             <td>Fixed Assets</td>
                             <td>65,00,000</td>
+                            <td><span class="badge badge-dr">Dr</span></td>
                         </tr>
                         <tr>
-                            <td>Cash</td>
-                            <td>Cash In Hand</td>
+                            <td><strong>Cash</strong> <em>(Alter existing ledger)</em></td>
+                            <td>Cash-in-Hand</td>
                             <td>4,00,000</td>
+                            <td><span class="badge badge-dr">Dr</span></td>
                         </tr>
                         <tr>
-                            <td>Keerti Computer</td>
+                            <td><strong>Keerti Computers</strong></td>
                             <td>Sundry Debtors</td>
-                            <td>-</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                         <tr>
-                            <td>Sushant Infotech</td>
+                            <td><strong>Sushant Infotech</strong></td>
                             <td>Sundry Debtors</td>
-                            <td>-</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                         <tr>
-                            <td>Deepak Creations</td>
+                            <td><strong>Deepak Creation</strong></td>
                             <td>Sundry Debtors</td>
-                            <td>-</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                         <tr>
-                            <td>Sun Micro Pvt Ltd</td>
+                            <td><strong>Sun Micro Pvt Ltd</strong></td>
                             <td>Sundry Creditors</td>
-                            <td>-</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                         <tr>
-                            <td>Mahendra Infotech</td>
+                            <td><strong>Mahendra InfoTech</strong></td>
                             <td>Sundry Creditors</td>
-                            <td>-</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                         <tr>
-                            <td>Anil Infotech</td>
+                            <td><strong>Anil InfoTech</strong></td>
                             <td>Sundry Creditors</td>
-                            <td>-</td>
+                            <td>—</td>
+                            <td>—</td>
                         </tr>
                     </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Ledger Totals (Add Opening Stock ₹6,64,800 Dr from Inventory Creation)</td>
+                            <td>Dr: 76,00,000 + 6,64,800 = 82,64,800</td>
+                            <td>Cr: 82,64,800 (Balanced)</td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
-                <p><strong>Task</strong>: After creating all ledgers, go to <strong>Display</strong> &rarr; <strong>List of Accounts</strong> and verify all your ledgers are listed correctly.</p>
 
-                <hr>
+            <section class="notes-content">
+                <div class="callout callout-warn">
+                    <div data-lang="en">
+                        <strong>Prerequisite Reference for Upcoming Voucher Chapters:</strong>
+                        <ul>
+                            <li><strong>Contra Voucher (F4):</strong> Requires extra bank ledgers — <code>Maharashtra Bank</code> (₹4,00,000 Dr), <code>ICICI Bank</code> (₹5,00,000 Dr), and <code>HSBC Bank</code> (₹7,00,000 Dr). Create them in a <em>separate Contra Practice Company</em> (or adjust Capital Cr by +₹16,00,000 if keeping one company).</li>
+                            <li><strong>Journal (F7) &amp; Provisions (F7):</strong> Create the extra asset, expense, and provision ledgers listed directly at the top of each of those two lessons before passing entries.</li>
+                        </ul>
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Aage Ke Voucher Chapters Ke Liye Extra Ledgers Reference:</strong>
+                        <ul>
+                            <li><strong>Contra Voucher (F4):</strong> Isme extra bank ledgers chahiye — <code>Maharashtra Bank</code> (₹4,00,000 Dr), <code>ICICI Bank</code> (₹5,00,000 Dr), aur <code>HSBC Bank</code> (₹7,00,000 Dr). Inhe alag <em>Contra Practice Company</em> mein banao (ya agar same company use kar rahe ho to Capital Cr mein +₹16,00,000 add karo).</li>
+                            <li><strong>Journal (F7) &amp; Provisions (F7):</strong> Un dono topics ke upar alag se Prerequisite Ledgers table di gayi hai — entry pass karne se pehle woh ledgers create kar lena.</li>
+                        </ul>
+                    </div>
+                </div>
 
-                <h2>Connection to Next Topic</h2>
-                <p>After creating Ledgers, the next step is <strong>Inventory Creation</strong> (Stock Items, Groups &amp; Units). Many transactions (especially Sales &amp; Purchase) will use both <strong>Ledgers</strong> and <strong>Stock Items</strong> together.</p>
+                <div data-lang="en">
+                    <h3>Verification</h3>
+                    <p>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Chart of Accounts</strong> &rarr; <strong>Ledgers</strong> to confirm every ledger name and group. After completing <a href="/TallyPrime/basic-tally/Tally-Prime-Basics/Tally-Prime-Inventory-Creation-Stock-Items-Groups-Units.html">Inventory Creation</a>, open <strong>Balance Sheet</strong> — there should be <strong>no "Difference in opening balances"</strong> line.</p>
+                </div>
+                <div data-lang="hi">
+                    <h3>Verification (Check Kaise Karein)</h3>
+                    <p><strong>Gateway of Tally</strong> &rarr; <strong>Chart of Accounts</strong> &rarr; <strong>Ledgers</strong> mein jaake saare naam aur groups check karo. <a href="/TallyPrime/basic-tally/Tally-Prime-Basics/Tally-Prime-Inventory-Creation-Stock-Items-Groups-Units.html">Inventory Creation</a> complete karne ke baad <strong>Balance Sheet</strong> open karo — wahan <strong>"Difference in opening balances"</strong> bilkul nahi dikhna chahiye.</p>
+                </div>
             </section>
 
             <nav id="breadcrumbs"></nav>

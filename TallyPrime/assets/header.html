@@ -1,7 +1,14 @@
 <header class="main-header">
     <a href="/">Main Page</a>
-     <a href="/Pages/basic-tally.html" class="logo">Tally Prime (Basic)</a>
-    <button id="navToggle" class="nav-toggle">
-        <i class="fa-solid fa-bars-staggered"></i>
-    </button>
+    <a href="/Pages/basic-tally.html" class="logo">Tally Prime (Basic)</a>
+    <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Notes language">
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-set-lang="hi" aria-pressed="false">Hinglish</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle topics sidebar" aria-expanded="false">
+            <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>
+        </button>
+    </div>
 </header>
+

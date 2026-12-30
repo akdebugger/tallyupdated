@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
+    <title>Tally Prime Inventory Creation</title>
 
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
@@ -21,303 +20,269 @@
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/tally-masters-flow.jpg" width="1200" height="675" loading="eager" alt="Business masters setup connecting accounting ledgers to stock items and warehouse inventory">
+                <figcaption>
+                    <span data-lang="en">Inventory Structure: Stock Groups, Categories, and Units feed directly into your Stock Items and automatically update Balance Sheet Opening Stock.</span>
+                    <span data-lang="hi">Inventory Structure: Stock Groups, Categories aur Units milkar Stock Items banate hain aur Balance Sheet mein Opening Stock automatically update hota hai.</span>
+                </figcaption>
+            </figure>
+
             <section class="notes-content">
-                <h2>Concept</h2>
-                <p><strong>Inventory</strong> in Tally Prime means managing your physical goods/stock. This section allows you to create:</p>
-                <ul>
-                    <li><strong>Stock Groups</strong> (categories of items)</li>
-                    <li><strong>Units of Measure</strong> (how you measure items)</li>
-                    <li><strong>Stock Items</strong> (actual products you buy and sell)</li>
-                </ul>
-                <p>This feature is used when your business deals with goods (trading or manufacturing).</p>
+                <div data-lang="en">
+                    <h2>Concept</h2>
+                    <p><strong>Inventory</strong> in TallyPrime tracks physical goods/stock bought and sold by your business. Before entering Purchase or Sales vouchers, create four elements in order: <strong>Stock Groups</strong> (broad product family), <strong>Stock Categories</strong> (brand), <strong>Units of Measure</strong> (<code>Nos</code>), and <strong>Stock Items</strong> (individual products with Purchase/Sales rates and Opening Stock).</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>Concept (Samajh)</h2>
+                    <p>TallyPrime mein <strong>Inventory</strong> ka matlab aapke business ke physical goods/stock ko track karna hai. Purchase ya Sales vouchers daalne se pehle ye 4 cheezein sequence mein banao: <strong>Stock Groups</strong> (product category), <strong>Stock Categories</strong> (brand), <strong>Units of Measure</strong> (<code>Nos</code>), aur <strong>Stock Items</strong> (har product uske Purchase/Sales rate aur Opening Stock ke saath).</p>
+                </div>
+
+                <div class="diagram-card">
+                    <svg role="img" viewBox="0 0 760 120" aria-label="Inventory creation sequence from Stock Group and Stock Category and Unit to Stock Item">
+                        <title>TallyPrime Inventory Creation Flow</title>
+                        <defs>
+                            <marker id="invArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/>
+                            </marker>
+                        </defs>
+                        <rect x="16" y="28" width="150" height="62" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                        <text x="91" y="54" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. Stock Group</text>
+                        <text x="91" y="72" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">CPU, Monitors, Printer</text>
+
+                        <line x1="166" y1="59" x2="202" y2="59" stroke="#0284c7" stroke-width="2" marker-end="url(#invArrow)"/>
+
+                        <rect x="208" y="28" width="150" height="62" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+                        <text x="283" y="54" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Category</text>
+                        <text x="283" y="72" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">HCL, IBM, HP, Epson</text>
+
+                        <line x1="358" y1="59" x2="394" y2="59" stroke="#0284c7" stroke-width="2" marker-end="url(#invArrow)"/>
+
+                        <rect x="400" y="28" width="135" height="62" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+                        <text x="467" y="54" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Unit</text>
+                        <text x="467" y="72" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">Nos (Numbers)</text>
+
+                        <line x1="535" y1="59" x2="571" y2="59" stroke="#0284c7" stroke-width="2" marker-end="url(#invArrow)"/>
+
+                        <rect x="577" y="22" width="166" height="74" rx="10" fill="#0f172a"/>
+                        <text x="660" y="50" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Stock Item</text>
+                        <text x="660" y="68" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10">Name + Qty + Rate</text>
+                        <text x="660" y="83" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10">Opening = ₹6,64,800</text>
+                    </svg>
+                    <p class="diagram-caption">Create Stock Groups, Categories, and Units before creating Stock Items so TallyPrime lets you select them from the dropdown list.</p>
+                </div>
+
+                <div data-lang="en">
+                    <h2>Step-by-Step Creation in TallyPrime</h2>
+                    <ol>
+                        <li><strong>Stock Group:</strong> Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Stock Group</strong> (e.g., <code>CPU</code>, <code>Monitors</code>, <code>Printer</code>).</li>
+                        <li><strong>Stock Category:</strong> Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Stock Category</strong> (if hidden, click <em>Show More</em>). Create <code>HCL</code>, <code>IBM</code>, <code>Compaq</code>, <code>ViewSonic</code>, <code>Microtech</code>, <code>HP</code>, <code>Epson</code>.</li>
+                        <li><strong>Unit:</strong> Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Unit</strong> &rarr; Symbol: <code>Nos</code>, Formal Name: <code>Numbers</code>.</li>
+                        <li><strong>Stock Item:</strong> Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Stock Item</strong>. Enter the exact name below, choose Group, Category, Unit (<code>Nos</code>), and enter <strong>Opening Balance Qty</strong> at the <strong>Purchase Price</strong> rate (for Standard Valuation).</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>Step-by-Step Creation in TallyPrime</h2>
+                    <ol>
+                        <li><strong>Stock Group:</strong> Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Stock Group</strong> (jaise <code>CPU</code>, <code>Monitors</code>, <code>Printer</code>).</li>
+                        <li><strong>Stock Category:</strong> Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Stock Category</strong> (agar na dikhe to <em>Show More</em> pe click karo). Banao: <code>HCL</code>, <code>IBM</code>, <code>Compaq</code>, <code>ViewSonic</code>, <code>Microtech</code>, <code>HP</code>, <code>Epson</code>.</li>
+                        <li><strong>Unit:</strong> Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Unit</strong> &rarr; Symbol: <code>Nos</code>, Formal Name: <code>Numbers</code>.</li>
+                        <li><strong>Stock Item:</strong> Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Stock Item</strong>. Neeche di gayi table se exact naam daalo, Group, Category, Unit (<code>Nos</code>) select karo, aur <strong>Opening Balance Qty</strong> ke saath <strong>Purchase Price</strong> rate enter karo.</li>
+                    </ol>
+                </div>
 
                 <hr>
 
-                <h2>Use Case & Real Life Practice</h2>
-                <ul>
-                    <li><strong>Use Case</strong>: Businesses that buy and sell products need to track stock quantity, value, and movement.</li>
-                    <li>
-                        <strong>Real Life Examples</strong>:
-                        <ul>
-                            <li>A mobile shop tracks different models of phones.</li>
-                            <li>A grocery store tracks rice, oil, spices.</li>
-                            <li>A stationery shop tracks notebooks, pens, files.</li>
-                        </ul>
-                    </li>
-                </ul>
-                <p><strong>Benefit</strong>: Tally automatically reduces stock when you sell and increases when you purchase.</p>
+                <h2>Practice Set — Master Inventory Table (Canonical Rates &amp; Values)</h2>
 
-                <hr>
-
-                <h2>Step-by-Step Guidance (Verbal Instructions)</h2>
-
-                <h3>1. Create Stock Group</h3>
-                <ol>
-                    <li>Gateway of Tally &rarr; <strong>Create</strong> &rarr; <strong>Stock Group</strong></li>
-                    <li>
-                        Enter:
-                        <ul>
-                            <li><strong>Name</strong>: e.g., “Mobiles”, “Groceries”, “Stationery”</li>
-                            <li><strong>Under</strong>: Primary or another group</li>
-                        </ul>
-                    </li>
-                    <li>Accept.</li>
-                </ol>
-
-                <h3>2. Create Unit of Measure</h3>
-                <ol>
-                    <li>Gateway &rarr; <strong>Create</strong> &rarr; <strong>Unit</strong></li>
-                    <li>
-                        Enter:
-                        <ul>
-                            <li><strong>Symbol</strong>: Nos, Kg, Box, Pcs, Dozen</li>
-                            <li><strong>Formal Name</strong>: Numbers, Kilograms, etc.</li>
-                        </ul>
-                    </li>
-                    <li>Accept.</li>
-                </ol>
-
-                <h3>3. Create Stock Item</h3>
-                <ol>
-                    <li>Gateway &rarr; <strong>Create</strong> &rarr; <strong>Stock Item</strong></li>
-                    <li>
-                        Enter:
-                        <ul>
-                            <li><strong>Name</strong>: e.g., “Redmi Note 12”</li>
-                            <li><strong>Under</strong>: Select proper Stock Group</li>
-                            <li><strong>Units</strong>: Select unit (Nos)</li>
-                            <li>
-                                <strong>Rate</strong>:
-                                <ul>
-                                    <li>Purchase Price (optional)</li>
-                                    <li>Sales Price (optional)</li>
-                                </ul>
-                            </li>
-                            <li><strong>Opening Balance</strong>: Quantity + Rate (if any)</li>
-                        </ul>
-                    </li>
-                    <li>Accept.</li>
-                </ol>
-
-                <hr>
-
-                <h2>Example</h2>
-                <p><strong>Stock Group</strong>: Electronics<br>
-                <strong>Unit</strong>: Nos</p>
-
-                <p><strong>Stock Items</strong>:</p>
-                <ol>
-                    <li>
-                        <strong>Dell Laptop</strong>
-                        <ul>
-                            <li>Under: Electronics</li>
-                            <li>Units: Nos</li>
-                            <li>Purchase Price: ₹38,000</li>
-                            <li>Sales Price: ₹45,000</li>
-                            <li>Opening Qty: 5 Nos @ ₹37,000</li>
-                        </ul>
-                    </li>
-                    <li>
-                        <strong>Wireless Mouse</strong>
-                        <ul>
-                            <li>Under: Electronics</li>
-                            <li>Units: Nos</li>
-                            <li>Purchase Price: ₹350</li>
-                            <li>Sales Price: ₹550</li>
-                        </ul>
-                    </li>
-                </ol>
-
-                <hr>
-
-                <h2>Practice Set for Students</h2>
-                <p><strong>Create the following in your Practice Company</strong>:</p>
-
-                <!-- <p><strong>A. Stock Groups</strong>:</p>
-                <ol>
-                    <li>Electronics</li>
-                    <li>Accessories</li>
-                </ol>
-
-                <p><strong>B. Units</strong>:</p>
-                <ol>
-                    <li>Nos (Numbers)</li>
-                    <li>Box</li>
-                </ol>
-
-                <p><strong>C. Stock Items</strong>:</p>
-                <ol>
-                    <li>
-                        <strong>HP Laptop</strong>
-                        <ul>
-                            <li>Group: Electronics</li>
-                            <li>Unit: Nos</li>
-                            <li>Purchase Rate: ₹42,000</li>
-                            <li>Sales Rate: ₹48,000</li>
-                            <li>Opening Stock: 3 Nos @ ₹41,000</li>
-                        </ul>
-                    </li>
-                    <li>
-                        <strong>USB Cable</strong>
-                        <ul>
-                            <li>Group: Accessories</li>
-                            <li>Unit: Nos</li>
-                            <li>Purchase Rate: ₹80</li>
-                            <li>Sales Rate: ₹150</li>
-                        </ul>
-                    </li>
-                    <li>
-                        <strong>Notebook</strong>
-                        <ul>
-                            <li>Group: Stationery (create new group)</li>
-                            <li>Unit: Nos</li>
-                            <li>Opening Stock: 50 Nos @ ₹40</li>
-                        </ul>
-                    </li>
-                </ol> -->
-            <div class="table-responsive">
-<table>
-    <caption>Inventory Information</caption>
-
-    <thead>
-        <tr>
-            <th>Group</th>
-            <th>Category</th>
-            <th>Stock Item</th>
-            <th>Purchase Price (₹)</th>
-            <th>Sales Price (₹)</th>
-            <th>Stock</th>
-        </tr>
-    </thead>
-
-    <tbody>
-
-        <tr>
-            <td rowspan="6">CPU</td>
-            <td rowspan="2">HCL</td>
-            <td>486 Dx4</td>
-            <td>7,000</td>
-            <td>9,000</td>
-            <td>6</td>
-        </tr>
-
-        <tr>
-            <td>386 Dx4</td>
-            <td>5,000</td>
-            <td>7,000</td>
-            <td>6</td>
-        </tr>
-
-        <tr>
-            <td rowspan="2">IBM</td>
-            <td>P1-300</td>
-            <td>10,000</td>
-            <td>12,000</td>
-            <td>4</td>
-        </tr>
-
-        <tr>
-            <td>P2-300</td>
-            <td>12,000</td>
-            <td>14,000</td>
-            <td>4</td>
-        </tr>
-
-        <tr>
-            <td rowspan="2">Compaq</td>
-            <td>Laptop A100</td>
-            <td>50,000</td>
-            <td>55,000</td>
-            <td>4</td>
-        </tr>
-
-        <tr>
-            <td>Laptop B200</td>
-            <td>55,000</td>
-            <td>60,000</td>
-            <td>2</td>
-        </tr>
-
-        <tr>
-            <td rowspan="4">MONITORS</td>
-            <td rowspan="2">ViewSonic</td>
-            <td>15" Color Monitor</td>
-            <td>5,000</td>
-            <td>7,000</td>
-            <td>2</td>
-        </tr>
-
-        <tr>
-            <td>21" Color Monitor</td>
-            <td>5,500</td>
-            <td>7,500</td>
-            <td>5</td>
-        </tr>
-
-        <tr>
-            <td rowspan="2">Microtech</td>
-            <td>15" Monochrome Monitor</td>
-            <td>3,000</td>
-            <td>5,000</td>
-            <td>6</td>
-        </tr>
-
-        <tr>
-            <td>21" Monochrome Monitor</td>
-            <td>3,500</td>
-            <td>5,500</td>
-            <td>4</td>
-        </tr>
-
-        <tr>
-            <td rowspan="4">Printer</td>
-            <td rowspan="2">HP</td>
-            <td>HP610</td>
-            <td>5,600</td>
-            <td>7,600</td>
-            <td>4</td>
-        </tr>
-
-        <tr>
-            <td>HP810</td>
-            <td>8,100</td>
-            <td>10,100</td>
-            <td>4</td>
-        </tr>
-
-        <tr>
-            <td rowspan="2">Epson</td>
-            <td>Epson400</td>
-            <td>4,500</td>
-            <td>6,500</td>
-            <td>7</td>
-        </tr>
-
-        <tr>
-            <td>Epson800</td>
-            <td>4,000</td>
-            <td>6,000</td>
-            <td>6</td>
-        </tr>
-
-    </tbody>
-
-</table>
-
-            </div>
-                <p><strong>Verification</strong>:<br>
-                Go to <strong>Display</strong> &rarr; <strong>Inventory Info</strong> &rarr; <strong>Stock Items</strong> and check all items.</p>
-
-                <hr>
-
-                <h2>Connection to Next Topic</h2>
-                <p>Now that you have created <strong>Ledgers</strong> and <strong>Stock Items</strong>, you are fully ready to record transactions using <strong>Vouchers</strong> (Receipt, Payment, Sales, Purchase, etc.).</p>
-                <p>In Sales and Purchase vouchers, you will use both <strong>Ledgers</strong> (for party name and sales/purchase account) and <strong>Stock Items</strong> (for quantity and rate).</p>
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Reference Added, Names Standardized &amp; Negative Stock Fixed:</strong> Every item name matches Purchase, Sales, Debit Note, and Credit Note vouchers exactly (fixing <code>486 Dx4</code> vs <code>486Dx4</code>, <code>HP610</code> vs <code>HP-610</code>, and <code>386Dx3</code>). <code>15" Color Monitor</code> opening qty is adjusted from <code>2</code> to <strong><code>5 Nos</code></strong> so closing stock never goes negative after Debit Notes <code>D2</code> &amp; <code>D4</code>.
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Reference Added, Naam Standardized aur Negative Stock Fix Kiya Gaya:</strong> Saare item names ab har voucher se match karte hain (<code>486 Dx4</code> vs <code>486Dx4</code>, <code>HP610</code> vs <code>HP-610</code>, aur <code>386Dx3</code> typos fix ki gayi hain). <code>15" Color Monitor</code> ka opening qty <code>2</code> se <strong><code>5 Nos</code></strong> kar diya hai taaki Debit Notes <code>D2</code> &amp; <code>D4</code> ke baad stock negative na jaye!
+                    </div>
+                </div>
             </section>
-             
 
+            <div class="table-responsive">
+                <table>
+                    <caption>Master Inventory List (Unit: Nos for All Items — Opening Value Totals ₹6,64,800)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Group</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Stock Item (Exact Name)</th>
+                            <th scope="col">Unit</th>
+                            <th scope="col">Purchase Price (₹)</th>
+                            <th scope="col">Sales Price (₹)</th>
+                            <th scope="col">Opening Qty</th>
+                            <th scope="col">Opening Value (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CPU</td>
+                            <td>HCL</td>
+                            <td><strong>486Dx4</strong></td>
+                            <td>Nos</td>
+                            <td>7,000</td>
+                            <td>9,000</td>
+                            <td>6</td>
+                            <td>42,000</td>
+                        </tr>
+                        <tr>
+                            <td>CPU</td>
+                            <td>HCL</td>
+                            <td><strong>386Dx4</strong></td>
+                            <td>Nos</td>
+                            <td>5,000</td>
+                            <td>7,000</td>
+                            <td>6</td>
+                            <td>30,000</td>
+                        </tr>
+                        <tr>
+                            <td>CPU</td>
+                            <td>IBM</td>
+                            <td><strong>P1-300</strong></td>
+                            <td>Nos</td>
+                            <td>10,000</td>
+                            <td>12,000</td>
+                            <td>4</td>
+                            <td>40,000</td>
+                        </tr>
+                        <tr>
+                            <td>CPU</td>
+                            <td>IBM</td>
+                            <td><strong>P2-300</strong></td>
+                            <td>Nos</td>
+                            <td>12,000</td>
+                            <td>14,000</td>
+                            <td>4</td>
+                            <td>48,000</td>
+                        </tr>
+                        <tr>
+                            <td>CPU</td>
+                            <td>Compaq</td>
+                            <td><strong>Laptop A100</strong></td>
+                            <td>Nos</td>
+                            <td>50,000</td>
+                            <td>55,000</td>
+                            <td>4</td>
+                            <td>2,00,000</td>
+                        </tr>
+                        <tr>
+                            <td>CPU</td>
+                            <td>Compaq</td>
+                            <td><strong>Laptop B200</strong></td>
+                            <td>Nos</td>
+                            <td>55,000</td>
+                            <td>60,000</td>
+                            <td>2</td>
+                            <td>1,10,000</td>
+                        </tr>
+                        <tr>
+                            <td>Monitors</td>
+                            <td>ViewSonic</td>
+                            <td><strong>15" Color Monitor</strong></td>
+                            <td>Nos</td>
+                            <td>5,000</td>
+                            <td>7,000</td>
+                            <td>5</td>
+                            <td>25,000</td>
+                        </tr>
+                        <tr>
+                            <td>Monitors</td>
+                            <td>ViewSonic</td>
+                            <td><strong>21" Color Monitor</strong></td>
+                            <td>Nos</td>
+                            <td>5,500</td>
+                            <td>7,500</td>
+                            <td>5</td>
+                            <td>27,500</td>
+                        </tr>
+                        <tr>
+                            <td>Monitors</td>
+                            <td>Microtech</td>
+                            <td><strong>15" Monochrome Monitor</strong></td>
+                            <td>Nos</td>
+                            <td>3,000</td>
+                            <td>5,000</td>
+                            <td>6</td>
+                            <td>18,000</td>
+                        </tr>
+                        <tr>
+                            <td>Monitors</td>
+                            <td>Microtech</td>
+                            <td><strong>21" Monochrome Monitor</strong></td>
+                            <td>Nos</td>
+                            <td>3,500</td>
+                            <td>5,500</td>
+                            <td>4</td>
+                            <td>14,000</td>
+                        </tr>
+                        <tr>
+                            <td>Printer</td>
+                            <td>HP</td>
+                            <td><strong>HP-610</strong></td>
+                            <td>Nos</td>
+                            <td>5,600</td>
+                            <td>7,600</td>
+                            <td>4</td>
+                            <td>22,400</td>
+                        </tr>
+                        <tr>
+                            <td>Printer</td>
+                            <td>HP</td>
+                            <td><strong>HP-810</strong></td>
+                            <td>Nos</td>
+                            <td>8,100</td>
+                            <td>10,100</td>
+                            <td>4</td>
+                            <td>32,400</td>
+                        </tr>
+                        <tr>
+                            <td>Printer</td>
+                            <td>Epson</td>
+                            <td><strong>Epson 400</strong></td>
+                            <td>Nos</td>
+                            <td>4,500</td>
+                            <td>6,500</td>
+                            <td>7</td>
+                            <td>31,500</td>
+                        </tr>
+                        <tr>
+                            <td>Printer</td>
+                            <td>Epson</td>
+                            <td><strong>Epson 800</strong></td>
+                            <td>Nos</td>
+                            <td>4,000</td>
+                            <td>6,000</td>
+                            <td>6</td>
+                            <td>24,000</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6">Total Opening Stock (Matches Balance Sheet Asset side!)</td>
+                            <td>67 Nos</td>
+                            <td>₹6,64,800</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <section class="notes-content">
+                <div data-lang="en">
+                    <h3>Verification</h3>
+                    <p>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Stock Summary</strong> and verify the total value is <strong>₹6,64,800</strong> (67 Nos). Check <strong>Balance Sheet</strong> — combined with the balanced <a href="/TallyPrime/basic-tally/Tally-Prime-Basics/Tally-Prime-Ledgers-Creation.html">Master Ledgers</a>, Assets and Liabilities both equal <strong>₹82,64,800</strong>!</p>
+                </div>
+                <div data-lang="hi">
+                    <h3>Verification (Check Kaise Karein)</h3>
+                    <p><strong>Gateway of Tally</strong> &rarr; <strong>Stock Summary</strong> mein total value <strong>₹6,64,800</strong> (67 Nos) check karo. Phir <strong>Balance Sheet</strong> kholo — <a href="/TallyPrime/basic-tally/Tally-Prime-Basics/Tally-Prime-Ledgers-Creation.html">Master Ledgers</a> ke saath Assets aur Liabilities dono bilkul barabar <strong>₹82,64,800</strong> honge!</p>
+                </div>
+            </section>
 
             <nav id="breadcrumbs"></nav>
             <div id="topicProgress"></div>

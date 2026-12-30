@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDS Explained</title>
+
+    <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="parent-container">
+        <aside id="sidebar"></aside>
+        <main>
+            <h1 id="topicTitle"></h1>
+            <div id="prev-next"></div>
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/tds-concept-flow.jpg" width="1200" height="675" loading="eager" alt="Company splitting payment into net fee to contractor and TDS tax shield routed directly to government treasury">
+                <figcaption>
+                    <span data-lang="en">How TDS Works: The payer (Deductor) deducts tax at source, pays the net balance to the payee (Deductee), and deposits the deducted tax directly with the Government.</span>
+                    <span data-lang="hi">TDS Kaise Kaam Karta Hai: Payment karne wala (Deductor) payment se pehle hi tax kaat leta hai, baki net paisa party (Deductee) ko deta hai, aur kata hua tax seedha Government ko jama karwata hai.</span>
+                </figcaption>
+            </figure>
+
+            <section class="notes-content">
+                <div data-lang="en">
+                    <h2>1. What is TDS (Tax Deducted at Source)?</h2>
+                    <p><strong>TDS</strong> is an Income Tax collection mechanism where the person/business making a specified payment (rent, professional fee, contract, commission, salary, interest) <strong>deducts tax before paying</strong> the recipient and deposits it with the Government on the recipient's behalf.</p>
+                    <p><strong>Why does TDS exist?</strong> It prevents tax evasion, ensures steady tax inflow for the Government throughout the year, and lets recipients claim that deducted amount as tax credit in <strong>Form 26AS / AIS</strong>.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. TDS (Tax Deducted at Source) Kya Hai?</h2>
+                    <p><strong>TDS</strong> Income Tax collect karne ka ek smart system hai jisme payment karne wala business (rent, professional fee, contract, commission, salary, interest dete waqt) <strong>payment se pehle hi tax kaat leta hai</strong> aur party ke behalf par Government ko jama kar deta hai.</p>
+                    <p><strong>TDS kyun hota hai?</strong> Tax chori rukti hai, Government ko poore saal regular tax milta hai, aur party apna kata hua tax <strong>Form 26AS / AIS</strong> mein credit claim kar sakti hai.</p>
+                </div>
+
+                <div class="diagram-card">
+                    <svg role="img" viewBox="0 0 760 120" aria-label="TDS Lifecycle: Expense Bill booked with TDS deducted, Net Payment to Party, Deposit Challan to Government, Quarterly Return 26Q, Form 16A Certificate">
+                        <title>Complete TDS Lifecycle</title>
+                        <defs>
+                            <marker id="tdsArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/>
+                            </marker>
+                        </defs>
+                        <rect x="8" y="24" width="136" height="72" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                        <text x="76" y="52" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">1. Book Bill</text>
+                        <text x="76" y="69" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">Deduct TDS at</text>
+                        <text x="76" y="82" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">credit or payment</text>
+
+                        <line x1="144" y1="60" x2="160" y2="60" stroke="#0284c7" stroke-width="2" marker-end="url(#tdsArr)"/>
+
+                        <rect x="164" y="24" width="136" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                        <text x="232" y="52" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">2. Pay Party</text>
+                        <text x="232" y="69" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">Gross Bill − TDS</text>
+                        <text x="232" y="82" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">(Net Payable)</text>
+
+                        <line x1="300" y1="60" x2="316" y2="60" stroke="#0284c7" stroke-width="2" marker-end="url(#tdsArr)"/>
+
+                        <rect x="320" y="24" width="136" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                        <text x="388" y="52" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">3. Deposit Tax</text>
+                        <text x="388" y="69" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">By 7th of next</text>
+                        <text x="388" y="82" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">month (Challan)</text>
+
+                        <line x1="456" y1="60" x2="472" y2="60" stroke="#0284c7" stroke-width="2" marker-end="url(#tdsArr)"/>
+
+                        <rect x="476" y="24" width="136" height="72" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                        <text x="544" y="52" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="11" font-weight="700">4. File Return</text>
+                        <text x="544" y="69" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">Quarterly Form</text>
+                        <text x="544" y="82" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10">24Q / 26Q</text>
+
+                        <line x1="612" y1="60" x2="628" y2="60" stroke="#0284c7" stroke-width="2" marker-end="url(#tdsArr)"/>
+
+                        <rect x="632" y="24" width="120" height="72" rx="10" fill="#0f172a"/>
+                        <text x="692" y="52" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">5. Form 16A</text>
+                        <text x="692" y="69" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10">Issue TDS Cert.</text>
+                        <text x="692" y="82" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10">to Party</text>
+                    </svg>
+                    <p class="diagram-caption">Every TDS transaction follows these 5 steps — from deducting on the bill to issuing Form 16 / 16A.</p>
+                </div>
+
+                <hr>
+
+                <h2>2. Key TDS Terms (Must Know)</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>Deductor</h4>
+                        <p>The buyer/payer who deducts TDS from the bill and deposits it with the Government.</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Deductee</h4>
+                        <p>The seller/service provider who receives the net amount and claims TDS credit in their ITR.</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>TAN (10-digit)</h4>
+                        <p>Tax Deduction &amp; Collection Account Number — mandatory for the Deductor to deduct, pay, and file TDS returns (e.g., <code>MUMT12345A</code>).</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>PAN (10-digit)</h4>
+                        <p>Permanent Account Number of the Deductee. If missing/invalid, <strong>Section 206AA</strong> forces TDS at <strong>20%</strong> (or applicable rate, whichever is higher)!</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h2>3. Quick Example — ₹50,000 Professional Fee (Sec 194J @ 10%)</h2>
+                <div class="callout">
+                    <div data-lang="en">
+                        Suppose your company hires a CA for <strong>₹50,000</strong> (above the ₹30,000 threshold under Section 194J):
+                        <ul>
+                            <li><strong>Total Bill (Expense):</strong> ₹50,000</li>
+                            <li><strong>Less: TDS @ 10% (with valid PAN):</strong> ₹5,000 &rarr; <em>Deposited to Government by 7th of next month</em></li>
+                            <li><strong>Net Paid to CA:</strong> ₹45,000</li>
+                            <li><em>Without PAN (Sec 206AA @ 20%):</em> TDS jumps to <strong>₹10,000</strong>, net paid = ₹40,000!</li>
+                        </ul>
+                    </div>
+                    <div data-lang="hi">
+                        Maan lijiye aapki company ne CA se <strong>₹50,000</strong> ki service li (Sec 194J ki ₹30,000 limit se upar):
+                        <ul>
+                            <li><strong>Total Bill (Expense):</strong> ₹50,000</li>
+                            <li><strong>Less: TDS @ 10% (valid PAN ke saath):</strong> ₹5,000 &rarr; <em>Agle mahine ki 7 tarikh tak Government ko jama</em></li>
+                            <li><strong>CA ko Net Payment:</strong> ₹45,000</li>
+                            <li><em>Agar PAN na ho (Sec 206AA @ 20%):</em> TDS <strong>₹10,000</strong> kat jayega aur CA ko sirf ₹40,000 milega!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h2>4. Most Important TDS Sections (Quick Reference)</h2>
+            </section>
+
+            <div class="table-responsive">
+                <table>
+                    <caption>Frequently Used TDS Sections (Standard Rates — Check Current Finance Act for Annual Updates)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Section</th>
+                            <th scope="col">Nature of Payment</th>
+                            <th scope="col">Rate (With PAN)</th>
+                            <th scope="col">Typical Annual Threshold</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="badge badge-sec">194C</span></td><td>Contractor / Sub-Contractor (Advertising, Transport, Repairs)</td><td><strong>1%</strong> (Ind./HUF)<br><strong>2%</strong> (Others)</td><td>₹30,000 single / ₹1,00,000 annual</td></tr>
+                        <tr><td><span class="badge badge-sec">194J</span></td><td>Professional Fees (CA, Lawyer, Architect) / Technical Services</td><td><strong>10%</strong> (Prof.)<br><strong>2%</strong> (Tech.)</td><td>₹30,000 (updated limits may apply)</td></tr>
+                        <tr><td><span class="badge badge-sec">194I</span></td><td>Rent — Land/Building vs Plant/Machinery</td><td><strong>10%</strong> (Building)<br><strong>2%</strong> (Machinery)</td><td>₹2,40,000 p.a. (revised higher in recent budgets)</td></tr>
+                        <tr><td><span class="badge badge-sec">194H</span></td><td>Commission or Brokerage</td><td><strong>5%</strong> (check latest 2%)</td><td>₹15,000 p.a.</td></tr>
+                        <tr><td><span class="badge badge-sec">194A</span></td><td>Interest (Other than Securities)</td><td><strong>10%</strong></td><td>₹5,000 / ₹40,000+ (Bank)</td></tr>
+                        <tr><td><span class="badge badge-sec">192</span></td><td>Salary to Employees</td><td>Income Tax Slab Rate</td><td>Basic Exemption Limit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <section class="notes-content">
+                <hr>
+                <h2>5. TDS Exceptions &amp; Important Due Dates</h2>
+                <ul>
+                    <li><strong>Lower / Nil Deduction Certificate (Sec 197):</strong> Deductee can submit a certificate from the Income Tax Officer to deduct TDS at a lower rate or 0%.</li>
+                    <li><strong>Declaration Form 15G / 15H:</strong> Eligible individuals whose total income is below taxable limit can avoid TDS on interest (Sec 194A).</li>
+                    <li><strong>Monthly Tax Deposit Due Date:</strong> <strong>7th of the following month</strong> (March deductions due by <strong>April 30</strong>).</li>
+                    <li><strong>Quarterly Return Filing:</strong> <strong>Form 24Q</strong> (Salary) &amp; <strong>Form 26Q</strong> (Non-Salary) — due July 31, Oct 31, Jan 31, and May 31.</li>
+                </ul>
+
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Ready for Hands-On Practice?</strong> Continue to <a href="/TallyPrime/advance-tally/Tally-Prime-With-Tax-Deducted-At-Source-TDS/TDS-Practical.html"><strong>TDS Practical →</strong></a> to configure F11, Statutory Masters, automated deduction entries, challan payment, and Form 26Q reports inside TallyPrime.
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Practical Seekhne Ke Liye Ready?</strong> Ab agle topic <a href="/TallyPrime/advance-tally/Tally-Prime-With-Tax-Deducted-At-Source-TDS/TDS-Practical.html"><strong>TDS Practical →</strong></a> par jao aur TallyPrime mein F11 setup, Masters, automatic TDS deduction, challan payment aur Form 26Q step-by-step karo!
+                    </div>
+                </div>
+            </section>
+
+            <nav id="breadcrumbs"></nav>
+            <div id="topicProgress"></div>
+            <div id="moduleProgress"></div>
+        </main>
+    </div>
+    <div id="footer"></div>
+    <script src="/TallyPrime/scripts/acourse-data.js"></script>
+    <script src="/TallyPrime/scripts/ashared.js"></script>
+</body>
+</html>

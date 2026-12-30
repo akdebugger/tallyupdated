@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
+    <title>Purchase Order &amp; Invoice Voucher</title>
 
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
@@ -21,260 +20,249 @@
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/voucher-transactions-flow.jpg" width="1200" height="675" loading="eager" alt="Purchase cycle from order clipboard to goods delivery box, return parcel, and payment card">
+                <figcaption>
+                    <span data-lang="en">Complete Purchase Cycle: Place Order (<code>Ctrl + F9</code>) &rarr; Record Invoice (<code>F9</code>) &rarr; Purchase Return if needed (<code>Alt + F5</code>) &rarr; Pay Supplier (<code>F5</code>).</span>
+                    <span data-lang="hi">Poora Purchase Cycle: Order Place karo (<code>Ctrl + F9</code>) &rarr; Invoice Record karo (<code>F9</code>) &rarr; Return ho to Debit Note (<code>Alt + F5</code>) &rarr; Supplier ko Payment (<code>F5</code>).</span>
+                </figcaption>
+            </figure>
+
             <section class="notes-content">
-                <h2>1. Core Concept</h2>
-                <ul>
-                    <li><strong>Purchase Order (PO):</strong> A formal commitment placed with a supplier to purchase goods at a specified rate and future date. It tracks pending orders without affecting accounting ledgers or stock balances directly.</li>
-                    <li><strong>Purchase Invoice (F9):</strong> The financial voucher recording the actual bill and receipt of goods, which directly updates stock and accounting ledgers.</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>1. Core Concept</h2>
+                    <ul>
+                        <li><strong>Purchase Order (PO — <code>Ctrl + F9</code>):</strong> A formal commitment placed with a supplier to buy goods. It tracks pending orders <em>without</em> affecting ledgers or stock balances directly.</li>
+                        <li><strong>Purchase Invoice (<code>F9</code>):</strong> The financial voucher recording the actual supplier bill and receipt of goods, updating both stock and Accounts Payable.</li>
+                    </ul>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Core Concept (Samajh)</h2>
+                    <ul>
+                        <li><strong>Purchase Order (PO — <code>Ctrl + F9</code>):</strong> Supplier ko maal kharidne ka formal order. Isse sirf pending order track hota hai — accounting ledgers ya stock balance direct affect <em>nahi</em> hota.</li>
+                        <li><strong>Purchase Invoice (<code>F9</code>):</strong> Actual supplier bill aur maal milne ki financial entry. Isse stock aur supplier ka payable balance dono update hote hain.</li>
+                    </ul>
+                </div>
 
-                <blockquote>
-                    <strong>The TallyPrime Purchase Cycle:</strong><br>
-                    <code>Purchase Order (Ctrl + F9)</code> &rarr; <code>Receipt Note / Goods Inward (Alt + F9)*</code> &rarr; <code>Purchase Invoice (F9)</code><br>
-                    <em>*(Note: Linking PO directly to Invoice is standard when Receipt Notes aren't used)*</em>.
-                </blockquote>
+                <div class="diagram-card">
+                    <svg role="img" viewBox="0 0 760 112" aria-label="Purchase flow from Purchase Order Ctrl F9 to Purchase Invoice F9 to Debit Note Alt F5 to Payment F5">
+                        <title>TallyPrime Purchase Workflow</title>
+                        <defs>
+                            <marker id="poArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/>
+                            </marker>
+                        </defs>
+                        <rect x="12" y="20" width="165" height="70" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                        <text x="94" y="47" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Purchase Order</text>
+                        <text x="94" y="68" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="11" font-weight="700">Ctrl + F9</text>
+
+                        <line x1="177" y1="55" x2="203" y2="55" stroke="#0284c7" stroke-width="2" marker-end="url(#poArr)"/>
+
+                        <rect x="209" y="20" width="165" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                        <text x="291" y="47" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Purchase Invoice</text>
+                        <text x="291" y="68" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="11" font-weight="700">F9 (Stock +)</text>
+
+                        <line x1="374" y1="55" x2="400" y2="55" stroke="#0284c7" stroke-width="2" marker-end="url(#poArr)"/>
+
+                        <rect x="406" y="20" width="165" height="70" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                        <text x="488" y="47" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Debit Note (Return)</text>
+                        <text x="488" y="68" text-anchor="middle" fill="#c2410c" font-family="monospace" font-size="11" font-weight="700">Alt + F5 (Stock −)</text>
+
+                        <line x1="571" y1="55" x2="597" y2="55" stroke="#0284c7" stroke-width="2" marker-end="url(#poArr)"/>
+
+                        <rect x="603" y="20" width="145" height="70" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                        <text x="675" y="47" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Payment</text>
+                        <text x="675" y="68" text-anchor="middle" fill="#047857" font-family="monospace" font-size="11" font-weight="700">F5 (Agst Ref)</text>
+                    </svg>
+                    <p class="diagram-caption">In TallyPrime, Purchase Orders link directly to Purchase Invoices (Receipt Note Alt + F9 is optional).</p>
+                </div>
+
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Fixes Applied Here:</strong>
+                        <ul>
+                            <li>Corrected the Purchase Order shortcut in activation steps from <em>Ctrl + F4</em> (wrong) to <strong><code>Ctrl + F9</code></strong>.</li>
+                            <li>Added <strong>Linked Order No.</strong>, <strong>Unit Rate (₹)</strong>, and <strong>Total Amount (₹)</strong> referencing <a href="/TallyPrime/basic-tally/Tally-Prime-Basics/Tally-Prime-Inventory-Creation-Stock-Items-Groups-Units.html">Master Inventory Rates</a>.</li>
+                            <li>Aligned Purchase dates <strong>before</strong> the corresponding Sales Invoices so stock never turns negative.</li>
+                        </ul>
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Is Page Par Fix Kiye Gaye Issues:</strong>
+                        <ul>
+                            <li>Activation step mein galat shortcut <em>Ctrl + F4</em> ko correct karke <strong><code>Ctrl + F9</code></strong> kiya gaya hai.</li>
+                            <li><strong>Linked Order No.</strong>, <strong>Unit Rate (₹)</strong> aur <strong>Total Amount (₹)</strong> add kiye gaye hain (<a href="/TallyPrime/basic-tally/Tally-Prime-Basics/Tally-Prime-Inventory-Creation-Stock-Items-Groups-Units.html">Master Inventory</a> ke rates ke saath).</li>
+                            <li>Purchase dates ko Sales dates se <strong>pehle</strong> rakha gaya hai taaki stock kabhi negative na ho!</li>
+                        </ul>
+                    </div>
+                </div>
 
                 <hr>
 
-                <h2>2. Feature Activation in TallyPrime</h2>
-
-                <h3>Step A: Enable Order Processing</h3>
-                <ol>
-                    <li>Press <strong>F11</strong> (Features) on the Gateway of Tally.</li>
-                    <li>Set <strong>Enable Purchase Order Processing</strong> to <strong>Yes</strong>.</li>
-                    <li>Set <strong>Enable Sales Order Processing</strong> to <strong>Yes</strong>.</li>
-                    <li>Press <strong>Ctrl + A</strong> to save.</li>
-                </ol>
-
-                <h3>Step B: Activate Voucher Type (If Inactive)</h3>
-                <ul>
-                    <li><strong>Method 1 (Fastest):</strong> Go to <strong>Vouchers</strong> &rarr; Press <strong>F10 (Other Vouchers)</strong> &rarr; Select <strong>Purchase Order</strong> (Shortcut: <strong>Ctrl + F4</strong>). When prompted to activate, press <strong>Y</strong> or select <strong>Yes</strong>.</li>
-                    <li><strong>Method 2:</strong> <strong>Gateway of Tally</strong> &rarr; <strong>Alter</strong> &rarr; <strong>Voucher Type</strong> &rarr; <strong>Purchase Order</strong> &rarr; Set <strong>Activate this Voucher Type</strong> to <strong>Yes</strong> &rarr; Save with <strong>Ctrl + A</strong>.</li>
-                </ul>
-
-                <hr>
-
-                <h2>3. How to Record Vouchers</h2>
-
-                <h3>Recording Purchase Orders (<code>Ctrl + F9</code> )</h3>
-                <ol>
-                    <li>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Vouchers</strong> &rarr; Press <strong>Ctrl + F9</strong> (Purchase Order).</li>
-                    <li>Select <strong>Party A/c Name</strong> (Supplier).</li>
-                    <li>Enter <strong>Order No.</strong></li>
-                    <li>Select the <strong>Purchase Ledger</strong>.</li>
-                    <li>Select <strong>Stock Item</strong>, enter <strong>Due On</strong> date, <strong>Quantity</strong>, and <strong>Rate</strong>.</li>
-                    <li>Enter Narration: <code>BEING ORDER PLACED</code>.</li>
-                    <li>Press <strong>Ctrl + A</strong> to save.</li>
-                </ol>
-
-                <h3>Recording Purchase Invoices (<code>F9</code>)</h3>
-                <ol>
-                    <li>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Vouchers</strong> &rarr; Press <strong>F9</strong> (Purchase).</li>
-                    <li>Enter <strong>Supplier Invoice No.</strong> and Invoice Date.</li>
-                    <li>Select <strong>Party A/c Name</strong>.</li>
-                    <li>In the <strong>Order Details</strong> screen, select the corresponding <strong>Order No.</strong> (item details will auto-fill).</li>
-                    <li>Enter Narration: <code>Being goods purchased on credit</code>.</li>
-                    <li>Press <strong>Ctrl + A</strong> to save.</li>
-                </ol>
+                <div data-lang="en">
+                    <h2>2. Feature Activation &amp; Recording Steps</h2>
+                    <ol>
+                        <li>Press <span class="badge badge-key">F11</span> &rarr; Set <strong>Enable Purchase Order Processing</strong> &amp; <strong>Enable Sales Order Processing</strong> to <strong>Yes</strong> &rarr; Save (<span class="badge badge-key">Ctrl + A</span>).</li>
+                        <li><strong>Activate Voucher Type (if inactive):</strong> Go to <strong>Vouchers</strong> &rarr; <span class="badge badge-key">F10</span> (Other Vouchers) &rarr; Select <strong>Purchase Order</strong> (<span class="badge badge-key">Ctrl + F9</span>) &rarr; Press <strong>Y</strong> to activate.</li>
+                        <li><strong>Record PO (<span class="badge badge-key">Ctrl + F9</span>):</strong> Choose Supplier, enter exact <strong>Order No.</strong> (e.g., <code>Sun/101</code>), Purchase Ledger, Stock Items, Qty, and Rate from Master Inventory &rarr; Narration: <code>Being order placed</code> &rarr; Save.</li>
+                        <li><strong>Record Purchase Invoice (<span class="badge badge-key">F9</span>):</strong> Enter Supplier Invoice No. (e.g., <code>P-101</code>), select Supplier, pick matching <strong>Order No.</strong> in Order Details (items auto-fill!), verify Total Amount &rarr; Narration: <code>Being goods purchased on credit</code> &rarr; Save.</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. Feature Activation aur Recording Steps</h2>
+                    <ol>
+                        <li><span class="badge badge-key">F11</span> dabao &rarr; <strong>Enable Purchase Order Processing</strong> aur <strong>Enable Sales Order Processing</strong> ko <strong>Yes</strong> karo &rarr; <span class="badge badge-key">Ctrl + A</span> se save karo.</li>
+                        <li><strong>Voucher Type Activate karo (agar inactive ho):</strong> <strong>Vouchers</strong> &rarr; <span class="badge badge-key">F10</span> (Other Vouchers) &rarr; <strong>Purchase Order</strong> (<span class="badge badge-key">Ctrl + F9</span>) select karo &rarr; <strong>Y</strong> dabao.</li>
+                        <li><strong>PO Record karo (<span class="badge badge-key">Ctrl + F9</span>):</strong> Supplier select karo, exact <strong>Order No.</strong> daalo (jaise <code>Sun/101</code>), Purchase Ledger, Stock Items, Qty aur Rate (Master Inventory se) daalo &rarr; Save.</li>
+                        <li><strong>Purchase Invoice Record karo (<span class="badge badge-key">F9</span>):</strong> Supplier Invoice No. (jaise <code>P-101</code>) daalo, Supplier select karo, Order Details mein matching <strong>Order No.</strong> choose karo (items auto-fill ho jayenge!), Total Amount verify karo &rarr; Save.</li>
+                    </ol>
+                </div>
 
                 <hr>
 
-                <h2>4. Complete Practice Set</h2>
-
-                <h3>Part 1: Record Purchase Orders (<code>Ctrl + F9</code>)</h3>
+                <h2>3. Complete Practice Set — Part 1: Purchase Orders (<code>Ctrl + F9</code>)</h2>
             </section>
-             
+
             <div class="table-responsive">
                 <table>
+                    <caption>Purchase Orders (Rates taken from Master Inventory Purchase Price)</caption>
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Order No.</th>
-                            <th>Company Name (Supplier)</th>
-                            <th>Qty</th>
-                            <th>Item Name</th>
-                            <th>Narration</th>
+                            <th scope="col">PO Date</th>
+                            <th scope="col">Order No.</th>
+                            <th scope="col">Supplier</th>
+                            <th scope="col">Stock Item</th>
+                            <th scope="col">Qty</th>
+                            <th scope="col">Rate (₹)</th>
+                            <th scope="col">Order Total (₹)</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>May 5</strong></td>
+                            <td>Apr 1</td>
                             <td><strong>Sun/101</strong></td>
                             <td>Sun Micro Pvt Ltd</td>
-                            <td>3<br><br>2</td>
-                            <td>486Dx4<br><br>386Dx4</td>
-                            <td>BEING ORDER PLACED</td>
+                            <td>486Dx4<br>386Dx4</td>
+                            <td>3<br>2</td>
+                            <td>7,000<br>5,000</td>
+                            <td><strong>31,000</strong></td>
                         </tr>
                         <tr>
-                            <td><strong>May 10</strong></td>
+                            <td>Apr 6</td>
                             <td><strong>Sun/102</strong></td>
                             <td>Sun Micro Pvt Ltd</td>
-                            <td>3<br><br>2</td>
-                            <td>P1-300<br><br>P2-300</td>
-                            <td>BEING ORDER PLACED</td>
+                            <td>P1-300<br>P2-300</td>
+                            <td>3<br>2</td>
+                            <td>10,000<br>12,000</td>
+                            <td><strong>54,000</strong></td>
                         </tr>
                         <tr>
-                            <td><strong>May 15</strong></td>
+                            <td>May 10</td>
                             <td><strong>M/101</strong></td>
-                            <td>Mahendra Info Tech</td>
-                            <td>5<br><br>5</td>
-                            <td>Epson 400<br><br>Epson 800</td>
-                            <td>BEING ORDER PLACED</td>
+                            <td>Mahendra InfoTech</td>
+                            <td>Epson 400<br>Epson 800</td>
+                            <td>5<br>5</td>
+                            <td>4,500<br>4,000</td>
+                            <td><strong>42,500</strong></td>
                         </tr>
                         <tr>
-                            <td><strong>July 2</strong></td>
+                            <td>May 25</td>
                             <td><strong>A/101</strong></td>
-                            <td>Anil Info Tech</td>
-                            <td>2<br><br>1</td>
-                            <td>15” Color Monitor<br><br>21” Monochrome Monitor</td>
-                            <td>BEING ORDER PLACED</td>
+                            <td>Anil InfoTech</td>
+                            <td>15" Color Monitor<br>21" Monochrome Monitor</td>
+                            <td>2<br>1</td>
+                            <td>5,000<br>3,500</td>
+                            <td><strong>13,500</strong></td>
                         </tr>
                         <tr>
-                            <td><strong>July 10</strong></td>
+                            <td>Jul 2</td>
                             <td><strong>M/102</strong></td>
-                            <td>Mahendra Info Tech</td>
-                            <td>2<br><br>2<br><br>1<br><br>1<br><br>2</td>
-                            <td>P1-300<br><br>P2-300<br><br>Laptop-A100<br><br>Laptop-B200<br><br>HP-810</td>
-                            <td>BEING ORDER PLACED</td>
+                            <td>Mahendra InfoTech</td>
+                            <td>P1-300<br>P2-300<br>Laptop A100<br>Laptop B200<br>HP-810</td>
+                            <td>2<br>2<br>1<br>1<br>2</td>
+                            <td>10,000<br>12,000<br>50,000<br>55,000<br>8,100</td>
+                            <td><strong>1,65,200</strong></td>
                         </tr>
                         <tr>
-                            <td><strong>Sep 2</strong></td>
+                            <td>Jul 25</td>
                             <td><strong>A/102</strong></td>
-                            <td>Anil Info Tech</td>
-                            <td>4<br><br>4<br><br>3<br><br>4<br><br>1</td>
-                            <td>P1-300<br><br>P2-300<br><br>21” Color Monitor<br><br>15” Color Monitor<br><br>Laptop A100</td>
-                            <td>BEING ORDER PLACED</td>
+                            <td>Anil InfoTech</td>
+                            <td>P1-300<br>P2-300<br>21" Color Monitor<br>15" Color Monitor<br>Laptop A100</td>
+                            <td>4<br>4<br>3<br>4<br>1</td>
+                            <td>10,000<br>12,000<br>5,500<br>5,000<br>50,000</td>
+                            <td><strong>1,74,500</strong></td>
                         </tr>
                         <tr>
-                            <td><strong>Oct 5</strong></td>
+                            <td>Sep 25</td>
                             <td><strong>M/103</strong></td>
-                            <td>Mahendra Info Tech</td>
-                            <td>3<br><br>2<br><br>2<br><br>2</td>
-                            <td>386Dx4<br><br>21” Monochrome Monitor<br><br>15” Monochrome Monitor<br><br>21” Color Monitor</td>
-                            <td>BEING ORDER PLACED</td>
+                            <td>Mahendra InfoTech</td>
+                            <td>386Dx4<br>21" Monochrome Monitor<br>15" Monochrome Monitor<br>21" Color Monitor</td>
+                            <td>3<br>2<br>2<br>2</td>
+                            <td>5,000<br>3,500<br>3,000<br>5,500</td>
+                            <td><strong>39,000</strong></td>
                         </tr>
                         <tr>
-                            <td><strong>Oct 10</strong></td>
+                            <td>Oct 6</td>
                             <td><strong>A/103</strong></td>
-                            <td>Anil Info Tech</td>
-                            <td>2<br><br>2<br><br>3</td>
-                            <td>Epson 400<br><br>HP-610<br><br>Laptop B200</td>
-                            <td>BEING ORDER PLACED</td>
+                            <td>Anil InfoTech</td>
+                            <td>Epson 400<br>HP-610<br>Laptop B200</td>
+                            <td>2<br>2<br>3</td>
+                            <td>4,500<br>5,600<br>55,000</td>
+                            <td><strong>1,85,200</strong></td>
                         </tr>
                     </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6">Total Purchase Orders Value</td>
+                            <td>₹7,04,900</td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
 
             <section class="notes-content">
-                <h3>Part 2: Record Purchase Invoices (<code>F9</code>)</h3>
+                <h2>Part 2: Purchase Invoices (<code>F9</code>) — Linked to Orders</h2>
             </section>
 
             <div class="table-responsive">
                 <table>
+                    <caption>Purchase Invoices (Track each against its Linked Order No.)</caption>
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Supplier Invoice No.</th>
-                            <th>Company Name (Supplier)</th>
-                            <th>Qty</th>
-                            <th>Item Name</th>
-                            <th>Narration</th>
+                            <th scope="col">Inv Date</th>
+                            <th scope="col">Supplier Inv No.</th>
+                            <th scope="col">Linked Order No.</th>
+                            <th scope="col">Supplier</th>
+                            <th scope="col">Total (₹)</th>
+                            <th scope="col">Narration</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td><strong>May 5</strong></td>
-                            <td><strong>P-101</strong></td>
-                            <td>Sun Micro Pvt Ltd</td>
-                            <td>3<br><br>2</td>
-                            <td>486Dx4<br><br>386Dx4</td>
-                            <td>Being goods purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td><strong>May 10</strong></td>
-                            <td><strong>P-102</strong></td>
-                            <td>Sun Micro Pvt Ltd</td>
-                            <td>3<br><br>2</td>
-                            <td>P1-300<br><br>P2-300</td>
-                            <td>Being goods purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td><strong>May 15</strong></td>
-                            <td><strong>P-103</strong></td>
-                            <td>Mahendra Info Tech</td>
-                            <td>5<br><br>5</td>
-                            <td>Epson 400<br><br>Epson 800</td>
-                            <td>Being goods purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td><strong>July 2</strong></td>
-                            <td><strong>P-104</strong></td>
-                            <td>Anil Info Tech</td>
-                            <td>2<br><br>1</td>
-                            <td>15” Color Monitor<br><br>21” Monochrome Monitor</td>
-                            <td>Being goods purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td><strong>July 10</strong></td>
-                            <td><strong>P-105</strong></td>
-                            <td>Mahendra Info Tech</td>
-                            <td>2<br><br>2<br><br>1<br><br>1<br><br>2</td>
-                            <td>P1-300<br><br>P2-300<br><br>Laptop-A100<br><br>Laptop-B200<br><br>HP-810</td>
-                            <td>Being goods purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Sep 2</strong></td>
-                            <td><strong>P-106</strong></td>
-                            <td>Anil Info Tech</td>
-                            <td>4<br><br>4<br><br>3<br><br>4<br><br>1</td>
-                            <td>P1-300<br><br>P2-300<br><br>21” Color Monitor<br><br>15” Color Monitor<br><br>Laptop A100</td>
-                            <td>Being goods purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Oct 5</strong></td>
-                            <td><strong>P-107</strong></td>
-                            <td>Mahendra Info Tech</td>
-                            <td>3<br><br>2<br><br>2<br><br>2</td>
-                            <td>386Dx4<br><br>21” Monochrome Monitor<br><br>15” Monochrome Monitor<br><br>21” Color Monitor</td>
-                            <td>Being goods purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Oct 10</strong></td>
-                            <td><strong>P-108</strong></td>
-                            <td>Anil Info Tech</td>
-                            <td>2<br><br>2<br><br>3</td>
-                            <td>Epson 400<br><br>HP-610<br><br>Laptop B200</td>
-                            <td>Being goods purchased on credit</td>
-                        </tr>
+                        <tr><td>Apr 2</td><td><strong>P-101</strong></td><td>Sun/101</td><td>Sun Micro Pvt Ltd</td><td><strong>31,000</strong></td><td>Being goods purchased on credit</td></tr>
+                        <tr><td>Apr 7</td><td><strong>P-102</strong></td><td>Sun/102</td><td>Sun Micro Pvt Ltd</td><td><strong>54,000</strong></td><td>Being goods purchased on credit</td></tr>
+                        <tr><td>May 12</td><td><strong>P-103</strong></td><td>M/101</td><td>Mahendra InfoTech</td><td><strong>42,500</strong></td><td>Being goods purchased on credit</td></tr>
+                        <tr><td>May 28</td><td><strong>P-104</strong></td><td>A/101</td><td>Anil InfoTech</td><td><strong>13,500</strong></td><td>Being goods purchased on credit</td></tr>
+                        <tr><td>Jul 5</td><td><strong>P-105</strong></td><td>M/102</td><td>Mahendra InfoTech</td><td><strong>1,65,200</strong></td><td>Being goods purchased on credit</td></tr>
+                        <tr><td>Jul 28</td><td><strong>P-106</strong></td><td>A/102</td><td>Anil InfoTech</td><td><strong>1,74,500</strong></td><td>Being goods purchased on credit</td></tr>
+                        <tr><td>Sep 28</td><td><strong>P-107</strong></td><td>M/103</td><td>Mahendra InfoTech</td><td><strong>39,000</strong></td><td>Being goods purchased on credit</td></tr>
+                        <tr><td>Oct 8</td><td><strong>P-108</strong></td><td>A/103</td><td>Anil InfoTech</td><td><strong>1,85,200</strong></td><td>Being goods purchased on credit</td></tr>
                     </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Total Purchases (Matches Payment + Debit Notes!)</td>
+                            <td colspan="2">₹7,04,900</td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
 
             <section class="notes-content">
                 <hr>
-
-                <h2>5. Checking, Deleting &amp; Modifying Vouchers</h2>
-
-                <h3>To Check / Delete / Modify Purchase Orders:</h3>
+                <h2>4. Checking, Deleting &amp; Modifying Vouchers</h2>
                 <ul>
-                    <li>
-                        <strong>Navigation Path:</strong><br>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Inventory Books</strong> &rarr; <strong>Purchase Orders Book</strong><br>
-                        <em>(Shortcut: Press <strong>Alt + G</strong> &rarr; Type <strong>Purchase Order Book</strong>)</em>
-                    </li>
-                    <li><strong>Action:</strong> Select the month &rarr; Press <strong>Enter</strong> on the voucher to view or modify. Press <strong>Alt + D</strong> inside the voucher to delete it.</li>
-                </ul>
-
-                <h3>To Check / Delete / Modify Purchase Invoices:</h3>
-                <ul>
-                    <li>
-                        <strong>Navigation Path:</strong><br>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Account Books</strong> &rarr; <strong>Purchase Register</strong><br>
-                        <em>(Shortcut: Press <strong>Alt + G</strong> &rarr; Type <strong>Purchase Register</strong>)</em>
-                    </li>
-                    <li><strong>Action:</strong> Select the month &rarr; Press <strong>Enter</strong> on the voucher to edit details or press <strong>Alt + D</strong> to delete.</li>
+                    <li><strong>Purchase Orders:</strong> <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Statements of Inventory</strong> &rarr; <strong>Purchase Order Outstandings</strong> (Shortcut: <span class="badge badge-key">Alt + G</span> &rarr; <em>Purchase Orders</em>).</li>
+                    <li><strong>Purchase Invoices:</strong> <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Account Books</strong> &rarr; <strong>Purchase Register</strong>.</li>
+                    <li>Press <strong>Enter</strong> to view/edit; press <span class="badge badge-key">Alt + D</span> inside a voucher to delete it.</li>
                 </ul>
             </section>
 

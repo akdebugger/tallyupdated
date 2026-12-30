@@ -73,11 +73,8 @@ const advancedTallyCourse = [
       "Mixed-Supply-and-Composite-Supply-under-GST",
       "MRP-Transaction",
       "Defining-GST-Rate-Slab-Rate-or-Price-Range",
-      "Accounting-of-Supply-of-Services",
-      "Input-Credit-and-GST-Tax-Payment",
+      "Supply-of-Services-ITC-Set-Off-and-GST-Payment",
       "e-Way-Bill",
-      "Input-Tax-Credit-Set-Off-against-Liability",
-      "GST-Tax-Payment",
       "Generating-GST-Returns-for-Regular-Dealer-in-Tally",
       "Filing-GST-Returns-in-Tally",
       "Generating-e-Invoice-in-Tally-Prime"
@@ -111,17 +108,8 @@ const advancedTallyCourse = [
     module: "Tally Prime With Tax Deducted At Source (TDS)",
     folder: "Tally-Prime-With-Tax-Deducted-At-Source-TDS",
     topics: [
-      "Introduction-to-TDS",
-      "Basic-Concepts-of-TDS",
-      "TDS-Process",
-      "Enabling-TDS-in-Tally-Prime",
-      "TDS-Statutory-Masters",
-      "Configuration-of-TDS-at-Different-Levels",
-      "Recording-TDS-Compliant-Transactions-in-Tally-Prime",
-      "TDS-Exceptions",
-      "TDS-Deduction",
-      "Payment-of-TDS-in-Tally-Prime",
-      "TDS-Reports"
+      "TDS-Explained",
+      "TDS-Practical"
     ]
   }
 ];

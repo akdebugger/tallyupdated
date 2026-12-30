@@ -1,3 +1,74 @@
+// =====================================
+// LANGUAGE TOGGLE (EN / HINGLISH)
+// =====================================
+
+const LANG_STORAGE_KEY = "tallyNotesLang";
+
+function getStoredLang() {
+    try {
+        return localStorage.getItem(LANG_STORAGE_KEY) === "hi" ? "hi" : "en";
+    } catch {
+        return "en";
+    }
+}
+
+function applyNotesLang(lang, announce = false) {
+    const normalized = lang === "hi" ? "hi" : "en";
+    document.documentElement.setAttribute("data-notes-lang", normalized);
+    document.documentElement.setAttribute("lang", normalized === "hi" ? "hi-Latn" : "en");
+    try {
+        localStorage.setItem(LANG_STORAGE_KEY, normalized);
+    } catch {}
+
+    document.querySelectorAll(".lang-btn[data-set-lang]").forEach(btn => {
+        const isActive = btn.getAttribute("data-set-lang") === normalized;
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+
+    const main = document.querySelector("main");
+    if (main) {
+        const hasHi = main.querySelector('[data-lang="hi"]') !== null;
+        let notice = main.querySelector(".lang-notice");
+        if (normalized === "hi" && !hasHi) {
+            if (!notice) {
+                notice = document.createElement("div");
+                notice.className = "lang-notice";
+                notice.setAttribute("role", "status");
+                notice.innerHTML = '<i class="fa-solid fa-language" aria-hidden="true"></i><span>Is topic ka Hinglish version abhi prepare ho raha hai — core accounting terms aur Tally steps English mein dikhaye gaye hain.</span>';
+                const h1 = main.querySelector("h1");
+                if (h1 && h1.nextSibling) {
+                    h1.parentNode.insertBefore(notice, h1.nextSibling);
+                } else {
+                    main.prepend(notice);
+                }
+            }
+            notice.hidden = false;
+        } else if (notice) {
+            notice.hidden = true;
+        }
+    }
+
+    if (announce) {
+        let announcer = document.getElementById("langAnnouncer");
+        if (!announcer) {
+            announcer = document.createElement("span");
+            announcer.id = "langAnnouncer";
+            announcer.className = "visually-hidden";
+            announcer.setAttribute("aria-live", "polite");
+            document.body.appendChild(announcer);
+        }
+        announcer.textContent = normalized === "hi" ? "Switched notes to Hinglish" : "Switched notes to English";
+    }
+}
+
+applyNotesLang(getStoredLang(), false);
+
+document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".lang-btn[data-set-lang]");
+    if (!btn) return;
+    applyNotesLang(btn.getAttribute("data-set-lang"), true);
+});
+
 const mainElement = document.getElementsByTagName("main")[0];
 if (mainElement) {
     mainElement.addEventListener("contextmenu", (e) => {
@@ -10,6 +81,8 @@ if (mainElement) {
 // HELPER FUNCTIONS
 // =====================================
 
+const TITLE_ACRONYMS = new Set(["gst", "itc", "tds", "sac", "hsn", "po", "so", "urd", "mrp", "mis", "erp", "bom", "pos", "pan", "tan"]);
+
 // Converts hyphenated filenames into clean, Title-Cased headings
 function toTitleCase(str) {
     if (!str) return "";
@@ -17,7 +90,11 @@ function toTitleCase(str) {
         .replaceAll("-", " ")
         .replace(/&/g, " & ")
         .replace(/\s+/g, " ")
-        .replace(/\w\S*/g, txt => txt.charAt(0).toUpperCase() + txt.slice(1));
+        .replace(/\w\S*/g, txt => {
+            const lower = txt.toLowerCase();
+            if (TITLE_ACRONYMS.has(lower)) return lower.toUpperCase();
+            return txt.charAt(0).toUpperCase() + txt.slice(1);
+        });
 }
 
 // Safely compare relative URLs across local dev servers and production
@@ -41,7 +118,10 @@ fetch("/TallyPrime/assets/aheader.html")
     .then(res => res.text())
     .then(data => {
         const header = document.getElementById("header");
-        if (header) header.innerHTML = data;
+        if (header) {
+            header.innerHTML = data;
+            applyNotesLang(getStoredLang(), false);
+        }
     })
     .catch(err => console.error("Error loading header:", err));
 

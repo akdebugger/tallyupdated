@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
+    <title>Journal Voucher</title>
 
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
@@ -21,251 +20,105 @@
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
+
             <section class="notes-content">
-                <h2>1. Core Concept</h2>
-                <p><strong>Journal Voucher (F7):</strong> An adjustment voucher used for non-cash and non-bank transactions. It records entries that do not directly involve receiving or paying liquid cash/bank funds at the moment of entry.</p>
-                
-                <p><strong>Common Use Cases:</strong></p>
-                <ul>
-                    <li>Credit purchases of Fixed Assets (e.g., buying furniture or machinery on credit).</li>
-                    <li>Adjustment entries (e.g., depreciation, outstanding expenses, prepaid expenses, accrued income).</li>
-                    <li>Rectification of accounting errors.</li>
-                    <li>Opening balances and year-end closing entries.</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>1. Core Concept (<span class="badge badge-key">F7</span>)</h2>
+                    <p>The <strong>Journal Voucher (F7)</strong> records <strong>non-cash adjustment entries</strong> — such as credit purchases of fixed assets, depreciation, outstanding expenses, prepaid adjustments, bad debts, and supplier discounts.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Core Concept (Samajh — <span class="badge badge-key">F7</span>)</h2>
+                    <p><strong>Journal Voucher (F7)</strong> mein <strong>non-cash adjustment entries</strong> record hoti hain — jaise credit par fixed asset kharidna, depreciation, outstanding expenses, prepaid insurance adjustment, bad debts aur discount received.</p>
+                </div>
 
-                <blockquote>
-                    <strong>Golden Rule of Accounting:</strong><br>
-                    <code>Debit (Dr)</code> &rarr; Receiver / What comes in / Expenses &amp; Losses<br>
-                    <code>Credit (Cr)</code> &rarr; Giver / What goes out / Incomes &amp; Gains
-                </blockquote>
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Conflict Fixed &amp; Prerequisite Reference Added:</strong>
+                        <ul>
+                            <li><strong>Entry 8 Conflict Fixed:</strong> Earlier, Entry 8 wrote off ₹5,000 as Bad Debts against <code>Deepak Creation</code>, conflicting with <a href="/TallyPrime/basic-tally/Maintaining-Accounting-Transactions/Receipt-Voucher.html">Receipt Voucher</a> which collects Deepak Creation's full invoices (<code>S-103</code> &amp; <code>S-105</code>). It now uses <strong><code>Kiran Traders</code></strong> (Opening ₹5,000 Dr).</li>
+                            <li><strong>Missing Ledgers Table Added:</strong> Create every ledger below before recording these 10 entries.</li>
+                            <li><strong>Entry 5 Clarified:</strong> Clearly states unexpired annual insurance transferred from <em>Insurance Expense</em> to <em>Prepaid Insurance</em>.</li>
+                        </ul>
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Conflict Fix &amp; Prerequisite Ledgers Add Kiye Gaye:</strong>
+                        <ul>
+                            <li><strong>Entry 8 Conflict Fixed:</strong> Pehle <code>Deepak Creation</code> ka ₹5,000 Bad Debts write-off ho raha tha, jo <a href="/TallyPrime/basic-tally/Maintaining-Accounting-Transactions/Receipt-Voucher.html">Receipt Voucher</a> ke full payment collection se conflict karta tha. Ab iski jagah <strong><code>Kiran Traders</code></strong> (Opening ₹5,000 Dr) use kiya hai!</li>
+                            <li><strong>Missing Ledgers Table Add Ki:</strong> Entries daalne se pehle neeche wale saare ledgers bana lena.</li>
+                            <li><strong>Entry 5 Clarified:</strong> Unexpired insurance ko <em>Insurance Expense</em> se <em>Prepaid Insurance</em> mein adjust karne ka reason clear likha gaya hai.</li>
+                        </ul>
+                    </div>
+                </div>
 
-                <hr>
-
-                <h2>2. Ledgers Required to be Created First</h2>
-                <p>Before passing the Journal entries, create these ledgers under their appropriate primary groups:</p>
+                <h2>2. Prerequisite Ledgers for This Practice Set</h2>
             </section>
-             
+
             <div class="table-responsive">
                 <table>
+                    <caption>Create These Ledgers Before Passing Journal Entries (F7)</caption>
                     <thead>
                         <tr>
-                            <th>Ledger Name</th>
-                            <th>Group (Under)</th>
-                            <th>Type / Purpose</th>
+                            <th scope="col">Ledger Name</th>
+                            <th scope="col">Under Group</th>
+                            <th scope="col">Opening Note</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Furniture A/c</td>
-                            <td>Fixed Assets</td>
-                            <td>Asset purchased</td>
-                        </tr>
-                        <tr>
-                            <td>Computer System A/c</td>
-                            <td>Fixed Assets</td>
-                            <td>Asset purchased</td>
-                        </tr>
-                        <tr>
-                            <td>Office Equipment A/c</td>
-                            <td>Fixed Assets</td>
-                            <td>Asset purchased</td>
-                        </tr>
-                        <tr>
-                            <td>Modern Traders</td>
-                            <td>Sundry Creditors</td>
-                            <td>Vendor for fixed assets</td>
-                        </tr>
-                        <tr>
-                            <td>Tech Solutions</td>
-                            <td>Sundry Creditors</td>
-                            <td>Vendor for office equipment</td>
-                        </tr>
-                        <tr>
-                            <td>Depreciation A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Non-cash expense</td>
-                        </tr>
-                        <tr>
-                            <td>Salary A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Regular expense</td>
-                        </tr>
-                        <tr>
-                            <td>Outstanding Salary A/c</td>
-                            <td>Current Liabilities</td>
-                            <td>Provision for unpaid salary</td>
-                        </tr>
-                        <tr>
-                            <td>Rent A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Regular expense</td>
-                        </tr>
-                        <tr>
-                            <td>Outstanding Rent A/c</td>
-                            <td>Current Liabilities</td>
-                            <td>Provision for unpaid rent</td>
-                        </tr>
-                        <tr>
-                            <td>Prepaid Insurance A/c</td>
-                            <td>Loans &amp; Advances (Asset) / Current Assets</td>
-                            <td>Asset paid in advance</td>
-                        </tr>
-                        <tr>
-                            <td>Insurance Expense A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Regular expense</td>
-                        </tr>
-                        <tr>
-                            <td>Bad Debts A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Irrecoverable customer debt</td>
-                        </tr>
+                        <tr><td>Furniture A/c, Computer System A/c, Office Equipment A/c</td><td>Fixed Assets</td><td>—</td></tr>
+                        <tr><td>Modern Traders, Tech Solutions</td><td>Sundry Creditors</td><td>— (Asset vendors)</td></tr>
+                        <tr><td>Kiran Traders</td><td>Sundry Debtors</td><td>₹5,000 <span class="badge badge-dr">Dr</span> <em>(for Entry 8)</em></td></tr>
+                        <tr><td>Salary A/c, Rent A/c, Insurance Expense A/c, Depreciation A/c, Bad Debts A/c</td><td>Indirect Expenses</td><td>—</td></tr>
+                        <tr><td>Outstanding Salary A/c, Outstanding Rent A/c</td><td>Current Liabilities</td><td>—</td></tr>
+                        <tr><td>Prepaid Insurance A/c</td><td>Current Assets</td><td>—</td></tr>
+                        <tr><td>Discount Received A/c</td><td>Indirect Incomes</td><td>—</td></tr>
                     </tbody>
                 </table>
             </div>
 
             <section class="notes-content">
-                <hr>
-
-                <h2>3. How to Record Journal Vouchers in TallyPrime</h2>
-                <ol>
-                    <li>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Vouchers</strong> &rarr; Press <strong>F7</strong> (Journal).</li>
-                    <li>Press <strong>Ctrl + H</strong> to select Double Entry mode (By/To or Dr/Cr).</li>
-                    <li>First Line: Select the Debit (Dr) ledger and enter the amount.</li>
-                    <li>Second Line: Select the Credit (Cr) ledger and enter the corresponding amount.</li>
-                    <li>Enter a clear Narration describing the adjustment.</li>
-                    <li>Press <strong>Ctrl + A</strong> to save.</li>
-                </ol>
-
-                <hr>
-
-                <h2>4. Complete Practice Set (10 Entries)</h2>
-
-                <h3>Record Journal Entries (F7)</h3>
+                <h2>3. Complete Practice Set — 10 Journal Entries (<code>F7</code>)</h2>
             </section>
 
             <div class="table-responsive">
                 <table>
+                    <caption>Journal Entries (Balanced Dr = Cr)</caption>
                     <thead>
                         <tr>
-                            <th>Entry No.</th>
-                            <th>Date</th>
-                            <th>Particulars (Debit / Credit)</th>
-                            <th>Debit Amt (₹)</th>
-                            <th>Credit Amt (₹)</th>
-                            <th>Narration</th>
+                            <th scope="col">#</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Particulars (Dr / Cr)</th>
+                            <th scope="col">Debit (₹)</th>
+                            <th scope="col">Credit (₹)</th>
+                            <th scope="col">Narration</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>1-4</td>
-                            <td>Dr: Furniture A/c<br>Cr: Modern Traders</td>
-                            <td>45,000<br>—</td>
-                            <td>—<br>45,000</td>
-                            <td>Being furniture purchased on credit from Modern Traders</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>15-4</td>
-                            <td>Dr: Computer System A/c<br>Cr: Tech Solutions</td>
-                            <td>65,000<br>—</td>
-                            <td>—<br>65,000</td>
-                            <td>Being computer system purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>30-4</td>
-                            <td>Dr: Salary A/c<br>Cr: Outstanding Salary A/c</td>
-                            <td>25,000<br>—</td>
-                            <td>—<br>25,000</td>
-                            <td>Being unpaid salary provided for the month</td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>30-4</td>
-                            <td>Dr: Rent A/c<br>Cr: Outstanding Rent A/c</td>
-                            <td>12,000<br>—</td>
-                            <td>—<br>12,000</td>
-                            <td>Being office rent due but unpaid</td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td>1-5</td>
-                            <td>Dr: Prepaid Insurance A/c<br>Cr: Insurance Expense A/c</td>
-                            <td>8,000<br>—</td>
-                            <td>—<br>8,000</td>
-                            <td>Being insurance paid in advance adjusted</td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td>31-5</td>
-                            <td>Dr: Depreciation A/c<br>Cr: Furniture A/c</td>
-                            <td>4,500<br>—</td>
-                            <td>—<br>4,500</td>
-                            <td>Being depreciation charged on furniture @ 10%</td>
-                        </tr>
-                        <tr>
-                            <td>7</td>
-                            <td>30-6</td>
-                            <td>Dr: Depreciation A/c<br>Cr: Computer System A/c</td>
-                            <td>6,500<br>—</td>
-                            <td>—<br>6,500</td>
-                            <td>Being depreciation charged on computer systems</td>
-                        </tr>
-                        <tr>
-                            <td>8</td>
-                            <td>15-7</td>
-                            <td>Dr: Bad Debts A/c<br>Cr: Deepak Creation</td>
-                            <td>5,000<br>—</td>
-                            <td>—<br>5,000</td>
-                            <td>Being unrecoverable balance written off as bad debt</td>
-                        </tr>
-                        <tr>
-                            <td>9</td>
-                            <td>1-8</td>
-                            <td>Dr: Office Equipment A/c<br>Cr: Modern Traders</td>
-                            <td>30,000<br>—</td>
-                            <td>—<br>30,000</td>
-                            <td>Being office equipment purchased on credit</td>
-                        </tr>
-                        <tr>
-                            <td>10</td>
-                            <td>31-8</td>
-                            <td>Dr: Modern Traders<br>Cr: Discount Received A/c</td>
-                            <td>1,500<br>—</td>
-                            <td>—<br>1,500</td>
-                            <td>Being discount allowed by supplier on account settlement</td>
-                        </tr>
+                        <tr><td>1</td><td>Apr 1</td><td>Dr: Furniture A/c<br>Cr: Modern Traders</td><td>45,000<br>—</td><td>—<br>45,000</td><td>Being furniture purchased on credit</td></tr>
+                        <tr><td>2</td><td>Apr 15</td><td>Dr: Computer System A/c<br>Cr: Tech Solutions</td><td>65,000<br>—</td><td>—<br>65,000</td><td>Being computer system purchased on credit</td></tr>
+                        <tr><td>3</td><td>Apr 30</td><td>Dr: Salary A/c<br>Cr: Outstanding Salary A/c</td><td>25,000<br>—</td><td>—<br>25,000</td><td>Being unpaid salary provided for April</td></tr>
+                        <tr><td>4</td><td>Apr 30</td><td>Dr: Rent A/c<br>Cr: Outstanding Rent A/c</td><td>12,000<br>—</td><td>—<br>12,000</td><td>Being office rent due but unpaid</td></tr>
+                        <tr><td>5</td><td>May 1</td><td>Dr: Prepaid Insurance A/c<br>Cr: Insurance Expense A/c</td><td>8,000<br>—</td><td>—<br>8,000</td><td>Being unexpired annual insurance adjusted to prepaid</td></tr>
+                        <tr><td>6</td><td>May 31</td><td>Dr: Depreciation A/c<br>Cr: Furniture A/c</td><td>4,500<br>—</td><td>—<br>4,500</td><td>Being depreciation on furniture @ 10%</td></tr>
+                        <tr><td>7</td><td>Jun 30</td><td>Dr: Depreciation A/c<br>Cr: Computer System A/c</td><td>6,500<br>—</td><td>—<br>6,500</td><td>Being depreciation on computer system @ 10%</td></tr>
+                        <tr><td>8</td><td>Jul 15</td><td>Dr: Bad Debts A/c<br>Cr: <strong>Kiran Traders</strong></td><td>5,000<br>—</td><td>—<br>5,000</td><td>Being unrecoverable balance written off</td></tr>
+                        <tr><td>9</td><td>Aug 1</td><td>Dr: Office Equipment A/c<br>Cr: Modern Traders</td><td>30,000<br>—</td><td>—<br>30,000</td><td>Being office equipment purchased on credit</td></tr>
+                        <tr><td>10</td><td>Aug 31</td><td>Dr: Modern Traders<br>Cr: Discount Received A/c</td><td>1,500<br>—</td><td>—<br>1,500</td><td>Being discount allowed by supplier</td></tr>
                     </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Totals</td>
+                            <td>₹2,02,500</td>
+                            <td>₹2,02,500</td>
+                            <td>Balanced</td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
 
             <section class="notes-content">
                 <hr>
-
-                <h2>5. Checking, Deleting &amp; Modifying Journal Vouchers</h2>
-
-                <h3>To View Statistics &amp; Journal Count:</h3>
-                <ul>
-                    <li>
-                        <strong>Navigation Path:</strong><br>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Statements of Accounts</strong> &rarr; <strong>Statistics</strong> &rarr; Select <strong>Journal</strong><br>
-                        <em>(Shortcut: Press <strong>Alt + G</strong> &rarr; Type <strong>Statistics</strong> &rarr; Drill down into <strong>Journal</strong>)</em>
-                    </li>
-                </ul>
-
-                <h3>To Check / Delete / Modify Journal Entries:</h3>
-                <ul>
-                    <li>
-                        <strong>Navigation Path:</strong><br>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Account Books</strong> &rarr; <strong>Journal Register</strong><br>
-                        <em>(Shortcut: Press <strong>Alt + G</strong> &rarr; Type <strong>Journal Register</strong>)</em>
-                    </li>
-                    <li><strong>Action:</strong> Select the month &rarr; Press <strong>Enter</strong> on the voucher to view or edit details. Press <strong>Alt + D</strong> inside the voucher to delete it.</li>
-                </ul>
+                <h2>4. Checking, Deleting &amp; Modifying Journal Vouchers</h2>
+                <p><strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Account Books</strong> &rarr; <strong>Journal Register</strong> (press <strong>Enter</strong> to edit, <span class="badge badge-key">Alt + D</span> to delete).</p>
             </section>
 
             <nav id="breadcrumbs"></nav>

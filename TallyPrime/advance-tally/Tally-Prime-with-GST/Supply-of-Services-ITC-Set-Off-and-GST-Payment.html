@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply of Services, ITC Set-Off and GST Payment</title>
+
+    <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="parent-container">
+        <aside id="sidebar"></aside>
+        <main>
+            <h1 id="topicTitle"></h1>
+            <div id="prev-next"></div>
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/gst-itc-setoff.jpg" width="1200" height="675" loading="eager" alt="Interlocking shields symbolizing Input Tax Credit balancing Output GST liability over an invoice, calculator, and treasury bank">
+                <figcaption>
+                    <span data-lang="en">Unified GST Cycle: Record Service Invoices (SAC) &rarr; Track Eligible Input Tax Credit (ITC) &rarr; Set Off Against Output Liability &rarr; Pay Net Balance via Cash Ledger.</span>
+                    <span data-lang="hi">Unified GST Cycle: Service Invoices (SAC) record karo &rarr; Eligible Input Tax Credit (ITC) track karo &rarr; Output GST se Set-Off karo &rarr; Bacha hua Net Tax Cash Ledger se pay karo.</span>
+                </figcaption>
+            </figure>
+
+            <section class="notes-content">
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Merged Topic (4-in-1):</strong> This unified guide combines <em>Accounting of Supply of Services</em>, <em>Input Credit &amp; GST Tax Payment</em>, <em>ITC Set-Off Against Liability</em>, and <em>GST Tax Payment</em> into one clear end-to-end lesson.
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Merged Topic (4-in-1):</strong> Ye ek single unified guide hai jisme <em>Accounting of Supply of Services</em>, <em>Input Credit &amp; GST Tax Payment</em>, <em>ITC Set-Off Against Liability</em>, aur <em>GST Tax Payment</em> — chaaron overlapping topics ko merge karke step-by-step samjhaya gaya hai!
+                    </div>
+                </div>
+
+                <div data-lang="en">
+                    <h2>1. Accounting for Supply of Services (SAC Code)</h2>
+                    <p>Unlike goods (which use <strong>HSN</strong> codes and Stock Items), <strong>services</strong> use <strong>SAC (Service Accounting Code)</strong> — 6-digit codes starting with <code>99</code> — and are recorded in <strong>Accounting Invoice Mode (<span class="badge badge-key">Ctrl + H</span>)</strong>.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Supply of Services Ki Accounting (SAC Code)</h2>
+                    <p>Goods mein <strong>HSN</strong> code aur Stock Items use hote hain, lekin <strong>services</strong> mein <strong>SAC (Service Accounting Code)</strong> lagta hai (6-digit code jo <code>99</code> se start hota hai), aur bill <strong>Accounting Invoice Mode (<span class="badge badge-key">Ctrl + H</span>)</strong> mein banaya jata hai.</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <caption>Common Service Ledgers &amp; SAC Codes (TallyPrime)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Ledger Name</th>
+                                <th scope="col">Under Group</th>
+                                <th scope="col">SAC Code</th>
+                                <th scope="col">Typical GST</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Consulting / IT Services Income</td><td>Sales Accounts / Direct Incomes</td><td>998314</td><td>18%</td></tr>
+                            <tr><td>Digital Marketing / Advertising Service</td><td>Indirect Expenses / Sales</td><td>998361</td><td>18%</td></tr>
+                            <tr><td>Commercial Office Rent</td><td>Indirect Expenses</td><td>997212</td><td>18%</td></tr>
+                            <tr><td>Legal / Audit / CA Fees</td><td>Indirect Expenses</td><td>998211</td><td>18%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div data-lang="en">
+                    <h3>Quick Setup in TallyPrime (Service Ledger)</h3>
+                    <ol>
+                        <li><strong>Create Service Ledger:</strong> Gateway &rarr; Create &rarr; Ledger &rarr; Select Group (<em>Sales Accounts</em> for outward service, <em>Indirect Expenses</em> for inward service).</li>
+                        <li>Set <strong>Is GST Applicable</strong> = <strong>Applicable</strong>.</li>
+                        <li>Under <strong>HSN/SAC &amp; Related Details</strong>, choose <em>Specify Details Here</em> &rarr; enter the 6-digit <strong>SAC</strong> code.</li>
+                        <li>Set <strong>GST Rate Details</strong> (e.g., Taxable @ <code>18%</code>) and <strong>Type of Supply</strong> = <strong>Services</strong>.</li>
+                        <li>When recording in <strong>F8 (Sales)</strong> or <strong>F9 (Purchase)</strong>, press <span class="badge badge-key">Ctrl + H</span> &rarr; select <strong>Accounting Invoice</strong> &rarr; add the service ledger + <code>CGST/SGST</code> (local) or <code>IGST</code> (interstate).</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h3>TallyPrime Mein Service Ledger Setup</h3>
+                    <ol>
+                        <li><strong>Service Ledger Banao:</strong> Gateway &rarr; Create &rarr; Ledger &rarr; Group choose karo (service bechne par <em>Sales Accounts</em>, kharidne par <em>Indirect Expenses</em>).</li>
+                        <li><strong>Is GST Applicable</strong> = <strong>Applicable</strong> set karo.</li>
+                        <li><strong>HSN/SAC &amp; Related Details</strong> mein <em>Specify Details Here</em> chuno &rarr; 6-digit <strong>SAC</strong> code daalo.</li>
+                        <li><strong>GST Rate Details</strong> mein Taxable @ <code>18%</code> aur <strong>Type of Supply</strong> = <strong>Services</strong> set karo.</li>
+                        <li><strong>F8 (Sales)</strong> ya <strong>F9 (Purchase)</strong> mein <span class="badge badge-key">Ctrl + H</span> dabao &rarr; <strong>Accounting Invoice</strong> choose karo &rarr; service ledger + <code>CGST/SGST</code> (same state) ya <code>IGST</code> (other state) add karo.</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>2. Input Tax Credit (ITC) — Eligible vs Blocked</h2>
+                    <p><strong>Input Tax Credit (ITC)</strong> lets a registered business deduct the GST paid on business purchases/services (<em>Input GST</em>) from the GST collected on sales (<em>Output GST</em>). You only pay the <strong>net difference</strong> to the government!</p>
+                    <p><code>Net GST Payable = Output GST Liability − Eligible Input Tax Credit (ITC)</code></p>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. Input Tax Credit (ITC) — Eligible vs Blocked</h2>
+                    <p><strong>Input Tax Credit (ITC)</strong> ka matlab jo GST aapne apne business purchases ya services pe diya hai (<em>Input GST</em>), use apne sales pe collect kiye gaye GST (<em>Output GST</em>) se minus karna. Sarkar ko sirf <strong>bacha hua difference</strong> dena padta hai!</p>
+                    <p><code>Net GST Payable = Output GST Liability − Eligible Input Tax Credit (ITC)</code></p>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>✅ Eligible ITC</h4>
+                        <p>Raw materials, trading stock, IT/CA/audit services, office rent, machinery used for taxable business supply (when supplier filed GSTR-1 &amp; shows in <strong>GSTR-2B</strong>).</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>⛔ Ineligible / Blocked ITC (Sec 17(5))</h4>
+                        <p>Personal expenses, food &amp; beverages, club memberships, passenger motor vehicles (≤ 13 seats, with exceptions), gifts/free samples, and purchases from Composition dealers.</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h2>3. Statutory ITC Set-Off Order (Rule 88A)</h2>
+                <div class="diagram-card">
+                    <svg role="img" viewBox="0 0 760 220" aria-label="GST Input Tax Credit set-off hierarchy: IGST first, then CGST, then SGST">
+                        <title>Statutory GST ITC Set-Off Hierarchy</title>
+                        <defs>
+                            <marker id="gstArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/>
+                            </marker>
+                            <marker id="gstNo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <path d="M0,0 L8,4 L0,8 z" fill="#dc2626"/>
+                            </marker>
+                        </defs>
+                        <!-- Column headers -->
+                        <text x="115" y="24" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Available Input Credit</text>
+                        <text x="380" y="24" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Priority 1 (Own Head First)</text>
+                        <text x="635" y="24" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Priority 2 (Cross-Use)</text>
+
+                        <!-- Row 1: IGST -->
+                        <rect x="25" y="42" width="180" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                        <text x="115" y="69" text-anchor="middle" fill="#1e3a8a" font-family="Inter, sans-serif" font-size="13" font-weight="700">Input IGST</text>
+                        <line x1="205" y1="64" x2="275" y2="64" stroke="#0284c7" stroke-width="2" marker-end="url(#gstArr)"/>
+                        <rect x="282" y="42" width="196" height="44" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                        <text x="380" y="69" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600">Output IGST (MUST clear first)</text>
+                        <line x1="478" y1="64" x2="532" y2="64" stroke="#0284c7" stroke-width="2" marker-end="url(#gstArr)"/>
+                        <rect x="539" y="42" width="196" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                        <text x="637" y="69" text-anchor="middle" fill="#065f46" font-family="Inter, sans-serif" font-size="12" font-weight="600">CGST / SGST (any order)</text>
+
+                        <!-- Row 2: CGST -->
+                        <rect x="25" y="102" width="180" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                        <text x="115" y="129" text-anchor="middle" fill="#0c4a6e" font-family="Inter, sans-serif" font-size="13" font-weight="700">Input CGST</text>
+                        <line x1="205" y1="124" x2="275" y2="124" stroke="#0284c7" stroke-width="2" marker-end="url(#gstArr)"/>
+                        <rect x="282" y="102" width="196" height="44" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                        <text x="380" y="129" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600">Output CGST</text>
+                        <line x1="478" y1="124" x2="532" y2="124" stroke="#0284c7" stroke-width="2" marker-end="url(#gstArr)"/>
+                        <rect x="539" y="102" width="196" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                        <text x="637" y="129" text-anchor="middle" fill="#065f46" font-family="Inter, sans-serif" font-size="12" font-weight="600">Output IGST (Never SGST!)</text>
+
+                        <!-- Row 3: SGST -->
+                        <rect x="25" y="162" width="180" height="44" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+                        <text x="115" y="189" text-anchor="middle" fill="#14532d" font-family="Inter, sans-serif" font-size="13" font-weight="700">Input SGST</text>
+                        <line x1="205" y1="184" x2="275" y2="184" stroke="#0284c7" stroke-width="2" marker-end="url(#gstArr)"/>
+                        <rect x="282" y="162" width="196" height="44" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                        <text x="380" y="189" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600">Output SGST</text>
+                        <line x1="478" y1="184" x2="532" y2="184" stroke="#0284c7" stroke-width="2" marker-end="url(#gstArr)"/>
+                        <rect x="539" y="162" width="196" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                        <text x="637" y="189" text-anchor="middle" fill="#065f46" font-family="Inter, sans-serif" font-size="12" font-weight="600">Output IGST (Never CGST!)</text>
+                    </svg>
+                    <p class="diagram-caption">Golden Rule: Exhaust <strong>Input IGST</strong> completely first! <strong>CGST ↔ SGST cross-utilization is strictly prohibited.</strong></p>
+                </div>
+
+                <hr>
+
+                <h2>4. Worked Monthly Settlement Example (Services + Goods)</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Step-by-Step Monthly ITC Set-Off &amp; Cash Payment</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Tax Head</th>
+                                <th scope="col">Output Liability (₹)</th>
+                                <th scope="col">Available ITC (₹)</th>
+                                <th scope="col">Set-Off Adjustment</th>
+                                <th scope="col">Cash Payable (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>IGST</strong></td>
+                                <td>18,000</td>
+                                <td>27,000</td>
+                                <td>₹18,000 IGST clears Output IGST; remaining ₹9,000 IGST used for CGST</td>
+                                <td><strong>0</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>CGST</strong></td>
+                                <td>22,500</td>
+                                <td>9,000</td>
+                                <td>₹9,000 excess IGST + ₹9,000 Input CGST = ₹18,000 offset</td>
+                                <td><strong>4,500</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>SGST</strong></td>
+                                <td>22,500</td>
+                                <td>9,000</td>
+                                <td>₹9,000 Input SGST offset (no IGST left)</td>
+                                <td><strong>13,500</strong></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td>Total</td>
+                                <td>₹63,000</td>
+                                <td>₹45,000</td>
+                                <td>Total ITC Used: ₹45,000</td>
+                                <td>Net Cash: ₹18,000</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>5. Recording ITC Set-Off &amp; GST Tax Payment in TallyPrime</h2>
+                    <h3>Step A: Stat Adjustment Journal (<span class="badge badge-key">F7</span> &rarr; <span class="badge badge-key">Alt + J</span>)</h3>
+                    <ol>
+                        <li>Open <strong>Vouchers</strong> &rarr; Press <span class="badge badge-key">F7</span> (Journal) &rarr; Press <span class="badge badge-key">Alt + J</span> (Stat Adjustment).</li>
+                        <li>Select <strong>Type of Duty/Tax</strong>: <code>GST</code> &rarr; <strong>Nature of Adjustment</strong>: <code>Decrease of Tax Liability</code> (or <code>Set Off</code>).</li>
+                        <li>Debit Output GST ledgers (<code>Output IGST</code>, <code>Output CGST</code>, <code>Output SGST</code>) and Credit Input GST ledgers following Rule 88A above.</li>
+                        <li>Save with <span class="badge badge-key">Ctrl + A</span>.</li>
+                    </ol>
+                    <h3>Step B: GST Tax Payment (<span class="badge badge-key">F5</span> &rarr; <span class="badge badge-key">Ctrl + F</span>)</h3>
+                    <ol>
+                        <li>First generate a <strong>PMT-06 Challan</strong> on the GST Portal (if paying Cash Ledger liability).</li>
+                        <li>In TallyPrime, go to <strong>Vouchers</strong> &rarr; Press <span class="badge badge-key">F5</span> (Payment) &rarr; Press <span class="badge badge-key">Ctrl + F</span> (<strong>Autofill</strong>).</li>
+                        <li>Select <strong>Stat Payment</strong> &rarr; Tax Type: <code>GST</code> &rarr; Period: <em>From/To Month</em> &rarr; Payment Type: <code>Regular</code>.</li>
+                        <li>Select Bank Account (e.g., <code>Balance In State Bank</code>), verify <code>CGST ₹4,500</code> &amp; <code>SGST ₹13,500</code>, enable <em>Provide GST Details</em> to enter <strong>CPIN / Challan No.</strong> and <strong>Bank Ref / Date</strong>.</li>
+                        <li>Save with <span class="badge badge-key">Ctrl + A</span>.</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>5. TallyPrime Mein ITC Set-Off aur GST Payment Kaise Karein</h2>
+                    <h3>Step A: Stat Adjustment Journal (<span class="badge badge-key">F7</span> &rarr; <span class="badge badge-key">Alt + J</span>)</h3>
+                    <ol>
+                        <li><strong>Vouchers</strong> &rarr; <span class="badge badge-key">F7</span> (Journal) &rarr; <span class="badge badge-key">Alt + J</span> (Stat Adjustment) dabao.</li>
+                        <li><strong>Type of Duty/Tax</strong>: <code>GST</code> aur <strong>Nature of Adjustment</strong>: <code>Decrease of Tax Liability</code> select karo.</li>
+                        <li>Output GST ledgers ko <strong>Debit</strong> karo aur Input GST ledgers ko Rule 88A order mein <strong>Credit</strong> karo.</li>
+                        <li><span class="badge badge-key">Ctrl + A</span> se save karo.</li>
+                    </ol>
+                    <h3>Step B: GST Tax Payment (<span class="badge badge-key">F5</span> &rarr; <span class="badge badge-key">Ctrl + F</span>)</h3>
+                    <ol>
+                        <li>Pehle GST Portal se <strong>PMT-06 Challan</strong> generate karke online payment karo.</li>
+                        <li>TallyPrime mein <strong>Vouchers</strong> &rarr; <span class="badge badge-key">F5</span> (Payment) &rarr; <span class="badge badge-key">Ctrl + F</span> (<strong>Autofill</strong>) dabao.</li>
+                        <li><strong>Stat Payment</strong> &rarr; <code>GST</code> &rarr; Period choose karo &rarr; Payment Type: <code>Regular</code>.</li>
+                        <li>Bank Account select karo, <code>CGST ₹4,500</code> &amp; <code>SGST ₹13,500</code> verify karo, aur <em>Provide GST Details</em> mein <strong>CPIN / Challan No.</strong> daalo.</li>
+                        <li><span class="badge badge-key">Ctrl + A</span> se save karo.</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <h2>6. Practice Set — End-to-End Monthly GST Cycle</h2>
+                <ol>
+                    <li><strong>May 2 (F9 — Accounting Invoice):</strong> Rent for Mumbai office — ₹50,000 + <code>CGST 9%</code> (₹4,500) + <code>SGST 9%</code> (₹4,500) = ₹59,000 (SAC <code>997212</code>).</li>
+                    <li><strong>May 5 (F9 — Accounting Invoice):</strong> Cloud Hosting (Interstate vendor, Bengaluru) — ₹1,00,000 + <code>IGST 18%</code> (₹18,000) = ₹1,18,000 (SAC <code>998315</code>).</li>
+                    <li><strong>May 18 (F8 — Accounting Invoice):</strong> IT Consulting to Local Client — ₹2,00,000 + <code>CGST 9%</code> (₹18,000) + <code>SGST 9%</code> (₹18,000) = ₹2,36,000 (SAC <code>998314</code>).</li>
+                    <li><strong>May 31 (F7 + Alt+J):</strong> Pass ITC Set-Off Journal: First apply ₹18,000 Input IGST against Output CGST (clears Output CGST to ₹0; carry forward unused Input CGST ₹4,500). Next apply ₹4,500 Input SGST against Output SGST. <strong>Net Cash Payable:</strong> <code>SGST ₹13,500</code>!</li>
+                    <li><strong>Jun 20 (F5 + Ctrl+F):</strong> Record Stat Payment for <code>SGST ₹13,500</code>.</li>
+                </ol>
+
+                <hr>
+
+                <h2>7. Verification Reports &amp; Common Mistakes</h2>
+                <ul>
+                    <li><strong>GSTR-3B Summary:</strong> Press <span class="badge badge-key">Alt + G</span> &rarr; <strong>GSTR-3B</strong> to confirm Table 3.1 (Outward Liability), Table 4 (Eligible ITC), and Table 6.1 (Tax Payment).</li>
+                    <li><strong>Balance Sheet Check:</strong> Under <em>Duties &amp; Taxes</em>, paid heads should drop to <strong>₹0</strong> (with unused Input CGST ₹4,500 showing cleanly as a credit balance carried forward).</li>
+                    <li><strong>Common Mistakes:</strong> Using Item Invoice instead of Accounting Invoice for services; missing SAC code; offsetting CGST against SGST; forgetting <code>Ctrl + F</code> Stat Payment metadata.</li>
+                </ul>
+            </section>
+
+            <nav id="breadcrumbs"></nav>
+            <div id="topicProgress"></div>
+            <div id="moduleProgress"></div>
+        </main>
+    </div>
+    <div id="footer"></div>
+    <script src="/TallyPrime/scripts/acourse-data.js"></script>
+    <script src="/TallyPrime/scripts/ashared.js"></script>
+</body>
+</html>

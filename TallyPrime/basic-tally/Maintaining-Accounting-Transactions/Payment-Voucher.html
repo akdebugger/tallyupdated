@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
+    <title>Payment Voucher</title>
 
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
@@ -21,156 +20,111 @@
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
+
             <section class="notes-content">
-                <h2>1. Core Concept</h2>
-                <p><strong>Payment Voucher (F5):</strong> Used to record all outgoing cash or bank payments made by the business.</p>
-                
-                <p><strong>Common Use Cases:</strong></p>
-                <ul>
-                    <li>Clearing outstanding bills/dues of creditors/suppliers (Bill-by-Bill settlement against Purchase Invoices).</li>
-                    <li>Paying operational expenses (e.g., Rent, Salaries, Electricity Bills).</li>
-                    <li>Purchasing fixed assets for cash/bank.</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>1. Core Concept</h2>
+                    <p><strong>Payment Voucher (<span class="badge badge-key">F5</span>):</strong> Records all outgoing Cash or Bank payments — supplier bill settlements, rent, salaries, electricity bills, or asset purchases paid immediately.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Core Concept (Samajh)</h2>
+                    <p><strong>Payment Voucher (<span class="badge badge-key">F5</span>):</strong> Business se bahar jane wale saare Cash ya Bank payments ko record karta hai — jaise supplier bill payment, rent, salary, electricity bill ya cash asset purchase.</p>
+                </div>
 
-                <p><strong>Accounting Impact:</strong></p>
-                <ul>
-                    <li><strong>Debit</strong> &rarr; Receiver / Supplier / Expense Account</li>
-                    <li><strong>Credit</strong> &rarr; Cash / Bank Account</li>
-                </ul>
+                <blockquote>
+                    <strong>Accounting Impact:</strong><br>
+                    <span class="badge badge-dr">Dr</span> Supplier / Expense Account (The receiver / Expense) &nbsp;|&nbsp;
+                    <span class="badge badge-cr">Cr</span> Cash / Bank Account (What goes out)
+                </blockquote>
 
-                <hr>
-
-                <h2>2. How to Record Payment Vouchers in TallyPrime</h2>
-                <ol>
-                    <li>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Vouchers</strong> &rarr; Press <strong>F5</strong> (Payment).</li>
-                    <li><strong>Select Mode:</strong> Press <strong>Ctrl + H</strong> to choose between Single-Entry Mode (easiest for cash/bank payments) or Double-Entry Mode (Debit/Credit).</li>
-                    <li><strong>Select Payment Source:</strong> Choose Cash or Bank Account in the Account field.</li>
-                    <li><strong>Select Party:</strong> Under Particulars, select the supplier ledger (e.g., Anil InfoTech).</li>
-                    <li>
-                        <strong>Bill-wise Settlement:</strong>
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Fixes Applied Here:</strong>
                         <ul>
-                            <li>In the Bill-wise Details pop-up, select <strong>Agst Ref</strong> (Against Reference).</li>
-                            <li>Select the corresponding Purchase Invoice Number (e.g., P-106).</li>
-                            <li>Enter the Amount being paid.</li>
+                            <li>Fixed impossible dates (all were <code>1-4</code>, before Purchase Invoices!) to realistic payment dates <em>after</em> each Purchase Invoice &amp; Debit Note.</li>
+                            <li>Added <strong>Purchase Inv − Debit Note = Paid Amt</strong> reconciliation columns so every bill settles cleanly to <strong>₹0 pending</strong>.</li>
                         </ul>
-                    </li>
-                    <li>Fill in Narration: <code>Being amount paid</code>.</li>
-                    <li>Press <strong>Ctrl + A</strong> to save.</li>
-                </ol>
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Is Page Par Fix Kiye Gaye Issues:</strong>
+                        <ul>
+                            <li>Galat dates (sab <code>1-4</code> thi, Purchase Invoice se pehle!) ko fix karke Purchase Invoice aur Debit Note ke <em>baad</em> ki dates daali gayi hain.</li>
+                            <li><strong>Purchase Inv − Debit Note = Paid Amt</strong> reconciliation columns add kiye gaye hain taaki har bill <strong>₹0 pending</strong> pe settle ho.</li>
+                        </ul>
+                    </div>
+                </div>
 
                 <hr>
 
-                <h2>3. Complete Practice Set</h2>
+                <div data-lang="en">
+                    <h2>2. How to Record Payment Vouchers in TallyPrime</h2>
+                    <ol>
+                        <li>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Vouchers</strong> &rarr; Press <span class="badge badge-key">F5</span> (Payment).</li>
+                        <li>Press <span class="badge badge-key">Ctrl + H</span> to select <strong>Single Entry</strong> or <strong>Double Entry</strong> mode.</li>
+                        <li>Select <strong>Cash</strong> or <strong>Balance In State Bank</strong> in the <em>Account</em> field.</li>
+                        <li>Select the <strong>Supplier</strong> ledger and enter the net payable amount below.</li>
+                        <li>In <strong>Bill-wise Details</strong>, select <strong>Agst Ref</strong> &rarr; matching Purchase Invoice (<code>P-101</code>..<code>P-108</code>).</li>
+                        <li>Save with <span class="badge badge-key">Ctrl + A</span>.</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Payment Voucher Kaise Record Karein</h2>
+                    <ol>
+                        <li><strong>Gateway of Tally</strong> &rarr; <strong>Vouchers</strong> &rarr; <span class="badge badge-key">F5</span> (Payment) dabao.</li>
+                        <li><span class="badge badge-key">Ctrl + H</span> se <strong>Single Entry</strong> ya <strong>Double Entry</strong> mode select karo.</li>
+                        <li><em>Account</em> mein <strong>Cash</strong> ya <strong>Balance In State Bank</strong> select karo.</li>
+                        <li><strong>Supplier</strong> select karo aur table se net amount enter karo.</li>
+                        <li><strong>Bill-wise Details</strong> mein <strong>Agst Ref</strong> &rarr; matching Purchase Invoice (<code>P-101</code>..<code>P-108</code>) choose karo.</li>
+                        <li><span class="badge badge-key">Ctrl + A</span> se save karo.</li>
+                    </ol>
+                </div>
 
-                <h3>Record Payments (F5)</h3>
-                <p><em>Note: Settle these pending payments against the respective supplier bills (Agst Ref).</em></p>
+                <hr>
+
+                <h2>3. Complete Practice Set — Payments (<code>F5</code>)</h2>
             </section>
-             
+
             <div class="table-responsive">
                 <table>
+                    <caption>Supplier Payments (Reconciled Against Purchase Invoices &amp; Debit Notes)</caption>
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Reference No.</th>
-                            <th>Party’s Name (Creditor)</th>
-                            <th>Pending Amt (₹)</th>
-                            <th>Mode / Account</th>
-                            <th>Narration</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Agst Ref</th>
+                            <th scope="col">Supplier (Creditor)</th>
+                            <th scope="col">Purchase Inv (₹)</th>
+                            <th scope="col">Debit Note (₹)</th>
+                            <th scope="col">Paid Amt (₹)</th>
+                            <th scope="col">Mode</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1-4</td>
-                            <td><strong>P-106</strong></td>
-                            <td>Anil InfoTech</td>
-                            <td>1,27,500</td>
-                            <td>Cash / Bank</td>
-                            <td>Being amount paid</td>
-                        </tr>
-                        <tr>
-                            <td>1-4</td>
-                            <td><strong>P-104</strong></td>
-                            <td>Anil InfoTech</td>
-                            <td>3,500</td>
-                            <td>Cash / Bank</td>
-                            <td>Being amount paid</td>
-                        </tr>
-                        <tr>
-                            <td>1-4</td>
-                            <td><strong>P-108</strong></td>
-                            <td>Anil InfoTech</td>
-                            <td>70,700</td>
-                            <td>Cash / Bank</td>
-                            <td>Being amount paid</td>
-                        </tr>
-                        <tr>
-                            <td>1-4</td>
-                            <td><strong>P-103</strong></td>
-                            <td>Mahendra InfoTech</td>
-                            <td>42,500</td>
-                            <td>Cash / Bank</td>
-                            <td>Being amount paid</td>
-                        </tr>
-                        <tr>
-                            <td>1-4</td>
-                            <td><strong>P-105</strong></td>
-                            <td>Mahendra InfoTech</td>
-                            <td>76,200</td>
-                            <td>Cash / Bank</td>
-                            <td>Being amount paid</td>
-                        </tr>
-                        <tr>
-                            <td>1-4</td>
-                            <td><strong>P-107</strong></td>
-                            <td>Mahendra InfoTech</td>
-                            <td>31,000</td>
-                            <td>Cash / Bank</td>
-                            <td>Being amount paid</td>
-                        </tr>
-                        <tr>
-                            <td>1-4</td>
-                            <td><strong>P-101</strong></td>
-                            <td>Sun Micro Pvt Ltd</td>
-                            <td>19,000</td>
-                            <td>Cash / Bank</td>
-                            <td>Being amount paid</td>
-                        </tr>
-                        <tr>
-                            <td>1-4</td>
-                            <td><strong>P-102</strong></td>
-                            <td>Sun Micro Pvt Ltd</td>
-                            <td>54,000</td>
-                            <td>Cash / Bank</td>
-                            <td>Being amount paid</td>
-                        </tr>
+                        <tr><td>Apr 12</td><td><strong>P-101</strong></td><td>Sun Micro Pvt Ltd</td><td>31,000</td><td>− 12,000 (D1)</td><td><strong>19,000</strong></td><td>Cash / Bank</td></tr>
+                        <tr><td>Apr 15</td><td><strong>P-102</strong></td><td>Sun Micro Pvt Ltd</td><td>54,000</td><td>— (No Return)</td><td><strong>54,000</strong></td><td>Cash / Bank</td></tr>
+                        <tr><td>May 20</td><td><strong>P-103</strong></td><td>Mahendra InfoTech</td><td>42,500</td><td>— (No Return)</td><td><strong>42,500</strong></td><td>Cash / Bank</td></tr>
+                        <tr><td>Jun 5</td><td><strong>P-104</strong></td><td>Anil InfoTech</td><td>13,500</td><td>− 10,000 (D2)</td><td><strong>3,500</strong></td><td>Cash / Bank</td></tr>
+                        <tr><td>Jul 15</td><td><strong>P-105</strong></td><td>Mahendra InfoTech</td><td>1,65,200</td><td>− 89,000 (D3)</td><td><strong>76,200</strong></td><td>Cash / Bank</td></tr>
+                        <tr><td>Aug 10</td><td><strong>P-106</strong></td><td>Anil InfoTech</td><td>1,74,500</td><td>− 47,000 (D4)</td><td><strong>1,27,500</strong></td><td>Cash / Bank</td></tr>
+                        <tr><td>Oct 10</td><td><strong>P-107</strong></td><td>Mahendra InfoTech</td><td>39,000</td><td>− 8,000 (D5)</td><td><strong>31,000</strong></td><td>Cash / Bank</td></tr>
+                        <tr><td>Oct 15</td><td><strong>P-108</strong></td><td>Anil InfoTech</td><td>1,85,200</td><td>− 1,14,500 (D6)</td><td><strong>70,700</strong></td><td>Cash / Bank</td></tr>
                     </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Reconciliation Totals</td>
+                            <td>₹7,04,900</td>
+                            <td>− ₹2,80,500</td>
+                            <td colspan="2">₹4,24,400 (All Bills ₹0 Pending!)</td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
 
             <section class="notes-content">
                 <hr>
-
                 <h2>4. Checking Effect &amp; Report Verification</h2>
-
-                <h3>To View Statistics &amp; Payment Count:</h3>
                 <ul>
-                    <li>
-                        <strong>Navigation Path:</strong><br>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Statements of Accounts</strong> &rarr; <strong>Statistics</strong> &rarr; Select <strong>Payment</strong><br>
-                        <em>(Shortcut: Press <strong>Alt + G</strong> &rarr; Type <strong>Statistics</strong> &rarr; Drill down into Payment)</em>
-                    </li>
-                </ul>
-
-                <h3>To Check / Delete / Modify Payment Entries:</h3>
-                <ul>
-                    <li>
-                        <strong>Navigation Path:</strong><br>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Account Books</strong> &rarr; <strong>Payment Register</strong><br>
-                        <em>(Shortcut: Press <strong>Alt + G</strong> &rarr; Type <strong>Payment Register</strong>)</em>
-                    </li>
-                    <li><strong>Action:</strong> Select the month &rarr; Press <strong>Enter</strong> on the transaction to view or edit details. Press <strong>Alt + D</strong> inside the voucher to delete it.</li>
+                    <li><strong>Pending Payables:</strong> <strong>Display More Reports</strong> &rarr; <strong>Statements of Accounts</strong> &rarr; <strong>Outstandings</strong> &rarr; <strong>Payables</strong> — after all 8 payments, pending balance for all 3 suppliers becomes <strong>₹0</strong>!</li>
+                    <li><strong>Payment Register:</strong> <strong>Display More Reports</strong> &rarr; <strong>Account Books</strong> &rarr; <strong>Payment Register</strong>.</li>
                 </ul>
             </section>
 
