@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tally Vault (Encryption)</title>
+    <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="header"></div>
+    <div class="parent-container">
+        <aside id="sidebar"></aside>
+        <main>
+            <h1 id="topicTitle"></h1>
+            <div id="prev-next"></div>
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/tally-masters-flow.jpg" width="1200" height="675" loading="eager" alt="TallyPrime masters setup connecting ledger folders, laptop dashboard, and inventory stock">
+                <figcaption>
+                    <span data-lang="en">Encrypt your entire company data folder on disk so nobody can read or copy it — not even outside TallyPrime.</span>
+                    <span data-lang="hi">Poore company data folder ko encrypt karo taaki bahar se copy karke bhi koi padh na sake.</span>
+                </figcaption>
+            </figure>
+
+            <section class="notes-content">
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p><strong>Tally Vault</strong> applies strong cryptographic encryption to your company files on disk. Even if someone steals your hard drive or pen drive, they cannot inspect data, ledgers, or even the <em>Company Name</em> (masked as <code>*****</code>) without the Vault password.</p>
+                    <p><strong>Real-Life Use Case:</strong> Encrypting sensitive payroll and financial files before backing them up to a shared USB drive.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>Tally Vault</strong> aapki company file ko hard disk par encrypt kar deta hai. Agar koi pen drive chori bhi kar le, to bina Vault password ke wo data ya <em>Company Name</em> (<code>*****</code>) tak nahi dekh sakta!</p>
+                    <p><strong>Real-Life Use Case:</strong> Sensitive payroll aur financial files ko USB drive mein backup karne se pehle encrypt karna.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Tally Vault Protection">
+<title>Tally Vault Protection</title>
+<defs><marker id="mtallyvaulthtml" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. Alt+K Company</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Select TallyVault</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mtallyvaulthtml)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Set Vault Pwd</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Strong Passphrase</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mtallyvaulthtml)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Encrypts Files</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Creates Encrypted Copy</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mtallyvaulthtml)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Name Masked</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Shows as *****</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Tally Vault (Encryption) — quick visual workflow in TallyPrime.</span><span data-lang="hi">Tally Vault (Encryption) — TallyPrime ka aasan visual workflow.</span></p>
+</div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Load your company &rarr; Press <span class='badge badge-key'>Alt + K</span> &rarr; <strong>TallyVault</strong>.</li>
+<li>Select your Company and enter a strong <strong>Password</strong> twice.</li>
+<li>Choose whether to keep an unencrypted copy or replace it (normally <em>No</em> after checking).</li>
+<li>Save — next time you open TallyPrime, the company displays as <code>*****</code> until unlocked!</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li>Company open karo &rarr; <span class='badge badge-key'>Alt + K</span> &rarr; <strong>TallyVault</strong>.</li>
+<li>Strong <strong>Password</strong> 2 baar daalo.</li>
+<li>Check karo ki naya encrypted company folder ban gaya hai.</li>
+<li>Next login par company naam <code>*****</code> dikhega jab tak password na daalo!</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Tally Vault Critical Facts</caption>
+                        <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+                        <tbody>
+                            <tr><td>Can forgotten password be reset?</td><td><strong>NO — Zero recovery possible!</strong></td></tr>
+<tr><td>Does it hide the company name?</td><td>Yes — displays <code>*****</code></td></tr>
+<tr><td>Original unencrypted copy safe?</td><td>Delete old unencrypted copy after testing Vault</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Practical Example</strong><br>
+                        Write your Tally Vault password in a secure password manager — Tally Solutions itself cannot recover lost Vault passwords!
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Practical Example</strong><br>
+                        Tally Vault password safely store karo — bhoolne par Tally Solutions bhi ise unlock nahi kar sakta!
+                    </div>
+                </div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Verify the new encrypted company number opens smoothly with your Vault password.</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Losing the Tally Vault password means losing 100% of your encrypted accounting data permanently!</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> Confirm karo ki naya encrypted company number password se cleanly open hota hai.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> Vault password khone ka matlab poora data hamesha ke liye kho dena hai!</div>
+                </div>
+            </section>
+
+            <nav id="breadcrumbs"></nav>
+            <div id="topicProgress"></div>
+            <div id="moduleProgress"></div>
+        </main>
+    </div>
+    <div id="footer"></div>
+    <script src="/TallyPrime/scripts/acourse-data.js"></script>
+    <script src="/TallyPrime/scripts/ashared.js"></script>
+</body>
+</html>

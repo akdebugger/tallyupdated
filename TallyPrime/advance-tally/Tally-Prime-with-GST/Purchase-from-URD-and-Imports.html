@@ -2,424 +2,124 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Purchase from URD and Imports</title>
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
     <div id="header"></div>
-
     <div class="parent-container">
         <aside id="sidebar"></aside>
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
-            <section class="notes-content">
-                <h2>Learning Objectives</h2>
-                <p>Is class ke end tak student:</p>
-                <ul>
-                    <li>URD ka concept samjhega.</li>
-                    <li>Registered aur Unregistered supplier ka difference samjhega.</li>
-                    <li>URD purchase aur RCM ke relationship ko samjhega.</li>
-                    <li>Reverse Charge Mechanism ka concept samjhega.</li>
-                    <li>Forward Charge aur Reverse Charge mein difference identify karega.</li>
-                    <li>URD purchase ka accounting treatment samjhega.</li>
-                    <li>Applicable URD/RCM purchase TallyPrime mein record kar payega.</li>
-                    <li>Local aur Interstate URD transactions samjhega.</li>
-                    <li>RCM tax liability calculate kar payega.</li>
-                    <li>CGST/SGST aur IGST under RCM identify kar payega.</li>
-                    <li>RCM liability ko TallyPrime mein raise kar payega.</li>
-                    <li>Eligible ITC ka basic treatment samjhega.</li>
-                    <li>RCM tax payment record kar payega.</li>
-                    <li>Purchase return/adjustment ka impact samjhega.</li>
-                    <li>GST reports mein RCM transactions verify kar payega.</li>
-                </ul>
 
-                <hr>
-
-                <h2>Day 2 ka Quick Recap &amp; Core Concepts</h2>
-                
-                <h3>Day 2 Recap</h3>
-                <p><strong>Normal Purchase:</strong> Supplier GST charge karta hai &rarr; <code>Supplier &rarr; GST Charge &rarr; ABC Traders</code> (e.g., Purchase ₹10,000 + GST 18% = Invoice ₹11,800).</p>
-                <p><strong>RCM Purchase:</strong> Supplier GST charge nahi karta; instead, <code>Recipient &rarr; GST liability discharge karta hai</code>.</p>
-
-                <h3>URD Kya Hai?</h3>
-                <p><strong>URD = Unregistered Dealer / Unregistered Supplier:</strong> Aisa supplier jo GST registration ke under registered nahi haTallyPrime mein party ledger ka <code>Registration Type = Unregistered</code> set kiya jata hai.</p>
-
-                <h3>Registered vs Unregistered Supplier</h3>
-            </section>
-             
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Particular</th>
-                            <th>Registered Supplier</th>
-                            <th>Unregistered Supplier</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>GST Registration</td>
-                            <td>Yes</td>
-                            <td>No</td>
-                        </tr>
-                        <tr>
-                            <td>GSTIN</td>
-                            <td>Available</td>
-                            <td>Generally not available</td>
-                        </tr>
-                        <tr>
-                            <td>GST invoice</td>
-                            <td>Applicable as per transaction</td>
-                            <td>Normal registered GST tax invoice nahi</td>
-                        </tr>
-                        <tr>
-                            <td>RCM</td>
-                            <td>Transaction-specific</td>
-                            <td>Sirf applicable cases mein</td>
-                        </tr>
-                        <tr>
-                            <td>Tally Registration Type</td>
-                            <td>Regular/Composition etc.</td>
-                            <td>Unregistered</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/gst-itc-setoff.jpg" width="1200" height="675" loading="eager" alt="GST tax credit offset illustration with interlocking shields, invoice, calculator, and treasury bank">
+                <figcaption>
+                    <span data-lang="en">Handle Unregistered Dealer (URD) purchases and Imports with Reverse Charge Mechanism (RCM) properly.</span>
+                    <span data-lang="hi">Unregistered Dealer (URD) purchase aur Imports par Reverse Charge Mechanism (RCM) sahi se record karo.</span>
+                </figcaption>
+            </figure>
 
             <section class="notes-content">
-                <blockquote>
-                    <strong>Most Important Rule:</strong><br>
-                    <strong>URD Purchase &ne; Automatically RCM</strong><br>
-                    Har unregistered supplier se purchase par automatically RCM nahi lagtRCM applicability transaction ki nature, applicable GST provisions, notifications aur current law par depend karti hai.
-                </blockquote>
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p><strong>URD (Unregistered Dealer)</strong> suppliers have no GSTIN and cannot charge GST. Under <strong>Reverse Charge Mechanism (RCM)</strong> (applicable on specific notified goods/services like GTA freight, legal fees, imports), the <em>recipient</em> pays GST directly and may claim eligible ITC.</p>
+                    <p><strong>Real-Life Use Case:</strong> Importing ₹2,00,000 machinery from Germany with Bill of Entry IGST @ 18% (₹36,000) paid at customs.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>URD</strong> (bina GSTIN wala) supplier GST charge nahi kar sakta. Kuch special services/imports (jaise GTA transport, lawyer fees, import of goods) par <strong>RCM</strong> lagta hai jahan <em>buyer</em> khud tax jama karke ITC claim karta hai.</p>
+                    <p><strong>Real-Life Use Case:</strong> Germany se ₹2,00,000 ki machine import karna aur customs par ₹36,000 IGST (18%) pay karna.</p>
+                </div>
 
-                <h3>Reverse Charge Mechanism Kya Hai?</h3>
-                <ul>
-                    <li><strong>Forward Charge:</strong> Supplier &rarr; GST &rarr; Government</li>
-                    <li><strong>Reverse Charge:</strong> Recipient &rarr; GST &rarr; Government</li>
-                </ul>
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Reverse Charge (RCM) &amp; Import Flow">
+<title>Reverse Charge (RCM) &amp; Import Flow</title>
+<defs><marker id="mpurchasefromur" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. URD / Import</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">No GST on Vendor Bill</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mpurchasefromur)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. F7 + Alt+J</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Self-Book Tax Liab.</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mpurchasefromur)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Pay Cash (F5)</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">RCM Paid in Cash</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mpurchasefromur)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Claim ITC</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">If Eligible Business</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Under RCM / Imports, the buyer pays GST directly to the Government instead of the supplier.</span><span data-lang="hi">RCM aur Imports mein GST supplier ke bajay buyer seedha Government ko jama karta hai.</span></p>
+</div>
 
-                <h3>RCM Calculation Table</h3>
+                <hr>
+
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Set Party <strong>Registration Type</strong> = <code>Unregistered</code> (for URD) or Country = <em>Foreign Country</em> (for Import).</li>
+<li>Record the base Purchase Invoice (<code>F9</code>) without vendor GST.</li>
+<li>For RCM / Import IGST, press <span class='badge badge-key'>F7</span> &rarr; <span class='badge badge-key'>Alt + J</span> (Stat Adjustment) &rarr; <em>Increase of Tax Liability</em> (and <em>Increase of Input Tax Credit</em> if eligible).</li>
+<li>Pay RCM liability via <strong>Cash Ledger (F5 + Ctrl+F)</strong> — ITC cannot pay RCM!</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li>Party ka <strong>Registration Type</strong> = <code>Unregistered</code> (ya import ke liye foreign country) rakho.</li>
+<li>Purchase Invoice (<code>F9</code>) bina vendor GST ke record karo.</li>
+<li>RCM / Import IGST ke liye <span class='badge badge-key'>F7</span> &rarr; <span class='badge badge-key'>Alt + J</span> se tax liability book karo.</li>
+<li>RCM hamesha <strong>Cash Ledger (F5 + Ctrl+F)</strong> se pay hota hai — ITC se nahi!</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>URD vs Import Tax Treatment</caption>
+                        <thead><tr><th scope="col">Scenario</th><th scope="col">GST on Vendor Bill</th><th scope="col">Buyer Obligation</th></tr></thead>
+                        <tbody>
+                            <tr><td>Regular URD (Non-RCM)</td><td>No GST</td><td>No tax payable; no ITC</td></tr>
+<tr><td>Notified RCM (GTA / Legal)</td><td>No GST</td><td>Pay GST via Cash Ledger &rarr; Claim ITC</td></tr>
+<tr><td>Import of Goods (Bill of Entry)</td><td>No Indian GST</td><td>Pay IGST at Customs &rarr; Claim ITC</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Golden RCM Rule</strong><br>
+                        <strong>Never use Input Tax Credit to settle RCM liability!</strong> Always pay RCM in cash first, then claim it as ITC in the same/next return if eligible.
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Golden RCM Rule</strong><br>
+                        <strong>RCM tax kabhi ITC se set-off nahi hota!</strong> Pehle cash mein jama karo, phir eligible ho to ITC claim karo.
+                    </div>
+                </div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Check <strong>GSTR-3B &rarr; Table 3.1(d)</strong> (Inward supplies liable to reverse charge) and Table 4(A)(3).</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Applying regular CGST/SGST on a Bill of Entry import instead of IGST.</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> <strong>GSTR-3B &rarr; Table 3.1(d)</strong> aur Table 4(A)(3) mein check karo.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> Import par IGST ki jagah CGST/SGST laga dena.</div>
+                </div>
             </section>
 
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Supply</th>
-                            <th>Taxable Value</th>
-                            <th>Rate</th>
-                            <th>GST</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Local RCM</td>
-                            <td>₹10,000</td>
-                            <td>18%</td>
-                            <td>CGST ₹900 + SGST ₹900</td>
-                        </tr>
-                        <tr>
-                            <td>Interstate RCM</td>
-                            <td>₹10,000</td>
-                            <td>18%</td>
-                            <td>IGST ₹1,800</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <hr>
-
-                <h2>Masters Setup &amp; Configuration</h2>
-
-                <h3>Company Setup</h3>
-                <ul>
-                    <li><strong>Company:</strong> ABC Traders (Maharashtra) | <strong>Registration:</strong> Regular | <strong>FY:</strong> 2026&ndash;27</li>
-                </ul>
-
-                <h3>URD Party Ledgers</h3>
-            </section>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Field</th>
-                            <th>Party 1 (Local)</th>
-                            <th>Party 2 (Interstate)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Name</td>
-                            <td>Maharashtra URD Supplier</td>
-                            <td>Gujarat URD Supplier</td>
-                        </tr>
-                        <tr>
-                            <td>Group (Under)</td>
-                            <td>Sundry Creditors</td>
-                            <td>Sundry Creditors</td>
-                        </tr>
-                        <tr>
-                            <td>State</td>
-                            <td>Maharashtra</td>
-                            <td>Gujarat</td>
-                        </tr>
-                        <tr>
-                            <td>Registration Type</td>
-                            <td>Unregistered</td>
-                            <td>Unregistered</td>
-                        </tr>
-                        <tr>
-                            <td>GSTIN</td>
-                            <td>Blank</td>
-                            <td>Blank</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <h3>RCM Purchase Ledger &amp; Stock Item Configuration</h3>
-                <ul>
-                    <li><strong>Purchase Ledger:</strong> <code>Purchase Under RCM - 18%</code> (Under <em>Purchase Accounts</em>) &rarr; GST Applicable &rarr; Taxability: <em>Taxable</em> &rarr; Reverse Charge applicability: <em>Yes</em> &rarr; GST Rate: <em>18%</em>.</li>
-                    <li><strong>Service/Stock Item:</strong> <code>Legal Consultancy Service</code> &rarr; Type: <em>Service</em> &rarr; GST Rate: <em>18% (Practice Rate)</em> &rarr; Applicable for Reverse Charge.</li>
-                </ul>
-
-                <hr>
-
-                <h2>Practical Walkthroughs</h2>
-
-                <h3>Practical 1 &mdash; Local URD Purchase Under RCM (05-May-2026)</h3>
-                <p>Received Legal Consultancy Service from Maharashtra URD Supplier (Value: ₹20,000, GST: 18%).</p>
-                <ul>
-                    <li><strong>Calculation:</strong> Taxable Value = ₹20,000 | CGST (9%) = ₹1,800 | SGST (9%) = ₹1,800 | Total RCM Liability = ₹3,600 | Supplier Bill = ₹20,000.</li>
-                    <li><strong>TallyPrime Steps:</strong> Press <strong>F9</strong> &rarr; Select <code>Maharashtra URD Supplier</code> &rarr; Select <code>Purchase Under RCM - 18%</code> &rarr; Item: <code>Legal Consultancy Service</code> (₹20,000) &rarr; Press <strong>Ctrl + O</strong> &rarr; <em>GST - Tax Analysis</em> to inspect RCM tax &rarr; Save with <strong>Ctrl + A</strong>.</li>
-                </ul>
-
-                <h3>Practical 2 &mdash; Interstate URD RCM Purchase (08-May-2026)</h3>
-                <p>Received Professional Consultancy from Gujarat URD Supplier (Value: ₹30,000, GST: 18%).</p>
-                <ul>
-                    <li><strong>Calculation:</strong> Taxable Value = ₹30,000 | IGST (18%) = ₹5,400 | Total RCM Liability = ₹5,400 | Supplier Bill = ₹30,000.</li>
-                    <li><strong>TallyPrime Steps:</strong> Press <strong>F9</strong> &rarr; Select <code>Gujarat URD Supplier</code> &rarr; Select <code>Purchase Under RCM - 18%</code> &rarr; Item: <code>Professional Consultancy</code> (₹30,000) &rarr; Verify IGST ₹5,400 &rarr; Save with <strong>Ctrl + A</strong>.</li>
-                </ul>
-
-                <h3>Practical 3 &mdash; URD Purchase Without RCM (10-May-2026)</h3>
-                <p>Purchased office stationery from Maharashtra URD Supplier (Value: ₹8,000, RCM Not Applicable).</p>
-                <ul>
-                    <li><strong>Calculation:</strong> Purchase = ₹8,000 | GST = ₹0 | Invoice/Payment = ₹8,00<em>(Demonstrates URD &ne; Automatic RCM)</em>.</li>
-                </ul>
-
-                <h3>Transaction Comparison</h3>
-            </section>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Transaction</th>
-                            <th>Supplier</th>
-                            <th>RCM</th>
-                            <th>GST Charged by Supplier</th>
-                            <th>Recipient Liability</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Normal Registered Purchase</td>
-                            <td>Registered</td>
-                            <td>No</td>
-                            <td>Yes</td>
-                            <td>Normal ITC</td>
-                        </tr>
-                        <tr>
-                            <td>URD Purchase, RCM Not Applicable</td>
-                            <td>Unregistered</td>
-                            <td>No</td>
-                            <td>No</td>
-                            <td>No RCM</td>
-                        </tr>
-                        <tr>
-                            <td>URD Purchase, RCM Applicable</td>
-                            <td>Unregistered</td>
-                            <td>Yes</td>
-                            <td>No</td>
-                            <td>Recipient pays RCM</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <hr>
-
-                <h2>Raising RCM Liability, Payment &amp; ITC Adjustments</h2>
-
-                <h3>RCM Liability Raise Karna (Stat Adjustment)</h3>
-                <ol>
-                    <li>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>GST Reports</strong> &rarr; <strong>GSTR-3B</strong>.</li>
-                    <li>Open <strong>Reverse Charge Inward Supplies</strong> (or URD Purchases).</li>
-                    <li>Press <strong>Alt + J</strong> (Stat Adjustment).</li>
-                    <li>
-                        Select details:
-                        <ul>
-                            <li><strong>Type of Duty/Tax:</strong> GST</li>
-                            <li><strong>Nature:</strong> Increase in Tax Liability &amp; Input Tax Credit</li>
-                            <li><strong>Additional Nature:</strong> Purchase from Unregistered Dealer</li>
-                        </ul>
-                    </li>
-                </ol>
-
-                <p><strong>Accounting Logic:</strong> <code>Debit &rarr; GST Input / ITC (₹3,600)</code> | <code>Credit &rarr; RCM GST Liability (₹3,600)</code>.</p>
-
-                <h3>RCM Tax Payment (F5)</h3>
-                <p>When discharging RCM tax liability via Bank (e.g., HDFC Bank):</p>
-                <ol>
-                    <li>Press <strong>F5</strong> (Payment) &rarr; Press <strong>Alt + J</strong> (Stat Adjustment Details).</li>
-                    <li>Select: <em>Type of Duty/Tax: GST</em> &rarr; <em>Nature: Decrease in Tax Liability</em> &rarr; <em>Additional Nature: Purchase Under Reverse Charge from Unregistered Dealer</em>.</li>
-                    <li>Debit: <code>RCM GST Liability</code> (₹3,600) &rarr; Credit: <code>HDFC Bank</code> (₹3,600).</li>
-                </ol>
-
-                <h3>Purchase Returns Under RCM</h3>
-                <ul>
-                    <li><strong>Same-Month Return:</strong> Purchase ₹20,000, Return ₹5,00Tax reversal on ₹5,000 @ 18% = ₹900 (CGST ₹450 + SGST ₹450Reduces current month RCM values.</li>
-                    <li><strong>Subsequent-Month Return:</strong> Handled through the reverse-charge liability reporting for that period, and tax reversal is based on the returned valuDo not delete original transactions.</li>
-                </ul>
-
-                <hr>
-
-                <h2>Complete Practice Sets</h2>
-
-                <h3>Practice Set &mdash; Level 1</h3>
-            </section>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Type</th>
-                            <th>Party</th>
-                            <th>Value</th>
-                            <th>GST</th>
-                            <th>RCM</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>05-May</td>
-                            <td>Purchase Service</td>
-                            <td>Maharashtra URD Supplier</td>
-                            <td>₹20,000</td>
-                            <td>18%</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>08-May</td>
-                            <td>Purchase Service</td>
-                            <td>Gujarat URD Supplier</td>
-                            <td>₹30,000</td>
-                            <td>18%</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>10-May</td>
-                            <td>Purchase Goods</td>
-                            <td>Maharashtra URD Supplier</td>
-                            <td>₹8,000</td>
-                            <td>—</td>
-                            <td>No</td>
-                        </tr>
-                        <tr>
-                            <td>15-May</td>
-                            <td>Purchase Return</td>
-                            <td>Maharashtra URD Supplier</td>
-                            <td>₹5,000</td>
-                            <td>18%</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>20-May</td>
-                            <td>RCM Payment</td>
-                            <td>HDFC Bank</td>
-                            <td>₹8,100</td>
-                            <td>—</td>
-                            <td>Yes</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <h3>Practice Set &mdash; Level 2</h3>
-                <ul>
-                    <li><strong>Purchase 1:</strong> ₹15,000 local RCM @18%</li>
-                    <li><strong>Purchase 2:</strong> ₹25,000 interstate RCM @18%</li>
-                    <li><strong>Purchase 3:</strong> ₹40,000 local RCM @18%</li>
-                    <li><strong>Purchase 4:</strong> ₹12,000 URD purchase &mdash; RCM not applicable</li>
-                    <li><strong>Purchase 5:</strong> ₹50,000 interstate URD purchase &mdash; verify RCM applicability</li>
-                </ul>
-
-                <hr>
-
-                <h2>Verification Reports, Common Mistakes &amp; FAQs</h2>
-
-                <h3>Reports to Verify:</h3>
-                <ul>
-                    <li><strong>GSTR-3B:</strong> Check <em>Reverse Charge Inward Supplies</em> and <em>URD Purchases</em>.</li>
-                    <li><strong>Tax Analysis:</strong> Inside voucher press <strong>Ctrl + O</strong> &rarr; <em>GST - Tax Analysis</em>.</li>
-                    <li><strong>Purchase Register:</strong> Check Supplier, Taxable Value, and RCM status.</li>
-                </ul>
-
-                <h3>Common Mistakes:</h3>
-                <ul>
-                    <li><strong>Assuming Every URD is RCM:</strong> URD &ne; Automatic RCM.</li>
-                    <li><strong>Supplier Charging GST:</strong> RCM bills should not have forward tax charged by supplier.</li>
-                    <li><strong>Forgetting to Raise Liability:</strong> Simply recording the purchase voucher does not auto-raise statutory liability in returns without statutory adjustment.</li>
-                    <li><strong>Treating Tax Payment as Normal Expense:</strong> Always pass via statutory adjustment payment.</li>
-                </ul>
-
-                <h3>Frequently Asked Questions:</h3>
-                <ul>
-                    <li><strong>Q: RCM mein GST kaun pay karta hai?</strong><br>A: Applicable RCM transactions mein recipient government ko direct tax pay karta hai.</li>
-                    <li><strong>Q: Local vs Interstate RCM mein kaunse taxes aate hain?</strong><br>A: Local = CGST + SGST; Interstate = IGST.</li>
-                    <li><strong>Q: Stat Adjustment ka shortcut kya hai?</strong><br>A: <strong>Alt + J</strong>.</li>
-                </ul>
-
-                <hr>
-
-                <h2>Quick Revision &amp; Completion Checklist</h2>
-
-                <h3>RCM Golden Flow:</h3>
-                <p><code>URD Supplier &rarr; Check RCM Applicability &rarr; Purchase Invoice &rarr; Taxable Value &rarr; RCM GST &rarr; Raise RCM Liability &rarr; Tax Payment &rarr; Eligible ITC &rarr; ITC Set-off &rarr; GST Return</code></p>
-
-                <h3>Completion Checklist:</h3>
-                <ul>
-                    <li>URD supplier ledgers created (Local &amp; Interstate)</li>
-                    <li>RCM purchase ledger &amp; service items configured</li>
-                    <li>Local &amp; Interstate RCM purchases entered</li>
-                    <li>URD non-RCM purchase entered</li>
-                    <li>RCM liability raised via Stat Adjustment (Alt + J)</li>
-                    <li>RCM tax payment recorded via Payment (F5)</li>
-                    <li>Purchase return adjustments verified</li>
-                    <li>GSTR-3B and Tax Analysis verified</li>
-                </ul>
-            </section>
-
-            <div id="prev-next"></div>
             <nav id="breadcrumbs"></nav>
             <div id="topicProgress"></div>
             <div id="moduleProgress"></div>

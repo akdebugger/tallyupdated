@@ -1,200 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Voucher Class Creation</title>
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
     <div id="header"></div>
-
     <div class="parent-container">
         <aside id="sidebar"></aside>
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/voucher-transactions-flow.jpg" width="1200" height="675" loading="eager" alt="Business transaction flow from order clipboard to invoice box, return parcel, and payment">
+                <figcaption>
+                    <span data-lang="en">Voucher Classes automate repetitive entries like GST calculations, round-off, and discounts so staff enter bills faster with fewer errors.</span>
+                    <span data-lang="hi">Voucher Class repetitive entries (GST, Round Off, Discount) ko automate karta hai taaki entry fast ho aur galtiyan na hon.</span>
+                </figcaption>
+            </figure>
+
             <section class="notes-content">
-                <h2>1. Core Concept</h2>
-                <p><strong>Voucher Class:</strong> A powerful automation sub-feature within TallyPrime’s Voucher Types that pre-defines ledgers, payment methods, calculations, and tax duties during transaction entry.</p>
-                
-                <p><strong>Why Use Voucher Classes?</strong></p>
-                <ul>
-                    <li><strong>Eliminates Manual Selection:</strong> Pre-loads specific ledgers (e.g., Sales, Purchase, CGST, SGST, Freight) so users don't have to choose them on every invoice.</li>
-                    <li><strong>Automates Tax &amp; Calculations:</strong> Calculates percentage-based additions/deductions automatically.</li>
-                    <li><strong>Prevents Human Error:</strong> Restricts options to appropriate modes (e.g., ensuring a Cash Payment voucher class only permits Cash ledgers).</li>
-                    <li><strong>Speeds Up Invoicing:</strong> Speeds up data entry for high-volume operations like Point of Sale (POS) and GST billing.</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p>A <strong>Voucher Class</strong> is a pre-configured template attached to a Voucher Type (Sales, Purchase, Payment, Receipt, Debit/Credit Note). It pre-fills default ledgers, tax rates, discounts, and rounding rules automatically.</p>
+                    <p><strong>Real-Life Use Case:</strong> A retail counter issuing 100+ local GST invoices every day wants CGST 9%, SGST 9%, and Round Off added automatically.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>Voucher Class</strong> ek ready-made template hota hai jo kisi Voucher Type (Sales, Purchase, Payment, etc.) par lagta hai. Isse default ledgers, GST rates, discounts aur round-off automatically calculate ho jate hain.</p>
+                    <p><strong>Real-Life Use Case:</strong> Roz 100+ local GST bills banane wali shop chahti hai ki CGST 9%, SGST 9% aur Round Off automatically jud jaye.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Automated Voucher Class Workflow">
+<title>Automated Voucher Class Workflow</title>
+<defs><marker id="mvoucherclasscr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. Alter Voucher</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Sales / Purchase</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mvoucherclasscr)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Name Class</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">e.g. Local GST 18%</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mvoucherclasscr)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Pre-Fill Ledgers</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">CGST, SGST, Round Off</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mvoucherclasscr)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Auto-Calculate</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Fast Billing!</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Select your Voucher Class when opening F8/F9 and taxes populate automatically.</span><span data-lang="hi">F8 ya F9 open karte hi Voucher Class select karo — GST aur Round Off apne aap calculate ho jayenge.</span></p>
+</div>
 
                 <hr>
 
-                <h2>2. How to Create a Voucher Class in TallyPrime</h2>
-                <p><strong>Step-by-Step Walkthrough:</strong></p>
-                <ol>
-                    <li>Go to <strong>Gateway of Tally</strong> &rarr; <strong>Alter</strong> &rarr; <strong>Voucher Type</strong>.</li>
-                    <li>Select the Voucher Type you want to customize (e.g., Sales, Purchase, Payment, or Receipt).</li>
-                    <li>In the Voucher Type Alteration screen, move down to the <strong>Name of Class</strong> field (located at the bottom right).</li>
-                    <li>Type a clear, descriptive name for your class (e.g., Local Sales GST or Cash Sales POS) and press Enter.</li>
-                </ol>
-
-                <pre><code>+-----------------------------------------------------------------------+
-|                       VOUCHER TYPE ALTERATION                         |
-| Name: Sales                                                           |
-| Type of Voucher: Sales                                                |
-|                                                                       |
-| ...                                       Name of Class               |
-|                                           --------------------------- |
-|                                           Local Sales GST             |
-+-----------------------------------------------------------------------+</code></pre>
-
-                <p><strong>Configure the Voucher Class Classifications Screen:</strong></p>
-                <ul>
-                    <li><strong>Exclude / Include Groups:</strong> Specify which ledger groups are restricted or allowed (e.g., Include only Cash-in-Hand or Bank Accounts).</li>
-                    <li><strong>Default Accounting Ledger:</strong> Select the primary ledger to use automatically (e.g., Sales Account).</li>
-                    <li>
-                        <strong>Additional Ledger Allocations (Auto-Calculations):</strong>
-                        <ul>
-                            <li>List additional ledgers like CGST, SGST, or Freight Charges.</li>
-                            <li>Set the Calculation Type (e.g., As Total Amount Rate, On Current Subtotal, or Flat Rate).</li>
-                        </ul>
-                    </li>
-                </ul>
-                <p>Press <strong>Ctrl + A</strong> to save the class, and <strong>Ctrl + A</strong> again to save the Voucher Type.</p>
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Gateway &rarr; <strong>Alter</strong> &rarr; <strong>Voucher Type</strong> &rarr; select <code>Sales</code>.</li>
+<li>Type a name under <strong>Name of Class</strong> (e.g., <code>Local GST Sale</code>) &rarr; Press Enter.</li>
+<li>Under <strong>Default Accounting Allocations</strong>, pick <code>Sales</code> (100%).</li>
+<li>Under <strong>Additional Accounting Entries</strong>, add <code>Output CGST</code>, <code>Output SGST</code>, and <code>Round Off</code> (<em>As Total Amount Rounding</em>).</li>
+<li>Press <code>Ctrl + A</code> to save. Open <code>F8</code> and choose <code>Local GST Sale</code>!</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li>Gateway &rarr; <strong>Alter</strong> &rarr; <strong>Voucher Type</strong> &rarr; <code>Sales</code> select karo.</li>
+<li><strong>Name of Class</strong> mein naam type karo (jaise <code>Local GST Sale</code>) aur Enter dabao.</li>
+<li><strong>Default Accounting Allocations</strong> mein <code>Sales</code> (100%) select karo.</li>
+<li><strong>Additional Accounting Entries</strong> mein <code>Output CGST</code>, <code>Output SGST</code> aur <code>Round Off</code> add karo.</li>
+<li><code>Ctrl + A</code> se save karo. Ab <code>F8</code> kholte hi <code>Local GST Sale</code> select karo!</li>
+                    </ol>
+                </div>
 
                 <hr>
 
-                <h2>3. Practice Set: Creating &amp; Using Voucher Classes</h2>
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Popular Voucher Classes in Practice</caption>
+                        <thead><tr><th scope="col">Voucher Type</th><th scope="col">Class Name</th><th scope="col">Auto-Added Ledgers</th></tr></thead>
+                        <tbody>
+                            <tr><td>Sales (F8)</td><td>Local GST Sales</td><td>Sales + Output CGST + Output SGST + Round Off</td></tr>
+<tr><td>Sales (F8)</td><td>Interstate GST Sales</td><td>Sales + Output IGST + Round Off</td></tr>
+<tr><td>Payment (F5)</td><td>Cash Only Payment</td><td>Pre-selects Cash Ledger automatically</td></tr>
+<tr><td>Purchase (F9)</td><td>Local GST Purchase</td><td>Purchase + Input CGST + Input SGST + Round Off</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                <h3>Exercise 1: Create a Local GST Sales Class</h3>
-                <p><strong>Setup Configuration:</strong></p>
-                <ul>
-                    <li>Voucher Type: Sales</li>
-                    <li>Class Name: Local Sales GST</li>
-                    <li>Default Sales Ledger: Sales Account</li>
-                    <li>
-                        Auto-Loaded Tax Ledgers:
-                        <ul>
-                            <li>CGST @ 9% (Calculation Type: As Total Amount Rate)</li>
-                            <li>SGST @ 9% (Calculation Type: As Total Amount Rate)</li>
-                        </ul>
-                    </li>
-                </ul>
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Speed Gain Example</strong><br>
+                        With <code>Local GST Sales</code>, enter just Party + Stock Item + Qty &rarr; CGST, SGST &amp; Round Off auto-compute instantaneously with zero manual math mistakes.
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Speed Benefit Example</strong><br>
+                        <code>Local GST Sales</code> class se sirf Party, Item aur Qty daalo — CGST, SGST aur Round Off bina galti ke turant calculate honge.
+                    </div>
+                </div>
 
-                <p><strong>Record Transactions using Local Sales GST Class:</strong></p>
-                <p><em>Note: When entering these vouchers, select Local Sales GST from the Voucher Class list when prompted. The taxes will calculate automatically!</em></p>
-            </section>
-             
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Customer Name (Party A/c)</th>
-                            <th>Item Name</th>
-                            <th>Qty</th>
-                            <th>Rate (₹)</th>
-                            <th>Base Amt (₹)</th>
-                            <th>Auto CGST (9%)</th>
-                            <th>Auto SGST (9%)</th>
-                            <th>Total Invoice Amt (₹)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1-Apr</td>
-                            <td>Keerti Computers</td>
-                            <td>486Dx4</td>
-                            <td>5</td>
-                            <td>10,000</td>
-                            <td>50,000</td>
-                            <td>4,500</td>
-                            <td>4,500</td>
-                            <td>59,000</td>
-                        </tr>
-                        <tr>
-                            <td>10-Apr</td>
-                            <td>Sushant Infotech</td>
-                            <td>P1-300</td>
-                            <td>4</td>
-                            <td>15,000</td>
-                            <td>60,000</td>
-                            <td>5,400</td>
-                            <td>5,400</td>
-                            <td>70,800</td>
-                        </tr>
-                        <tr>
-                            <td>15-May</td>
-                            <td>Deepak Creation</td>
-                            <td>Epson 400</td>
-                            <td>10</td>
-                            <td>6,000</td>
-                            <td>60,000</td>
-                            <td>5,400</td>
-                            <td>5,400</td>
-                            <td>70,800</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <h3>Exercise 2: Create a Bank Payment Class</h3>
-                <p><strong>Setup Configuration:</strong></p>
-                <ul>
-                    <li>Voucher Type: Payment</li>
-                    <li>Class Name: Bank Payment</li>
-                    <li>Include Groups: Bank Accounts (Restricts payments to bank ledgers only)</li>
-                </ul>
-
-                <p><strong>Record Transactions using Bank Payment Class:</strong></p>
-            </section>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Particulars (Expense / Party Ledger)</th>
-                            <th>Amount (₹)</th>
-                            <th>Auto-Selected Payment Account</th>
-                            <th>Narration</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>20-May</td>
-                            <td>Office Rent A/c</td>
-                            <td>25,000</td>
-                            <td>State Bank of India</td>
-                            <td>Being rent paid via bank transfer</td>
-                        </tr>
-                        <tr>
-                            <td>25-May</td>
-                            <td>Electricity Charges A/c</td>
-                            <td>12,000</td>
-                            <td>State Bank of India</td>
-                            <td>Being electricity bill paid online</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
                 <hr>
 
-                <h2>4. Checking Reports &amp; Verification</h2>
-                <p><strong>To View Transactions Created via Voucher Class:</strong></p>
-                <p><strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Account Books</strong> &rarr; <strong>Sales Register / Payment Register</strong>.</p>
-                <p>Drill down into any month to see how the Voucher Class auto-calculated taxes and maintained ledger consistency.</p>
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Gateway &rarr; Vouchers &rarr; F8 &rarr; check that the <em>Select Class</em> prompt offers your newly created class.</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Mixing local CGST/SGST and interstate IGST inside the same Voucher Class — always make two separate classes!</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> Gateway &rarr; Vouchers &rarr; F8 dabao aur check karo ki <em>Select Class</em> menu mein aapki class aa rahi hai.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> Ek hi class mein CGST/SGST aur IGST mix mat karo — hamesha dono ki alag-alag classes banao.</div>
+                </div>
             </section>
 
             <nav id="breadcrumbs"></nav>

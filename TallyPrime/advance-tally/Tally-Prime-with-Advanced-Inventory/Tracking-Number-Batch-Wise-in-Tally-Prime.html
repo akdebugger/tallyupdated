@@ -2,266 +2,123 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tracking Number &amp; Batch-Wise Details</title>
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
     <div id="header"></div>
-
     <div class="parent-container">
         <aside id="sidebar"></aside>
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
-            <section class="notes-content">
-                <h2>Learning Objectives</h2>
-                <p>Day 2 complete karne ke baad student:</p>
-                <ul>
-                    <li>Tracking Number aur Batch-Wise Inventory ka core business concept samjhega.</li>
-                    <li>Tracking Number aur Batch Number ke beech ka fundamental difference identify karega.</li>
-                    <li>Purchase aur Sales vouchers mein Tracking Numbers link karega.</li>
-                    <li>Batch Numbers create karega aur Manufacturing/Expiry dates maintain karega.</li>
-                    <li>Same stock item ke multiple active batches manage karega (FIFO vs FEFO).</li>
-                    <li>Specific batches se single ya multiple lot sales execute karega.</li>
-                    <li>Batch-wise stock balances aur tracking movement reports verify karega.</li>
-                </ul>
 
-                <hr>
-
-                <h2>Core Concepts: Tracking Number vs Batch Number</h2>
-                <p>Advanced inventory management mein goods ki movement aur lot traceability ko maintain karne ke liye do powerful tracking tools use hote hain:</p>
-
-                <ul>
-                    <li><strong>Tracking Number:</strong> Ek unique reference jo inventory movement (inward/outward shipments) ko specific orders, delivery notes, ya receipt notes ke saath link karta hai.</li>
-                    <li><strong>Batch Number:</strong> Stock ke particular lot ya manufacturing group ko identify karta hai jisme expiry dates, manufacturing dates, aur quality parameters tied hote hain (essential for Pharma, FMCG, Chemicals).</li>
-                </ul>
-
-                <h3>Comparison Matrix</h3>
-            </section>
-             
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Particular</th>
-                            <th>Tracking Number</th>
-                            <th>Batch Number</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Main Focus</td>
-                            <td>Transaction &amp; shipment movement tracking</td>
-                            <td>Lot-wise stock &amp; shelf-life quality control</td>
-                        </tr>
-                        <tr>
-                            <td>Quantity Tracking</td>
-                            <td>Links movement quantity to billing</td>
-                            <td>Tracks physical stock divided across lots</td>
-                        </tr>
-                        <tr>
-                            <td>Expiry Date Support</td>
-                            <td>Not primary purpose</td>
-                            <td>Crucial (Mfg Date &amp; Expiry Date)</td>
-                        </tr>
-                        <tr>
-                            <td>Issuance Logic</td>
-                            <td>Reference linkage</td>
-                            <td>FIFO or FEFO (First Expiry, First Out)</td>
-                        </tr>
-                        <tr>
-                            <td>Primary Industry Use</td>
-                            <td>General trading, logistics, distribution</td>
-                            <td>Pharmaceuticals, Food &amp; Beverage, FMCG</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/tally-masters-flow.jpg" width="1200" height="675" loading="eager" alt="TallyPrime masters setup connecting ledger folders, laptop dashboard, and inventory stock">
+                <figcaption>
+                    <span data-lang="en">Track expiry dates, manufacturing dates, and batch/lot numbers — essential for pharma, FMCG, and electronics.</span>
+                    <span data-lang="hi">Expiry dates, manufacturing dates aur batch/lot numbers track karo — pharma, FMCG aur electronics ke liye zaroori.</span>
+                </figcaption>
+            </figure>
 
             <section class="notes-content">
-                <blockquote>
-                    <strong>Golden Inventory Rule:</strong><br>
-                    <strong>Tracking Number</strong> batata hai ki maal kahan se aaya aur kahan gaya (Movement Reference).<br>
-                    <strong>Batch Number</strong> batata hai ki stock ka kaunsa manufacturing lot hai aur uski expiry kab hai (Quality &amp; Lot Control).
-                </blockquote>
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p><strong>Batch-Wise Details</strong> track products by lot/batch number along with Manufacturing &amp; Expiry dates. <strong>Tracking Numbers</strong> connect Receipt/Delivery Notes with final Purchase/Sales Invoices.</p>
+                    <p><strong>Real-Life Use Case:</strong> A medical store tracking Paracetamol Batch <code>B-101</code> (Exp: Mar 2027) separately from Batch <code>B-205</code> (Exp: Dec 2027).</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>Batch-Wise Details</strong> products ko lot/batch number, Manufacturing aur Expiry date ke saath track karta hai. <strong>Tracking Numbers</strong> challan (Receipt/Delivery Note) ko final Invoice se jodte hain.</p>
+                    <p><strong>Real-Life Use Case:</strong> Ek medical store Paracetamol Batch <code>B-101</code> (Exp: Mar 2027) ko Batch <code>B-205</code> (Exp: Dec 2027) se alag track karta hai.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Batch-Wise Stock Lifecycle">
+<title>Batch-Wise Stock Lifecycle</title>
+<defs><marker id="mtrackingnumber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. F11 Enable</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Batches &amp; Expiry</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mtrackingnumber)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Item Setup</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Maintain in Batches</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mtrackingnumber)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Purchase (F9)</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Batch + Mfg/Exp Date</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mtrackingnumber)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Sales (F8)</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Pick Oldest First</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Batch tracking follows FEFO (First Expired, First Out) to minimize expired stock losses.</span><span data-lang="hi">Batch tracking se FEFO (jo pehle expire ho, pehle biko) follow hota hai aur nuksan bachta hai.</span></p>
+</div>
 
                 <hr>
 
-                <h2>Company Configuration &amp; Feature Activation</h2>
-
-                <h3>Company Profile</h3>
-                <ul>
-                    <li><strong>Company:</strong> ABC Pharma &amp; Traders | <strong>State:</strong> Maharashtra | <strong>FY:</strong> 2026&ndash;27</li>
-                </ul>
-
-                <h3>Enabling Inventory, Batch &amp; Tracking Features in TallyPrime:</h3>
-                <ol>
-                    <li>Press <strong>F11 (Features)</strong> on the Gateway of Tally.</li>
-                    <li>Set <strong>Maintain Inventory</strong> to <strong>Yes</strong>.</li>
-                    <li>Set <strong>Integrate Accounts with Inventory</strong> to <strong>Yes</strong>.</li>
-                    <li>Set <strong>Enable Batches</strong> to <strong>Yes</strong>.</li>
-                    <li>Set <strong>Maintain Expiry Dates for Batches</strong> to <strong>Yes</strong>.</li>
-                    <li>Set <strong>Enable Delivery Notes and Receipt Notes (Tracking Numbers)</strong> to <strong>Yes</strong>.</li>
-                    <li>Press <strong>Ctrl + A</strong> to save settings.</li>
-                </ol>
-
-                <hr>
-
-                <h2>Masters Configuration</h2>
-
-                <h3>1. Unit of Measurement</h3>
-                <ul>
-                    <li><strong>Symbol:</strong> <code>Nos</code> | <strong>Formal Name:</strong> <code>Numbers</code> | <strong>Decimal Places:</strong> <code>0</code></li>
-                </ul>
-
-                <h3>2. Stock Item Setup (Batch &amp; Expiry Enabled)</h3>
-                <ul>
-                    <li><strong>Stock Item Name:</strong> Vitamin Tablets | <strong>Unit:</strong> <code>Nos</code></li>
-                    <li><strong>Maintain in Batches?</strong> <code>Yes</code></li>
-                    <li><strong>Track Date of Manufacture?</strong> <code>Yes</code></li>
-                    <li><strong>Use Expiry Dates?</strong> <code>Yes</code></li>
-                </ul>
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Press <span class='badge badge-key'>F11</span> &rarr; Enable <strong>Batches</strong> = <strong>Yes</strong> and <strong>Maintain Expiry Date for Batches</strong> = <strong>Yes</strong>.</li>
+<li>On Stock Item creation/alteration, enable <strong>Maintain in Batches</strong>, <strong>Track Date of Mfg</strong>, and <strong>Use Expiry Dates</strong>.</li>
+<li>In Purchase (<code>F9</code>), enter Batch No., Mfg Date, and Expiry Date.</li>
+<li>In Sales (<code>F8</code>), select the expiring batch first from the dropdown list!</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li><span class='badge badge-key'>F11</span> dabao &rarr; <strong>Enable Batches</strong> aur <strong>Maintain Expiry Date</strong> = <strong>Yes</strong> karo.</li>
+<li>Stock Item mein <strong>Maintain in Batches</strong>, <strong>Track Date of Mfg</strong> aur <strong>Use Expiry Dates</strong> Yes karo.</li>
+<li>Purchase (<code>F9</code>) mein Batch No., Mfg Date aur Expiry Date enter karo.</li>
+<li>Sales (<code>F8</code>) mein pehle expire hone wala batch select karke becho!</li>
+                    </ol>
+                </div>
 
                 <hr>
 
-                <h2>Practical Walkthroughs: Purchase, Batch Setup &amp; Sales</h2>
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Batch-Wise Example (Pharma / FMCG)</caption>
+                        <thead><tr><th scope="col">Batch No.</th><th scope="col">Mfg Date</th><th scope="col">Expiry Date</th><th scope="col">Available Qty</th></tr></thead>
+                        <tbody>
+                            <tr><td>B-101</td><td>01-Apr-2026</td><td>31-Mar-2027</td><td>50 Strips (Sell First!)</td></tr>
+<tr><td>B-205</td><td>01-Oct-2026</td><td>30-Sep-2027</td><td>120 Strips</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                <h3>Part A: Batch Purchase (Receipt Note / Purchase Invoice)</h3>
-                <ul>
-                    <li><strong>Batch B-001 (05-May-2026):</strong> Purchased 500 Nos Vitamin Tablets @ ₹10 from <em>Medi Distributors</em> &rarr; Mfg Date: 01-Apr-2026 | Expiry Date: 31-Mar-2027.</li>
-                    <li><strong>Batch B-002 (10-May-2026):</strong> Purchased 300 Nos Vitamin Tablets @ ₹11 from <em>Medi Distributors</em> &rarr; Mfg Date: 01-May-2026 | Expiry Date: 30-Apr-2027.</li>
-                    <li><strong>Total Stock Position:</strong> 800 Nos (Batch B-001: 500 | Batch B-002: 300).</li>
-                </ul>
-
-                <h3>Part B: Batch Sales &amp; Multiple Batch Selection</h3>
-                <ul>
-                    <li><strong>Single Batch Sale (15-May-2026):</strong> Sold 200 Nos to <em>City Medical Store</em> from <strong>Batch B-001</strong> &rarr; Remaining Balance: B-001 (300 Nos) | B-002 (300 Nos).</li>
-                    <li><strong>Multi-Batch Sale (Wellness Pharmacy):</strong> Requirement = 400 Nos. Because single batch has only 300, system automatically allocates: <strong>300 from Batch B-001 + 100 from Batch B-002</strong> &rarr; Final Balances: B-001 (0) | B-002 (200 Nos).</li>
-                </ul>
-
-                <h3>Part C: Expiry Management &amp; FEFO Concept</h3>
-                <blockquote>
-                    <strong>FEFO (First Expiry, First Out):</strong><br>
-                    Pharma aur consumable industries mein jis batch ki expiry date sabse pehle aati hai, us stock ko pehle issue/sell kiya jata hai taaki expiration loss se bacha ja sake.
-                </blockquote>
-
-                <hr>
-
-                <h2>Complete Practice Sets</h2>
-
-                <h3>Practice Set (Face Wash Batch &amp; Expiry Lab):</h3>
-                <ul>
-                    <li><strong>Stock Item:</strong> Face Wash (Unit: <em>Nos</em>, Maintain in Batches: Yes, Expiry Tracking: Yes).</li>
-                    <li><strong>Purchase 1 (01-Jun-2026):</strong> 500 Nos @ ₹100 &rarr; Batch: <code>FW-001</code> | Expiry: 31-May-2027.</li>
-                    <li><strong>Purchase 2 (10-Jun-2026):</strong> 300 Nos @ ₹105 &rarr; Batch: <code>FW-002</code> | Expiry: 30-Jun-2027.</li>
-                    <li><strong>Purchase 3 (20-Jun-2026):</strong> 400 Nos @ ₹110 &rarr; Batch: <code>FW-003</code> | Expiry: 31-Aug-2027.</li>
-                </ul>
-
-                <h3>Sales &amp; Return Execution Schedule:</h3>
-            </section>
-             
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Customer / Action</th>
-                            <th>Batch Assigned</th>
-                            <th>Quantity (Nos)</th>
-                            <th>Resulting Batch Balance</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>12-Jun</td>
-                            <td>Sale to Glow Retail</td>
-                            <td>FW-001</td>
-                            <td>200</td>
-                            <td>FW-001: 300 | FW-002: 300 | FW-003: 400</td>
-                        </tr>
-                        <tr>
-                            <td>15-Jun</td>
-                            <td>Sale to Beauty Mart</td>
-                            <td>FW-001</td>
-                            <td>150</td>
-                            <td>FW-001: 150 | FW-002: 300 | FW-003: 400</td>
-                        </tr>
-                        <tr>
-                            <td>18-Jun</td>
-                            <td>Sale to Care Store</td>
-                            <td>FW-002</td>
-                            <td>100</td>
-                            <td>FW-001: 150 | FW-002: 200 | FW-003: 400</td>
-                        </tr>
-                        <tr>
-                            <td>22-Jun</td>
-                            <td>Sales Return (Glow Retail)</td>
-                            <td>FW-001 (Original)</td>
-                            <td>+50 (Return)</td>
-                            <td>FW-001: 200 | FW-002: 200 | FW-003: 400</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <hr>
-
-                <h2>Verification Reports, Common Mistakes &amp; FAQs</h2>
-
-                <h3>Verification Reports in TallyPrime:</h3>
-                <ul>
-                    <li><strong>Stock Summary &amp; Batch Summary (Alt + G &rarr; Batch Summary):</strong> View lot-wise available quantities, manufacturing dates, and exact expiration timelines.</li>
-                    <li><strong>Stock Expiry Report:</strong> Track items nearing expiry or already expired to prevent obsolete stock dispatch.</li>
-                    <li><strong>Pending Bills / Tracking Reports:</strong> Reconcile movement references against financial invoices.</li>
-                </ul>
-
-                <h3>Common Mistakes:</h3>
-                <ul>
-                    <li>Creating separate stock items for each batch (e.g., <em>Face Wash B-001</em>, <em>Face Wash B-002</em>) instead of maintaining a single item with active batch allocations.</li>
-                    <li>Failing to link Sales Returns back to their correct original batch, breaking lot traceability.</li>
-                    <li>Ignoring expiry dates during sales fulfillment in perishable inventory categories.</li>
-                    <li>Confusing Tracking Numbers (movement references) with Batch Numbers (lot identities).</li>
-                </ul>
-
-                <h3>Frequently Asked Questions:</h3>
-                <ul>
-                    <li><strong>Q: Batch Number aur Tracking Number mein main difference kya hai?</strong><br>A: Tracking Number shipment/movement reference ko link karta hai, jabki Batch Number physical stock ke manufacturing lot aur expiry ko identify karta hai.</li>
-                    <li><strong>Q: Kya ek hi stock item ke multiple active batches ho sakte hain?</strong><br>A: Haan, business multiple shipments mein alag-alag batches receive kar sakta hai aur saare active batches parallelly maintain hote hain.</li>
-                    <li><strong>Q: FEFO kya hota hai?</strong><br>A: <strong>First Expiry, First Out</strong> &mdash; jis batch ki expiry date sabse pehle ho, use pehle sale/issue karna.</li>
-                </ul>
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Tracking Number Tip</strong><br>
+                        Always reuse the <em>same Tracking Number</em> when converting a Receipt Note (<code>Alt+F9</code>) into a Purchase Invoice (<code>F9</code>) so goods aren't double-counted in stock!
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Tracking Number Tip</strong><br>
+                        Receipt Note (<code>Alt+F9</code>) ko Purchase Invoice (<code>F9</code>) banate waqt <em>same Tracking Number</em> choose karo warna stock double ho jayega!
+                    </div>
+                </div>
 
                 <hr>
 
-                <h2>Quick Revision &amp; Completion Checklist</h2>
-
-                <blockquote>
-                    <strong>Batch &amp; Tracking Golden Workflow:</strong><br>
-                    <code>Purchase Voucher &rarr; Assign Tracking Number &rarr; Create Batch Number &amp; Expiry Date &rarr; Sales Voucher &rarr; Allocate Specific Batch &rarr; Verify Batch Summary &amp; Expiry Reports</code>
-                </blockquote>
-
-                <h3>Completion Checklist:</h3>
-                <ul>
-                    <li>Batch features, Expiry tracking, and Tracking Numbers enabled in F11</li>
-                    <li>Stock Item created with batch maintenance enabled</li>
-                    <li>Multiple purchases recorded with distinct batches and expiry dates</li>
-                    <li>Single and multi-batch sales executed successfully</li>
-                    <li>Sales returns mapped back to original purchase batches</li>
-                    <li>Batch Summary and Stock Expiry reports verified</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Gateway &rarr; Display More Reports &rarr; Inventory Books &rarr; Batch.</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Picking <em>Not Applicable</em> instead of an existing Tracking Number creates duplicate stock entries.</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> Gateway &rarr; Display More Reports &rarr; Inventory Books &rarr; Batch.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> Existing Tracking Number ki jagah <em>Not Applicable</em> lene se stock double count ho jata hai.</div>
+                </div>
             </section>
 
-            <div id="prev-next"></div>
             <nav id="breadcrumbs"></nav>
             <div id="topicProgress"></div>
             <div id="moduleProgress"></div>

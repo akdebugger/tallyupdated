@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sales Register</title>
+    <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="header"></div>
+    <div class="parent-container">
+        <aside id="sidebar"></aside>
+        <main>
+            <h1 id="topicTitle"></h1>
+            <div id="prev-next"></div>
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/voucher-transactions-flow.jpg" width="1200" height="675" loading="eager" alt="Business transaction flow from order clipboard to invoice box, return parcel, and payment">
+                <figcaption>
+                    <span data-lang="en">Monitor month-wise revenue growth, inspect customer invoices, and reconcile GSTR-1 sales totals effortlessly.</span>
+                    <span data-lang="hi">Month-wise revenue growth dekho, customer bills check karo aur GSTR-1 sales total match karo.</span>
+                </figcaption>
+            </figure>
+
+            <section class="notes-content">
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p>The <strong>Sales Register</strong> tracks all Sales Invoices (<code>F8</code>) month-by-month with graphical comparisons and drill-down access to every bill, helping you monitor revenue targets and verify GST filing accuracy.</p>
+                    <p><strong>Real-Life Use Case:</strong> Checking which month generated the highest sales and verifying B2B tax totals before filing GSTR-1.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>Sales Register</strong> saare Sales Invoices (<code>F8</code>) ko month-by-month aur graph ke saath dikhata hai — revenue targets aur GSTR-1 verification dono easy hote hain.</p>
+                    <p><strong>Real-Life Use Case:</strong> Dekhna ki kis mahine sabse zyada sale hui aur GSTR-1 se pehle B2B tax match karna.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Sales Register Analysis">
+<title>Sales Register Analysis</title>
+<defs><marker id="msalesregisterh" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. Open Register</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Account Books -&gt; Sales</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#msalesregisterh)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Monthly Chart</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Spot Peak Months</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#msalesregisterh)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. F8 Columnar</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Show GST &amp; GSTIN</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#msalesregisterh)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Match GSTR-1</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Zero Diff Verified</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Sales Register — quick visual workflow in TallyPrime.</span><span data-lang="hi">Sales Register — TallyPrime ka aasan visual workflow.</span></p>
+</div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Gateway &rarr; <strong>Display More Reports &rarr; Account Books &rarr; Sales Register</strong>.</li>
+<li>Press <code>Enter</code> on any month to inspect bills.</li>
+<li>Press <span class='badge badge-key'>F8</span> (Columnar) to view HSN/Tax breakup; <span class='badge badge-key'>Ctrl + E</span> to export Excel.</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li>Gateway &rarr; <strong>Display More Reports &rarr; Account Books &rarr; Sales Register</strong>.</li>
+<li>Kisi bhi month par <code>Enter</code> dabake bills dekho.</li>
+<li><span class='badge badge-key'>F8</span> se Columnar tax view aur <span class='badge badge-key'>Ctrl + E</span> se Excel export karo.</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Sales vs GSTR-1 Quick Check</caption>
+                        <thead><tr><th scope="col">Check Item</th><th scope="col">Where to Compare</th></tr></thead>
+                        <tbody>
+                            <tr><td>Total Sales Value</td><td>Sales Register vs P&amp;L Sales A/c</td></tr>
+<tr><td>GST Tax Collected</td><td>Columnar Sales Register vs GSTR-1 Summary</td></tr>
+<tr><td>Returns Adjusted</td><td>Subtract <em>Credit Note Register</em></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Practical Example</strong><br>
+                        Basic Tally Practice Set Sales (Apr–Oct) = <strong>₹8,48,900</strong> (less ₹3,14,200 Credit Notes = ₹5,34,700 net!).
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Practical Example</strong><br>
+                        Basic Tally practice set ki total Sales = <strong>₹8,48,900</strong> (minus ₹3,14,200 Credit Notes = ₹5,34,700 net!).
+                    </div>
+                </div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Compare net sales with Receipts + closing Receivables.</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Forgetting Credit Notes makes Sales Register appear higher than actual net revenue.</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> Net Sales ko Receipts + pending Receivables se verify karo.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> Credit Notes ghataye bina Sales Register gross total dikhata hai, net revenue nahi.</div>
+                </div>
+            </section>
+
+            <nav id="breadcrumbs"></nav>
+            <div id="topicProgress"></div>
+            <div id="moduleProgress"></div>
+        </main>
+    </div>
+    <div id="footer"></div>
+    <script src="/TallyPrime/scripts/acourse-data.js"></script>
+    <script src="/TallyPrime/scripts/ashared.js"></script>
+</body>
+</html>

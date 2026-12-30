@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Purchase Register</title>
+    <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="header"></div>
+    <div class="parent-container">
+        <aside id="sidebar"></aside>
+        <main>
+            <h1 id="topicTitle"></h1>
+            <div id="prev-next"></div>
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/voucher-transactions-flow.jpg" width="1200" height="675" loading="eager" alt="Business transaction flow from order clipboard to invoice box, return parcel, and payment">
+                <figcaption>
+                    <span data-lang="en">Review month-wise total purchases, inspect vendor bills, and verify GST input totals quickly.</span>
+                    <span data-lang="hi">Month-wise total purchases check karo, vendor bills inspect karo aur GST input totals verify karo.</span>
+                </figcaption>
+            </figure>
+
+            <section class="notes-content">
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p>The <strong>Purchase Register</strong> displays a monthly summary of all Purchase Invoices (<code>F9</code>) recorded during the financial year, letting you spot peak buying seasons, compare vendor totals, and export data for GST reconciliation.</p>
+                    <p><strong>Real-Life Use Case:</strong> Reconciling May's total purchases (₹1,65,200 + ₹42,500) directly against GSTR-2B.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>Purchase Register</strong> poore saal ki purchases month-wise dikhata hai — isse aap seasonal buying, vendor totals aur GST 2B reconciliation aasani se kar sakte ho.</p>
+                    <p><strong>Real-Life Use Case:</strong> May mahine ke total purchase bills ko GSTR-2B se directly match karna.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Purchase Register Drill-Down">
+<title>Purchase Register Drill-Down</title>
+<defs><marker id="mpurchaseregist" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. Open Register</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Account Books -&gt; Purch</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mpurchaseregist)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Monthly View</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">12-Month Bar Totals</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mpurchaseregist)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Drill Down</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Enter on Any Month</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mpurchaseregist)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Export Excel</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Ctrl+E Audit Sheet</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Purchase Register — quick visual workflow in TallyPrime.</span><span data-lang="hi">Purchase Register — TallyPrime ka aasan visual workflow.</span></p>
+</div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Gateway &rarr; <strong>Display More Reports &rarr; Account Books &rarr; Purchase Register</strong> (or <span class='badge badge-key'>Alt+G</span>).</li>
+<li>Press <code>Enter</code> on any month to list all Purchase Invoices.</li>
+<li>Press <span class='badge badge-key'>F8</span> (Columnar) to add GSTIN, Taxable Value, CGST, SGST, and IGST columns!</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li><strong>Display More Reports &rarr; Account Books &rarr; Purchase Register</strong> (<span class='badge badge-key'>Alt+G</span>).</li>
+<li>Kisi bhi month par <code>Enter</code> dabake saare bills dekho.</li>
+<li><span class='badge badge-key'>F8</span> (Columnar) se GSTIN, CGST, SGST, IGST columns add karo!</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Useful Register Keys</caption>
+                        <thead><tr><th scope="col">Key</th><th scope="col">Feature</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class='badge badge-key'>F8</span></td><td>Columnar View (shows Tax &amp; GSTIN columns!)</td></tr>
+<tr><td><span class='badge badge-key'>F6</span></td><td>Extract (Item/Ledger summary)</td></tr>
+<tr><td><span class='badge badge-key'>Ctrl + E</span></td><td>Export to Excel for CA / audit</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Practical Example</strong><br>
+                        Total Basic Tally Practice Purchases across Apr–Oct = <strong>₹7,04,900</strong>!
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Practical Example</strong><br>
+                        Hamare Basic Tally practice set ki total Purchases (Apr–Oct) = <strong>₹7,04,900</strong>!
+                    </div>
+                </div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Confirm <strong>Columnar Purchase Register</strong> tax total matches GSTR-3B Table 4.</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Note that Debit Notes live in <em>Debit Note Register</em>, not directly inside Purchase Register.</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> <strong>Columnar Purchase Register</strong> ka tax total GSTR-3B se match karo.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> Debit Notes alag <em>Debit Note Register</em> mein dikhte hain — Purchase minus karke net dekho.</div>
+                </div>
+            </section>
+
+            <nav id="breadcrumbs"></nav>
+            <div id="topicProgress"></div>
+            <div id="moduleProgress"></div>
+        </main>
+    </div>
+    <div id="footer"></div>
+    <script src="/TallyPrime/scripts/acourse-data.js"></script>
+    <script src="/TallyPrime/scripts/ashared.js"></script>
+</body>
+</html>

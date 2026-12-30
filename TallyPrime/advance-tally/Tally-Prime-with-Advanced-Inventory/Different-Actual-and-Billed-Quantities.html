@@ -2,230 +2,120 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Different Actual &amp; Billed Quantities</title>
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
     <div id="header"></div>
-
     <div class="parent-container">
         <aside id="sidebar"></aside>
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
-            <section class="notes-content">
-                <h2>Learning Objectives</h2>
-                <p>Day 8 complete karne ke baad student:</p>
-                <ul>
-                    <li>Actual Quantity aur Billed Quantity ke beech ka fundamental difference samjhega.</li>
-                    <li>Same transaction mein physical movement (Actual Qty) aur commercial charging (Billed Qty) ko separately enter karega.</li>
-                    <li>Free/Bonus quantities (e.g., Buy 10 Get 1 Free) ka inventory aur effective cost par impact samjhega.</li>
-                    <li>Purchase aur Sales mein <code>Actual &gt; Billed</code> (Excess/Free) aur <code>Actual &lt; Billed</code> (Short Receipt/Short Dispatch) scenarios record karega.</li>
-                    <li>Inventory physical stock movement aur invoice value calculation ke relation ko master karega.</li>
-                    <li>Purchase/Sales registers aur Stock Summary se actual vs billed quantities verify karega.</li>
-                </ul>
 
-                <hr>
-
-                <h2>Core Concepts: Actual Quantity vs Billed Quantity</h2>
-                <p>Advanced inventory management mein yeh ensure karna zaroori hota hai ki warehouse mein physically kitna maal aaya/gaya (Actual) aur invoice par kitne units ka bill bana (Billed):</p>
-
-                <ul>
-                    <li><strong>Actual Quantity:</strong> Warehouse mein physically receive ya dispatch hone wali exact units (Inventory ledger impact).</li>
-                    <li><strong>Billed Quantity:</strong> Invoice par customer ya vendor dwara charge kiye jaane wali units (Financial/Billing ledger impact).</li>
-                </ul>
-
-                <h3>Comparison &amp; Scenarios Matrix</h3>
-            </section>
-             
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Scenario Type</th>
-                            <th>Billed Quantity</th>
-                            <th>Actual Quantity</th>
-                            <th>Difference Meaning / Business Context</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Normal Transaction</td>
-                            <td>100 Nos</td>
-                            <td>100 Nos</td>
-                            <td>No difference; standard purchase or sale.</td>
-                        </tr>
-                        <tr>
-                            <td>Free / Bonus Qty (Actual &gt; Billed)</td>
-                            <td>100 Nos</td>
-                            <td>110 Nos</td>
-                            <td>10 units received free as promotional bonus. Effective unit cost decreases.</td>
-                        </tr>
-                        <tr>
-                            <td>Short Receipt / Short Dispatch (Actual &lt; Billed)</td>
-                            <td>100 Nos</td>
-                            <td>95 Nos</td>
-                            <td>5 units short in transit or skipped during loading. Claims/adjustments required.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/voucher-transactions-flow.jpg" width="1200" height="675" loading="eager" alt="Business transaction flow from order clipboard to invoice box, return parcel, and payment">
+                <figcaption>
+                    <span data-lang="en">Record 'Buy 10, Get 2 Free' offers accurately so stock drops by 12 while customer is billed only for 10.</span>
+                    <span data-lang="hi">'Buy 10, Get 2 Free' jaise offers sahi se record karo — stock 12 kam hoga par bill sirf 10 ka banega.</span>
+                </figcaption>
+            </figure>
 
             <section class="notes-content">
-                <blockquote>
-                    <strong>Golden Inventory Rule:</strong><br>
-                    <strong>Actual Quantity</strong> hamesha physical stock inventory balance ko update karti hai.<br>
-                    <strong>Billed Quantity</strong> hamesha financial invoice value aur party ledger amount ko compute karti hai.
-                </blockquote>
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p>When schemes like <strong>Buy 10 Get 2 Free</strong> apply, the <strong>Actual Qty</strong> leaving/entering stock differs from the <strong>Billed Qty</strong> charged on the invoice.</p>
+                    <p><strong>Real-Life Use Case:</strong> FMCG distributors giving 1 free box on every 10 boxes purchased.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p>Jab <strong>Buy 10 Get 2 Free</strong> jaisi scheme lagti hai, tab godown se nikalne wali <strong>Actual Qty (12)</strong> aur bill hone wali <strong>Billed Qty (10)</strong> alag-alag hoti hain.</p>
+                    <p><strong>Real-Life Use Case:</strong> FMCG distributor jo har 10 box kharidne par 1 box free deta hai.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Free Qty Offer Handling">
+<title>Free Qty Offer Handling</title>
+<defs><marker id="mdifferentactua" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. F11 Enable</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Actual &amp; Billed Qty</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mdifferentactua)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Actual Col.</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">12 Nos (Stock Out)</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mdifferentactua)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Billed Col.</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">10 Nos (Charged)</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mdifferentactua)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Accurate Profit</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Stock = Exact!</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Both stock count and customer bill stay 100% accurate without extra dummy vouchers.</span><span data-lang="hi">Alag voucher banaye bina stock count aur customer bill dono bilkul sahi rehte hain.</span></p>
+</div>
 
                 <hr>
 
-                <h2>Practice Configuration &amp; Feature Activation</h2>
-                <p>TallyPrime mein separate actual aur billed quantities enter karne ke liye invoice configuration mein appropriate feature enabled hona chahiye (<em>Use separate actual and billed quantities in invoices</em>).</p>
-
-                <h3>Practice Company Profile</h3>
-                <ul>
-                    <li><strong>Company:</strong> ABC Traders | <strong>State:</strong> Maharashtra | <strong>FY:</strong> 2026&ndash;27 | <strong>Inventory:</strong> Enabled</li>
-                </ul>
-
-                <hr>
-
-                <h2>Practical Walkthroughs: Free Quantity &amp; Short Receipts</h2>
-
-                <h3>Part A: Purchase with Free Quantity (Actual &gt; Billed)</h3>
-                <ol>
-                    <li><strong>Scenario:</strong> Purchased 100 Printers @ ₹8,000 from <em>Tech Supplier</em> under a promotional scheme where supplier gives 10 Printers completely free. Total physical units received = 110.</li>
-                    <li><strong>TallyPrime Steps:</strong> Go to <strong>Vouchers</strong> &rarr; Select <strong>Purchase (F9)</strong> &rarr; Select Party: <code>Tech Supplier</code> &rarr; Item: <code>Printer</code>.</li>
-                    <li>Enter <strong>Billed Qty: 100</strong>, Rate: <strong>₹8,000</strong>, and enter <strong>Actual Qty: 110</strong>.</li>
-                    <li><strong>Financial Impact:</strong> Invoice basic value is calculated on 100 units (₹8,00,000), while physical stock ledger increases by 110 units, lowering the effective purchase cost per unit (₹8,00,000 &divide; 110 = ₹7,272.73).</li>
-                </ol>
-
-                <h3>Part B: Purchase with Short Receipt (Actual &lt; Billed)</h3>
-                <ol>
-                    <li><strong>Scenario:</strong> Supplier invoice states 200 Mouse @ ₹500 = ₹1,00,000, but physical verification reveals only 190 Mouse were delivered.</li>
-                    <li><strong>TallyPrime Steps:</strong> In Purchase Voucher, enter <strong>Billed Qty: 200</strong> and <strong>Actual Qty: 190</strong> at rate ₹500.</li>
-                    <li><strong>Result:</strong> Party ledger gets credited for the full billed invoice value (₹1,00,000), while physical stock increases by 190 units, leaving a 10-unit discrepancy to be resolved via debit note or vendor credit.</li>
-                </ol>
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Press <span class='badge badge-key'>F11</span> &rarr; set <strong>Use separate Actual and Billed Quantity columns in invoices</strong> = <strong>Yes</strong>.</li>
+<li>During Sales (<code>F8</code>) or Purchase (<code>F9</code>), enter <code>12</code> in <strong>Actual</strong> and <code>10</code> in <strong>Billed</strong>.</li>
+<li>TallyPrime reduces/adds 12 units in stock while billing for 10!</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li><span class='badge badge-key'>F11</span> dabao &rarr; <strong>Use separate Actual and Billed Quantity columns</strong> = <strong>Yes</strong> karo.</li>
+<li>Sales (<code>F8</code>) ya Purchase (<code>F9</code>) mein <strong>Actual</strong> = <code>12</code> aur <strong>Billed</strong> = <code>10</code> daalo.</li>
+<li>Stock 12 se update hoga aur invoice amount sirf 10 ka banega!</li>
+                    </ol>
+                </div>
 
                 <hr>
 
-                <h2>Complete Practice Sets</h2>
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Actual vs Billed Quantity Example</caption>
+                        <thead><tr><th scope="col">Item</th><th scope="col">Actual Qty</th><th scope="col">Billed Qty</th><th scope="col">Rate (₹)</th><th scope="col">Invoice Amt (₹)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Soap Carton (10+2 Free)</td><td>12</td><td>10</td><td>500</td><td><strong>5,000</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                <h3>Practice Set (Mixed Actual &amp; Billed Lab):</h3>
-            </section>
-             
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Transaction</th>
-                            <th>Item Name</th>
-                            <th>Billed Qty</th>
-                            <th>Actual Qty</th>
-                            <th>Rate (₹)</th>
-                            <th>Expected Stock Impact</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Purchase 1 (Bonus)</td>
-                            <td>Printer</td>
-                            <td>100</td>
-                            <td>110</td>
-                            <td>8,000</td>
-                            <td>Stock increases by 110 units</td>
-                        </tr>
-                        <tr>
-                            <td>Purchase 2 (Bonus)</td>
-                            <td>Keyboard</td>
-                            <td>50</td>
-                            <td>55</td>
-                            <td>1,000</td>
-                            <td>Stock increases by 55 units</td>
-                        </tr>
-                        <tr>
-                            <td>Purchase 3 (Short)</td>
-                            <td>Mouse</td>
-                            <td>200</td>
-                            <td>190</td>
-                            <td>500</td>
-                            <td>Stock increases by 190 units</td>
-                        </tr>
-                        <tr>
-                            <td>Sales 1 (Promotional)</td>
-                            <td>Printer</td>
-                            <td>20</td>
-                            <td>22</td>
-                            <td>10,000</td>
-                            <td>Stock decreases by 22 units</td>
-                        </tr>
-                        <tr>
-                            <td>Sales 2 (Short Dispatch)</td>
-                            <td>Mouse</td>
-                            <td>100</td>
-                            <td>95</td>
-                            <td>700</td>
-                            <td>Stock decreases by 95 units</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <hr>
-
-                <h2>Verification Reports, Common Mistakes &amp; FAQs</h2>
-
-                <h3>Verification Reports in TallyPrime:</h3>
-                <ul>
-                    <li><strong>Purchase Register &amp; Sales Register:</strong> Check column splits showing Billed Quantity vs Actual Quantity alongside invoice values.</li>
-                    <li><strong>Stock Summary:</strong> Confirm that inventory closing balances reflect physical Actual Quantities rather than billed line items.</li>
-                </ul>
-
-                <h3>Common Mistakes:</h3>
-                <ul>
-                    <li>Entering equal actual and billed quantities out of habit, ignoring promotional free items or short shipments.</li>
-                    <li>Calculating inventory valuation based solely on billed quantities, leading to distorted unit cost averages.</li>
-                    <li>Confusing a short receipt (Actual &lt; Billed) with a standard purchase return entry.</li>
-                </ul>
-
-                <h3>Frequently Asked Questions:</h3>
-                <ul>
-                    <li><strong>Q: Actual Quantity aur Billed Quantity mein mukhya antar kya hai?</strong><br>A: Actual Quantity warehouse mein aane ya jaane wale physical stock ko represent karti hai, jabki Billed Quantity invoice par charge kiye jaane wale units hoti hai.</li>
-                    <li><strong>Q: Free quantity milne par effective cost per unit par kya asar padta hai?</strong><br>A: Total invoice value ko jab zyaada actual units se divide kiya jaata hai, toh effective acquisition cost per unit kam ho jaati hai.</li>
-                    <li><strong>Q: Kya yeh feature sales transactions mein bhi use ho sakta hai?</strong><br>A: Haan, jab business apne customers ko bonus ya promotional free units dispatch karta hai, tab Sales voucher mein bhi yeh use hota hai.</li>
-                </ul>
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Free Qty Advantage</strong><br>
+                        Customer gets a transparent invoice showing 2 free units while your closing stock valuation stays exact.
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Free Qty Benefit</strong><br>
+                        Customer ke bill par free qty saaf dikhti hai aur aapka closing stock bilkul exact rehta hai.
+                    </div>
+                </div>
 
                 <hr>
 
-                <h2>Quick Revision &amp; Completion Checklist</h2>
-
-                <blockquote>
-                    <strong>Actual vs Billed Golden Workflow:</strong><br>
-                    <code>Record Voucher (Purchase/Sales) &rarr; Enter Billed Qty (For Financial Valuation) &rarr; Enter Actual Qty (For Physical Stock) &rarr; Verify Effective Unit Cost &rarr; Reconcile Stock Summary</code>
-                </blockquote>
-
-                <h3>Completion Checklist:</h3>
-                <ul>
-                    <li>Actual vs Billed quantity concept understood</li>
-                    <li>Purchase entries with free/bonus quantities (Actual &gt; Billed) recorded</li>
-                    <li>Purchase entries with short receipts (Actual &lt; Billed) recorded</li>
-                    <li>Sales dispatch entries with promotional free items practiced</li>
-                    <li>Purchase/Sales registers and Stock Summary reconciled</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Check Stock Summary for Qty movement (12) vs Sales Register for billed revenue (₹5,000).</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Forgetting to enable the F11 flag hides the split column completely.</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> Stock Summary mein 12 units aur Sales Register mein ₹5,000 billing check karo.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> F11 option ON na karne par Actual aur Billed ke alag columns nahi dikhenge.</div>
+                </div>
             </section>
 
-            <div id="prev-next"></div>
             <nav id="breadcrumbs"></nav>
             <div id="topicProgress"></div>
             <div id="moduleProgress"></div>

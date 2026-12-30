@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Banking Transaction Types</title>
+    <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="header"></div>
+    <div class="parent-container">
+        <aside id="sidebar"></aside>
+        <main>
+            <h1 id="topicTitle"></h1>
+            <div id="prev-next"></div>
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/voucher-transactions-flow.jpg" width="1200" height="675" loading="eager" alt="Business transaction flow from order clipboard to invoice box, return parcel, and payment">
+                <figcaption>
+                    <span data-lang="en">Classify every bank payment as Cheque, e-Fund Transfer (NEFT/RTGS/IMPS/UPI), Card, or Cash accurately.</span>
+                    <span data-lang="hi">Har bank payment ko sahi type mein record karo — Cheque, e-Fund Transfer (NEFT/RTGS/IMPS/UPI), Card ya Cash.</span>
+                </figcaption>
+            </figure>
+
+            <section class="notes-content">
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p>TallyPrime's <strong>Transaction Types</strong> (inside the Bank Allocations screen) capture instrument numbers, UTR references, bank dates, and favouring names so <strong>Bank Reconciliation (BRS)</strong> stays fast and accurate.</p>
+                    <p><strong>Real-Life Use Case:</strong> Recording a ₹75,000 supplier NEFT payment with UTR number <code>HDFCN2636491</code> for instant reconciliation.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>Transaction Types</strong> har bank entry mein cheque number, UTR reference aur date store karta hai taaki <strong>Bank Reconciliation (BRS)</strong> jaldi aur accurately match ho sake.</p>
+                    <p><strong>Real-Life Use Case:</strong> ₹75,000 ke NEFT supplier payment ko UTR number <code>HDFCN2636491</code> ke saath record karna.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Bank Allocation Modes">
+<title>Bank Allocation Modes</title>
+<defs><marker id="mbankingtransac" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">Cheque / DD</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Physical Instrument</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mbankingtransac)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">e-Fund Transfer</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">NEFT / RTGS / IMPS</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mbankingtransac)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">UPI / Card</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Instant Digital Pay</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mbankingtransac)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">Bank Reco</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Match UTR / Date</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Banking Transaction Types — quick visual workflow in TallyPrime.</span><span data-lang="hi">Banking Transaction Types — TallyPrime ka aasan visual workflow.</span></p>
+</div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Open Payment (<code>F5</code>) or Receipt (<code>F6</code>) with a Bank ledger.</li>
+<li>After entering Amount, the <strong>Bank Allocations</strong> screen opens.</li>
+<li>Select <strong>Transaction Type</strong> (<em>Cheque / e-Fund Transfer / Others</em>).</li>
+<li>Enter UTR / Cheque No., Instrument Date, and save (<code>Ctrl+A</code>).</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li>Bank ledger ke saath Payment (<code>F5</code>) ya Receipt (<code>F6</code>) open karo.</li>
+<li>Amount daalte hi <strong>Bank Allocations</strong> screen khulegi.</li>
+<li><strong>Transaction Type</strong> (<em>Cheque / e-Fund Transfer / Others</em>) chuno.</li>
+<li>UTR / Cheque No. aur Date daal kar save karo.</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Common Indian Banking Modes</caption>
+                        <thead><tr><th scope="col">Mode</th><th scope="col">Typical Limit / Speed</th><th scope="col">Tally Type</th></tr></thead>
+                        <tbody>
+                            <tr><td>NEFT</td><td>No minimum; half-hourly settlement</td><td>e-Fund Transfer</td></tr>
+<tr><td>RTGS</td><td>Min ₹2,00,000; real-time</td><td>e-Fund Transfer</td></tr>
+<tr><td>IMPS / UPI</td><td>24×7 instant up to ₹5L / ₹1L</td><td>e-Fund Transfer / Others</td></tr>
+<tr><td>Cheque / DD</td><td>Physical clearing (1–2 days)</td><td>Cheque / DD</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Practical Example</strong><br>
+                        Recording UTR numbers makes matching your monthly bank PDF in <strong>Banking &rarr; Bank Reconciliation</strong> effortless!
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Practical Example</strong><br>
+                        UTR number save karne se monthly bank statement match karna bahut aasan ho jata hai!
+                    </div>
+                </div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Gateway &rarr; <strong>Banking &rarr; Bank Reconciliation</strong>.</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Leaving Transaction Type as default <em>Cheque</em> for UPI/NEFT entries clutters the Cheque Register.</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> Gateway &rarr; <strong>Banking &rarr; Bank Reconciliation</strong>.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> UPI/NEFT payment par default <em>Cheque</em> rakhne se Cheque Register galat bharta hai.</div>
+                </div>
+            </section>
+
+            <nav id="breadcrumbs"></nav>
+            <div id="topicProgress"></div>
+            <div id="moduleProgress"></div>
+        </main>
+    </div>
+    <div id="footer"></div>
+    <script src="/TallyPrime/scripts/acourse-data.js"></script>
+    <script src="/TallyPrime/scripts/ashared.js"></script>
+</body>
+</html>

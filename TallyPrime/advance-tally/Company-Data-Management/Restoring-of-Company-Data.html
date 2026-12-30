@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Restoring of Company Data</title>
+    <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="header"></div>
+    <div class="parent-container">
+        <aside id="sidebar"></aside>
+        <main>
+            <h1 id="topicTitle"></h1>
+            <div id="prev-next"></div>
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/tally-masters-flow.jpg" width="1200" height="675" loading="eager" alt="TallyPrime masters setup connecting ledger folders, laptop dashboard, and inventory stock">
+                <figcaption>
+                    <span data-lang="en">Safely bring back a company from your TBK900 backup file without accidentally overwriting newer live entries.</span>
+                    <span data-lang="hi">TBK900 backup file se company data safely restore karo bina naye live data ko overwrite kiye.</span>
+                </figcaption>
+            </figure>
+
+            <section class="notes-content">
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p><strong>Restoring</strong> extracts a previously saved <code>TBK900</code> backup archive back into a readable TallyPrime company folder. Always restore into a <em>separate folder first</em> to inspect dates before replacing active data.</p>
+                    <p><strong>Real-Life Use Case:</strong> Recovering company books onto a brand-new laptop after the old PC stopped booting.</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>Restoring</strong> saved <code>TBK900</code> backup file ko wapas TallyPrime company mein nikalta hai. Hamesha pehle ek <em>alag test folder</em> mein restore karke check karo taaki live data overwrite na ho!</p>
+                    <p><strong>Real-Life Use Case:</strong> Purana laptop kharab hone par naye laptop mein backup se saara data wapas lana.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Safe Restore Workflow">
+<title>Safe Restore Workflow</title>
+<defs><marker id="mrestoringofcom" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. Alt+Y Data</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Select Restore</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mrestoringofcom)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Source Path</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Folder with TBK900</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mrestoringofcom)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Temp Dest.</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Separate Test Folder</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mrestoringofcom)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Verify &amp; Replace</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Open &amp; Check Dates</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Restoring of Company Data — quick visual workflow in TallyPrime.</span><span data-lang="hi">Restoring of Company Data — TallyPrime ka aasan visual workflow.</span></p>
+</div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Press <span class='badge badge-key'>Alt + Y</span> (Data) &rarr; <strong>Restore</strong>.</li>
+<li>Set <strong>Restore Destination Path</strong> (prefer a clean folder like <code>D:\TallyRestoreTest</code>).</li>
+<li>Select <strong>Source Path</strong> containing the <code>TBK900</code> file.</li>
+<li>Pick the Company &rarr; <strong>End of List</strong> &rarr; Accept <strong>Yes</strong>!</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li><span class='badge badge-key'>Alt + Y</span> (Data) &rarr; <strong>Restore</strong> dabao.</li>
+<li><strong>Destination Path</strong> ek saaf folder rakho (jaise <code>D:\TallyRestoreTest</code>).</li>
+<li><strong>Source Path</strong> mein <code>TBK900</code> wali location choose karo.</li>
+<li>Company select karke <strong>Yes</strong> dabao aur open karke test karo!</li>
+                    </ol>
+                </div>
+
+                <hr>
+
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Restore Safety Checks</caption>
+                        <thead><tr><th scope="col">Check</th><th scope="col">Why</th></tr></thead>
+                        <tbody>
+                            <tr><td>Verify Last Voucher Date</td><td>Ensures you picked the newest backup</td></tr>
+<tr><td>Check Trial Balance</td><td>Confirms complete integrity</td></tr>
+<tr><td>Don't overwrite live folder first</td><td>Prevents losing today's entries</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Practical Example</strong><br>
+                        Press <code>Alt + K &rarr; Select &rarr; Specify Path</code> to inspect a restored test folder without touching your live company!
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Practical Example</strong><br>
+                        Live data ko chhede bina <code>Alt + K &rarr; Select &rarr; Specify Path</code> se restored folder check karo!
+                    </div>
+                </div>
+
+                <hr>
+
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Confirm voucher count &amp; closing balances match your last report.</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Restoring an old backup straight over your active data folder wipes newer invoices permanently!</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> Voucher count aur closing balance last report se match karo.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> Purana backup seedha live folder ke upar restore karne se naye bills delete ho jate hain!</div>
+                </div>
+            </section>
+
+            <nav id="breadcrumbs"></nav>
+            <div id="topicProgress"></div>
+            <div id="moduleProgress"></div>
+        </main>
+    </div>
+    <div id="footer"></div>
+    <script src="/TallyPrime/scripts/acourse-data.js"></script>
+    <script src="/TallyPrime/scripts/ashared.js"></script>
+</body>
+</html>

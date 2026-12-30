@@ -1,336 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topic</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cost Centre and Cost Categories</title>
     <link rel="stylesheet" href="/TallyPrime/styles/shared.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
     <div id="header"></div>
-
     <div class="parent-container">
         <aside id="sidebar"></aside>
         <main>
             <h1 id="topicTitle"></h1>
             <div id="prev-next"></div>
-            <!-- Topic Content Here -->
-            
+
+            <figure class="concept-figure">
+                <img src="/TallyPrime/images/tally-masters-flow.jpg" width="1200" height="675" loading="eager" alt="TallyPrime masters setup connecting ledger folders, laptop dashboard, and inventory stock">
+                <figcaption>
+                    <span data-lang="en">Cost Centres break expenses and incomes down by department, project, branch, or salesperson.</span>
+                    <span data-lang="hi">Cost Centres expenses aur incomes ko department, project, branch ya salesperson ke hisaab se track karte hain.</span>
+                </figcaption>
+            </figure>
+
             <section class="notes-content">
-                <h2>1. Core Concept</h2>
-                <ul>
-                    <li><strong>Cost Centre:</strong> An organizational unit, department, location, or project to which expenses or incomes are allocated to monitor department-wise profitability and spending.</li>
-                    <li><strong>Cost Category:</strong> Used to classify cost centres into logical groups when you need to track expenses across parallel dimensions (e.g., tracking expenses by Department and by Project simultaneously).</li>
-                    <li><strong>Cost Centre Classes (Pre-defined Percentages):</strong> A feature in TallyPrime that allows you to automate percentage-based allocation (e.g., automatically splitting Direct Expenses as 80% Factory, 10% Stores, and 10% Packaging) without typing percentages manually during voucher entry.</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>1. Concept &amp; Meaning</h2>
+                    <p><strong>Cost Centres</strong> are units (branches, departments, projects, or employees) to which expenses or revenues are allocated for internal performance analysis. <strong>Cost Categories</strong> group parallel sets of Cost Centres (e.g., <em>Departments</em> vs <em>Branches</em>).</p>
+                    <p><strong>Real-Life Use Case:</strong> Splitting a ₹1,20,000 monthly Salary payment across Sales (₹50,000), Marketing (₹40,000), and Admin (₹30,000).</p>
+                </div>
+                <div data-lang="hi">
+                    <h2>1. Concept aur Matlab (Samajh)</h2>
+                    <p><strong>Cost Centres</strong> aisi units (branch, department, project ya employee) hoti hain jinpar expenses ya income allocate ki jati hai taaki pata chale kaun zyada profit ya kharcha kar raha hai. <strong>Cost Categories</strong> parallel groups banati hain (jaise <em>Departments</em> aur <em>Branches</em>).</p>
+                    <p><strong>Real-Life Use Case:</strong> ₹1,20,000 monthly Salary ko Sales (₹50,000), Marketing (₹40,000) aur Admin (₹30,000) mein divide karke track karna.</p>
+                </div>
+
+                <div class="diagram-card">
+<svg role="img" viewBox="0 0 760 116" aria-label="Cost Category to Cost Centre Hierarchy">
+<title>Cost Category to Cost Centre Hierarchy</title>
+<defs><marker id="mcostcentreandc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#0284c7"/></marker></defs>
+<rect x="14" y="20" width="169" height="74" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+<text x="98.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">1. F11 Enable</text>
+<text x="98.5" y="70" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.2">Cost Centres = Yes</text>
+<line x1="185" y1="57" x2="199" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mcostcentreandc)"/>
+<rect x="201" y="20" width="169" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="285.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">2. Cost Category</text>
+<text x="285.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">e.g. Departments</text>
+<line x1="372" y1="57" x2="386" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mcostcentreandc)"/>
+<rect x="388" y="20" width="169" height="74" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<text x="472.5" y="49" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="700">3. Cost Centres</text>
+<text x="472.5" y="70" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="10.2">Sales, HR, IT</text>
+<line x1="559" y1="57" x2="573" y2="57" stroke="#0284c7" stroke-width="2" marker-end="url(#mcostcentreandc)"/>
+<rect x="575" y="20" width="169" height="74" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="659.5" y="49" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">4. Track Reports</text>
+<text x="659.5" y="70" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10.2">Dept-wise P&amp;L</text>
+</svg>
+<p class="diagram-caption"><span data-lang="en">Allocate a single expense bill (like Salary ₹1,00,000) across multiple departments automatically.</span><span data-lang="hi">Ek hi kharche ke bill (jaise Salary ₹1,00,000) ko multiple departments mein allocate kar sakte ho.</span></p>
+</div>
 
                 <hr>
 
-                <h2>2. Feature Activation in TallyPrime</h2>
-
-                <h3>Step A: Enable Cost Centres</h3>
-                <ol>
-                    <li>Press <strong>F11</strong> (Features) on the Gateway of Tally.</li>
-                    <li>Set <strong>Enable Cost Centres</strong> to <strong>Yes</strong>.</li>
-                    <li>Press <strong>Ctrl + A</strong> to save.</li>
-                </ol>
-
-                <h3>Step B: Create Categories &amp; Cost Centres</h3>
-                <ol>
-                    <li><strong>Gateway of Tally</strong> &rarr; <strong>Create</strong> &rarr; <strong>Cost Category</strong> (e.g., Direct Expenses Category and Indirect Expenses Category).</li>
-                    <li>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Create</strong> &rarr; <strong>Cost Centre</strong>:
-                        <ul>
-                            <li>Create Factory, Stores, and Packaging under Direct Expenses Category.</li>
-                            <li>Create Office and Marketing under Indirect Expenses Category.</li>
-                        </ul>
-                    </li>
-                </ol>
-
-                <h3>Step C: Set Up Cost Centre Classes (Automated % Allocation)</h3>
-                <ol>
-                    <li><strong>Gateway of Tally</strong> &rarr; <strong>Alter</strong> &rarr; <strong>Voucher Type</strong> &rarr; <strong>Payment</strong>.</li>
-                    <li>Scroll to the field <strong>Name of Class</strong> at the bottom right and type a class name (e.g., Direct Expense Class).</li>
-                    <li>
-                        Set allocations:
-                        <ul>
-                            <li>Factory: 80%</li>
-                            <li>Stores: 10%</li>
-                            <li>Packaging: 10%</li>
-                        </ul>
-                    </li>
-                    <li>
-                        Create a second class named Indirect Expense Class:
-                        <ul>
-                            <li>Office: 75%</li>
-                            <li>Marketing: 25%</li>
-                        </ul>
-                    </li>
-                    <li>Press <strong>Ctrl + A</strong> to save.</li>
-                </ol>
+                <div data-lang="en">
+                    <h2>2. Step-by-Step in TallyPrime</h2>
+                    <ol>
+                        <li>Press <span class='badge badge-key'>F11</span> &rarr; set <strong>Enable Cost Centres</strong> = <strong>Yes</strong>.</li>
+<li>Gateway &rarr; Create &rarr; <strong>Cost Category</strong> (e.g., <code>Departments</code>).</li>
+<li>Gateway &rarr; Create &rarr; <strong>Cost Centre</strong> under that category (e.g., <code>Sales</code>, <code>Marketing</code>, <code>IT</code>).</li>
+<li>On expense ledgers (Salary, Rent), keep <strong>Cost centres are applicable</strong> = <strong>Yes</strong>. Allocate amounts during Payment (<code>F5</code>) or Journal (<code>F7</code>).</li>
+                    </ol>
+                </div>
+                <div data-lang="hi">
+                    <h2>2. TallyPrime Mein Step-by-Step Kaise Karein</h2>
+                    <ol>
+                        <li><span class='badge badge-key'>F11</span> dabao &rarr; <strong>Enable Cost Centres</strong> = <strong>Yes</strong> karo.</li>
+<li>Gateway &rarr; Create &rarr; <strong>Cost Category</strong> banao (jaise <code>Departments</code>).</li>
+<li>Gateway &rarr; Create &rarr; <strong>Cost Centre</strong> banao (jaise <code>Sales</code>, <code>Marketing</code>, <code>IT</code>).</li>
+<li>Expense ledgers (Salary, Rent) par <strong>Cost centres are applicable</strong> = <strong>Yes</strong> rakho aur Payment/Journal entry mein amount divide karo.</li>
+                    </ol>
+                </div>
 
                 <hr>
 
-                <h2>3. Ledgers Required to be Created First</h2>
-            </section>
-             
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Ledger Name</th>
-                            <th>Group (Under)</th>
-                            <th>Apply Cost Centres</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Wages to Workers A/c</td>
-                            <td>Direct Expenses</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>Factory Rent A/c</td>
-                            <td>Direct Expenses</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>Electricity Direct A/c</td>
-                            <td>Direct Expenses</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>Machinery Servicing Charges A/c</td>
-                            <td>Direct Expenses</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>Salary to Staff A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>Office Rent A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>Electricity Indirect A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>Stationery A/c</td>
-                            <td>Indirect Expenses</td>
-                            <td>Yes</td>
-                        </tr>
-                        <tr>
-                            <td>Cash A/c</td>
-                            <td>Cash-in-Hand</td>
-                            <td>No</td>
-                        </tr>
-                        <tr>
-                            <td>Bank A/c</td>
-                            <td>Bank Accounts</td>
-                            <td>No</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                <h2>3. Quick Reference Table</h2>
+                <div class="table-responsive">
+                    <table>
+                        <caption>Cost Allocation Example (Total Salary = ₹1,20,000)</caption>
+                        <thead><tr><th scope="col">Cost Category</th><th scope="col">Cost Centre</th><th scope="col">Allocated Amt (₹)</th><th scope="col">Share (%)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Departments</td><td>Sales Team</td><td>50,000</td><td>41.7%</td></tr>
+<tr><td>Departments</td><td>Marketing Team</td><td>40,000</td><td>33.3%</td></tr>
+<tr><td>Departments</td><td>Admin &amp; IT</td><td>30,000</td><td>25.0%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-            <section class="notes-content">
+                <div class="callout callout-fix">
+                    <div data-lang="en">
+                        <strong>Tip: Automate Fixed Splits</strong><br>
+                        Enable <strong>Pre-defined Cost Centre Allocations</strong> (via Cost Centre Class in F11) when rent is always split 60% Showroom / 40% Office.
+                    </div>
+                    <div data-lang="hi">
+                        <strong>Tip: Fixed Split Automate Karo</strong><br>
+                        Agar rent hamesha 60% Showroom / 40% Office mein batta hai to <strong>Cost Centre Class</strong> use karke auto-split setup karo.
+                    </div>
+                </div>
+
                 <hr>
 
-                <h2>4. Complete Practice Set</h2>
-                <p><strong>Payment Criteria Rule:</strong></p>
-                <ul>
-                    <li>Direct Expenses: Below ₹3,000 &rarr; Cash | Above ₹3,000 &rarr; Bank</li>
-                    <li>Indirect Expenses: Below ₹2,500 &rarr; Cash | Above ₹2,500 (or &gt;₹3,000) &rarr; Bank</li>
-                </ul>
-
-                <h3>Part 1: Expenses (Direct) Payment Vouchers (F5)</h3>
-                <p><em>Allocation Class: Factory (80%), Stores (10%), Packaging (10%)</em></p>
-            </section>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Particulars / Ledger</th>
-                            <th>Amount (₹)</th>
-                            <th>Payment Mode</th>
-                            <th>Cost Centre Breakup (Auto Allocated)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>April 7</td>
-                            <td>Wages to workers</td>
-                            <td>1,00,000</td>
-                            <td>Bank (&gt;₹3000)</td>
-                            <td>Factory: ₹80,000 | Stores: ₹10,000 | Packaging: ₹10,000</td>
-                        </tr>
-                        <tr>
-                            <td>April 20</td>
-                            <td>Factory Rent</td>
-                            <td>25,000</td>
-                            <td>Bank (&gt;₹3000)</td>
-                            <td>Factory: ₹20,000 | Stores: ₹2,500 | Packaging: ₹2,500</td>
-                        </tr>
-                        <tr>
-                            <td>April 25</td>
-                            <td>Electricity Direct</td>
-                            <td>20,000</td>
-                            <td>Bank (&gt;₹3000)</td>
-                            <td>Factory: ₹16,000 | Stores: ₹2,000 | Packaging: ₹2,000</td>
-                        </tr>
-                        <tr>
-                            <td>April 26</td>
-                            <td>Machinery servicing charges</td>
-                            <td>2,000</td>
-                            <td>Cash (&lt;₹3000)</td>
-                            <td>Factory: ₹1,600 | Stores: ₹200 | Packaging: ₹200</td>
-                        </tr>
-                        <tr>
-                            <td>May 7</td>
-                            <td>Wages to workers</td>
-                            <td>1,00,000</td>
-                            <td>Bank (&gt;₹3000)</td>
-                            <td>Factory: ₹80,000 | Stores: ₹10,000 | Packaging: ₹10,000</td>
-                        </tr>
-                        <tr>
-                            <td>May 20</td>
-                            <td>Factory Rent</td>
-                            <td>25,000</td>
-                            <td>Bank (&gt;₹3000)</td>
-                            <td>Factory: ₹20,000 | Stores: ₹2,500 | Packaging: ₹2,500</td>
-                        </tr>
-                        <tr>
-                            <td>May 25</td>
-                            <td>Electricity Direct</td>
-                            <td>20,000</td>
-                            <td>Bank (&gt;₹3000)</td>
-                            <td>Factory: ₹16,000 | Stores: ₹2,000 | Packaging: ₹2,000</td>
-                        </tr>
-                        <tr>
-                            <td>May 26</td>
-                            <td>Machinery servicing charges</td>
-                            <td>2,000</td>
-                            <td>Cash (&lt;₹3000)</td>
-                            <td>Factory: ₹1,600 | Stores: ₹200 | Packaging: ₹200</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <h3>Part 2: Expenses (Indirect) Payment Vouchers (F5)</h3>
-                <p><em>Allocation Class: Office (75%), Marketing (25%)</em></p>
-            </section>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Particulars / Ledger</th>
-                            <th>Amount (₹)</th>
-                            <th>Payment Mode</th>
-                            <th>Cost Centre Breakup (Auto Allocated)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>April 7</td>
-                            <td>Salary to staff</td>
-                            <td>1,00,000</td>
-                            <td>Bank (&gt;₹2500)</td>
-                            <td>Office: ₹75,000 | Marketing: ₹25,000</td>
-                        </tr>
-                        <tr>
-                            <td>April 20</td>
-                            <td>Office Rent</td>
-                            <td>25,000</td>
-                            <td>Bank (&gt;₹2500)</td>
-                            <td>Office: ₹18,750 | Marketing: ₹6,250</td>
-                        </tr>
-                        <tr>
-                            <td>April 25</td>
-                            <td>Electricity Indirect</td>
-                            <td>20,000</td>
-                            <td>Bank (&gt;₹2500)</td>
-                            <td>Office: ₹15,000 | Marketing: ₹5,000</td>
-                        </tr>
-                        <tr>
-                            <td>April 26</td>
-                            <td>Stationery</td>
-                            <td>2,000</td>
-                            <td>Cash (&lt;₹2500)</td>
-                            <td>Office: ₹1,500 | Marketing: ₹500</td>
-                        </tr>
-                        <tr>
-                            <td>May 7</td>
-                            <td>Salary to staff</td>
-                            <td>1,00,000</td>
-                            <td>Bank (&gt;₹2500)</td>
-                            <td>Office: ₹75,000 | Marketing: ₹25,000</td>
-                        </tr>
-                        <tr>
-                            <td>May 20</td>
-                            <td>Office Rent</td>
-                            <td>25,000</td>
-                            <td>Bank (&gt;₹2500)</td>
-                            <td>Office: ₹18,750 | Marketing: ₹6,250</td>
-                        </tr>
-                        <tr>
-                            <td>May 25</td>
-                            <td>Electricity Indirect</td>
-                            <td>20,000</td>
-                            <td>Bank (&gt;₹2500)</td>
-                            <td>Office: ₹15,000 | Marketing: ₹5,000</td>
-                        </tr>
-                        <tr>
-                            <td>May 26</td>
-                            <td>Stationery</td>
-                            <td>2,000</td>
-                            <td>Cash (&lt;₹2500)</td>
-                            <td>Office: ₹1,500 | Marketing: ₹500</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <section class="notes-content">
-                <hr>
-
-                <h2>5. Checking Reports &amp; Verifying Breakdown</h2>
-
-                <h3>1. View Cost Centre Breakup Reports:</h3>
-                <ul>
-                    <li>
-                        <strong>Navigation Path:</strong><br>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Statements of Accounts</strong> &rarr; <strong>Cost Centres</strong> &rarr; <strong>Category Summary / Cost Centre Breakdown</strong><br>
-                        <em>(Shortcut: Press <strong>Alt + G</strong> &rarr; Type <strong>Cost Centre Summary</strong>)</em>
-                    </li>
-                </ul>
-
-                <h3>2. To Check / Delete / Modify Payment Entries:</h3>
-                <ul>
-                    <li>
-                        <strong>Navigation Path:</strong><br>
-                        <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Statements of Accounts</strong> &rarr; <strong>Statistics</strong> &rarr; <strong>Payment</strong><br>
-                        OR: <strong>Gateway of Tally</strong> &rarr; <strong>Display More Reports</strong> &rarr; <strong>Account Books</strong> &rarr; <strong>Payment Register</strong>
-                    </li>
-                    <li><strong>Action:</strong> Select the month &rarr; Press <strong>Enter</strong> on the payment voucher to inspect or alter details. Press <strong>Alt + D</strong> inside the voucher to delete it.</li>
-                </ul>
+                <div data-lang="en">
+                    <h2>4. Verification &amp; Common Mistakes</h2>
+                    <p><strong>How to Verify:</strong> Gateway &rarr; Display More Reports &rarr; Statements of Accounts &rarr; Cost Centres &rarr; Cost Centre Break-up.</p>
+                    <div class="callout callout-warn"><strong>Avoid This Mistake:</strong> Forgetting to enable <em>Cost centres are applicable</em> on the expense ledger so the allocation pop-up never appears.</div>
+                </div>
+                <div data-lang="hi">
+                    <h2>4. Check Kaise Karein aur Common Mistakes</h2>
+                    <p><strong>Verify Path:</strong> Gateway &rarr; Display More Reports &rarr; Statements of Accounts &rarr; Cost Centres &rarr; Cost Centre Break-up.</p>
+                    <div class="callout callout-warn"><strong>Is Galti Se Bachein:</strong> Expense ledger par <em>Cost centres are applicable</em> Yes na karne se voucher mein allocation window open nahi hoti.</div>
+                </div>
             </section>
 
             <nav id="breadcrumbs"></nav>
