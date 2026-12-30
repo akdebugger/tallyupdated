@@ -130,6 +130,22 @@ fetch("/TallyPrime/assets/footer.html")
     })
     .catch(err => console.error("Error loading footer:", err));
 
+// Ensure clean inline SVG favicon and viewport-fit=cover on every topic page
+function ensureHeadPolish() {
+    if (!document.querySelector('link[rel*="icon"]')) {
+        const icon = document.createElement("link");
+        icon.rel = "icon";
+        icon.type = "image/svg+xml";
+        icon.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='32' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E";
+        document.head.appendChild(icon);
+    }
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp && !vp.content.includes("viewport-fit")) {
+        vp.content = vp.content + ", viewport-fit=cover";
+    }
+}
+ensureHeadPolish();
+
 // =====================================
 // SIDEBAR RENDERER
 // =====================================
@@ -139,7 +155,14 @@ const sidebar = document.getElementById("sidebar");
 function renderSidebar() {
     if (!sidebar || !window.advancedTallyCourse) return;
 
-    let html = "";
+    let html = `
+        <div class="drawer-header">
+            <span class="drawer-title"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Basic Tally Topics</span>
+            <button type="button" class="drawer-close" id="drawerClose" aria-label="Close topics sidebar">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+    `;
 
     advancedTallyCourse.forEach(module => {
         html += `
@@ -406,7 +429,6 @@ function initMobileNavigation() {
     const nav = document.getElementById("sidebar");
     if (!nav) return;
 
-    // Ensure overlay div exists for backdrop closing
     let overlay = document.querySelector(".nav-overlay");
     if (!overlay) {
         overlay = document.createElement("div");
@@ -414,29 +436,123 @@ function initMobileNavigation() {
         document.body.appendChild(overlay);
     }
 
-    function toggleMobileMenu(open) {
+    function setDrawerOpen(open, returnFocus = false) {
+        nav.classList.toggle("active", open);
+        overlay.classList.toggle("active", open);
+        document.body.classList.toggle("drawer-open", open);
+
+        const navToggle = document.getElementById("navToggle");
+        if (navToggle) {
+            navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            if (!open && returnFocus) navToggle.focus();
+        }
         if (open) {
-            nav.classList.add("active");
-            overlay.classList.add("active");
-        } else {
-            nav.classList.remove("active");
-            overlay.classList.remove("active");
+            const closeBtn = document.getElementById("drawerClose");
+            if (closeBtn) closeBtn.focus();
         }
     }
 
     document.addEventListener("click", e => {
         const navToggle = e.target.closest("#navToggle");
-        const insideNav = nav.contains(e.target);
+        const closeBtn = e.target.closest("#drawerClose");
+        const navLink = e.target.closest("#sidebar a");
         const isOverlay = e.target.classList.contains("nav-overlay");
 
         if (navToggle) {
             e.stopPropagation();
-            const isCurrentlyActive = nav.classList.contains("active");
-            toggleMobileMenu(!isCurrentlyActive);
-        } else if (isOverlay || !insideNav) {
-            toggleMobileMenu(false);
+            setDrawerOpen(!nav.classList.contains("active"), false);
+        } else if (closeBtn) {
+            setDrawerOpen(false, true);
+        } else if (isOverlay) {
+            setDrawerOpen(false, false);
+        } else if (navLink && window.innerWidth <= 768) {
+            setDrawerOpen(false, false);
         }
     });
+
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && nav.classList.contains("active")) {
+            setDrawerOpen(false, true);
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768 && nav.classList.contains("active")) {
+            setDrawerOpen(false, false);
+        }
+    });
+}
+
+// =====================================
+// ACCESSIBLE TABLES & DIAGRAMS + SWIPE HINT
+// =====================================
+
+function enhanceScrollRegions() {
+    const regions = document.querySelectorAll(".table-responsive, .diagram-card");
+    const pairs = [];
+
+    regions.forEach((el, idx) => {
+        if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+        if (!el.hasAttribute("role")) el.setAttribute("role", "region");
+        if (!el.hasAttribute("aria-label") && !el.hasAttribute("aria-labelledby")) {
+            const caption = el.querySelector("caption, .diagram-caption, svg title");
+            const label = caption ? caption.textContent.trim() : `Scrollable content ${idx + 1}`;
+            el.setAttribute("aria-label", label);
+        }
+
+        if (el.classList.contains("table-responsive") && !el.previousElementSibling?.classList.contains("table-scroll-hint")) {
+            const hint = document.createElement("div");
+            hint.className = "table-scroll-hint";
+            hint.setAttribute("aria-hidden", "true");
+            hint.innerHTML = '<i class="fa-solid fa-arrows-left-right"></i><span>Swipe to view full table</span>';
+            el.parentNode.insertBefore(hint, el);
+            pairs.push([el, hint]);
+        }
+    });
+
+    function updateHints() {
+        pairs.forEach(([el, hint]) => {
+            hint.classList.toggle("is-visible", el.scrollWidth > el.clientWidth + 4);
+        });
+    }
+
+    updateHints();
+    window.addEventListener("resize", updateHints, { passive: true });
+}
+
+// =====================================
+// READING PROGRESS BAR & BACK TO TOP
+// =====================================
+
+function initScrollUX() {
+    const progressWrap = document.createElement("div");
+    progressWrap.className = "reading-progress";
+    progressWrap.setAttribute("aria-hidden", "true");
+    progressWrap.innerHTML = '<div class="reading-progress-bar"></div>';
+    document.body.appendChild(progressWrap);
+    const bar = progressWrap.querySelector(".reading-progress-bar");
+
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "back-to-top";
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
+    document.body.appendChild(topBtn);
+
+    topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        bar.style.width = `${pct}%`;
+        topBtn.classList.toggle("visible", scrollTop > 320);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 }
 
 // =====================================
@@ -451,4 +567,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTopicProgress();
     renderPrevNext();
     initMobileNavigation();
+    enhanceScrollRegions();
+    initScrollUX();
 });
