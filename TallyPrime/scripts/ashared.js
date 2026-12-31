@@ -97,11 +97,19 @@ function toTitleCase(str) {
         });
 }
 
-// Safely compare relative URLs across local dev servers and production
+function safeDecodePath(str) {
+    try {
+        return decodeURIComponent(str || "");
+    } catch {
+        return str || "";
+    }
+}
+
+// Safely compare relative URLs across local dev servers and production (incl. %26 -> &)
 function normalizePath(path) {
-    return path
+    return safeDecodePath(path)
         .toLowerCase()
-        .replace(".html", "")
+        .replace(/\.html$/i, "")
         .replace(/\/$/, ""); // Remove trailing slash
 }
 
@@ -224,11 +232,13 @@ function highlightCurrentPage() {
 function setTopicTitle() {
     const h1 = document.getElementById("topicTitle");
     
-    // Extract filename from path
-    const rawFileName = location.pathname
-        .split("/")
-        .pop()
-        .replace(".html", "");
+    // Extract filename from path and decode URL-encoded characters (%26 -> &)
+    const rawFileName = safeDecodePath(
+        location.pathname
+            .split("/")
+            .pop()
+            .replace(/\.html$/i, "")
+    );
 
     if (!rawFileName) return;
 
